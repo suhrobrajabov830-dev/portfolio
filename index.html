@@ -34,6 +34,12 @@
   .tugma { display: inline-block; padding: 14px 22px; border-radius: 14px; font-weight: 700; text-decoration: none; font-size: 16px; }
   .tugma.asosiy { background: var(--sariq); color: var(--matn); }
   .tugma.ikkinchi { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .shior { display: inline-block; background: var(--sariq); color: var(--matn); font-weight: 800; font-size: 20px; padding: 10px 18px; border-radius: 14px; margin: -4px 0 18px; transform: rotate(-1deg); box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+  .vada { background: #fff; border: 2px solid var(--sariq); border-radius: 20px; padding: 26px; margin-top: 30px; }
+  .vada h3 { font-size: 22px; margin-bottom: 8px; }
+  .vada ul { list-style: none; margin-top: 10px; }
+  .vada li { margin: 8px 0; font-size: 16px; }
+  footer .shior { margin-bottom: 18px; }
   .video-quti { justify-self: center; width: 100%; max-width: 320px; }
   .video-quti video { width: 100%; border-radius: 26px; box-shadow: 0 30px 60px rgba(0,0,0,.4); background: #000; display: block; }
   .video-quti small { display: block; text-align: center; margin-top: 10px; opacity: .8; font-size: 13px; }
@@ -125,6 +131,7 @@
     <div class="bosh">
       <div>
         <h1>Do'koningiz uchun Telegram ilova</h1>
+        <div class="shior">🤝 Avval ishni ko'ring, keyin fikringizni bildiring</div>
         <p>Mijoz Telegramda do'koningizni ochadi, mahsulotni tanlaydi va buyurtma beradi. Buyurtma darhol sizning Telegramingizga keladi. Ilova yuklash shart emas: Telegram hammada bor.</p>
         <div class="tugmalar">
           <a class="tugma asosiy" href="https://t.me/suhrobrajab" target="_blank" rel="noopener">✈️ Telegramda yozing</a>
@@ -132,8 +139,8 @@
         </div>
       </div>
       <div class="video-quti">
-        <video src="media/reklama.mp4" poster="media/kadr1.jpg" controls playsinline preload="metadata"></video>
-        <small>50 soniyalik tanishtiruv video</small>
+        <video src="media/reklama.mp4?v=2" poster="media/kadr1.jpg" controls playsinline preload="metadata"></video>
+        <small>1 daqiqalik tanishtiruv video</small>
       </div>
     </div>
   </div>
@@ -150,6 +157,19 @@
       <div class="karta"><div class="b">🤝</div><h3>Vositachisiz</h3><p>Komissiya yo'q. Xaridor do'kon narxida oladi, sotuvchi to'liq daromadni oladi.</p></div>
       <div class="karta"><div class="b">📱</div><h3>Yuklash shart emas</h3><p>Ilova Telegram ichida ochiladi. Mijozga hech narsa o'rnatish kerak emas.</p></div>
       <div class="karta"><div class="b">🌐</div><h3>Bot + sayt + Mini App</h3><p>Uchalasi bitta tizim: bitta narxlar ro'yxati, bitta buyurtmalar bazasi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="ichki">
+    <div class="vada">
+      <h3>🤝 Maqsadimiz pulingizni olish emas, mushkulingizni oson qilish</h3>
+      <ul>
+        <li>✅ Ishimizni oldindan pul to'lamasdan sinab ko'rasiz.</li>
+        <li>💬 Sizga ma'qul bo'lsa, narxini kelishamiz.</li>
+        <li>💚 Avval ishni ko'ring, keyin fikringizni bildiring. Biz uchun sizning roziligingiz muhim.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -191,7 +211,7 @@
     <p class="izoh">Mijoz Telegramda xizmatni, bo'sh kun va soatni tanlab o'zi navbatga yoziladi. Ega esa ish kunlari, soatlar, xizmatlar va narxlarni telefondan o'zi belgilaydi. Quyida bot qanday ishlashini ko'rsatadigan namunaviy videolar (o'zbekcha ovoz va musiqa bilan).</p>
     <div class="navbat-videolar">
       <div class="navbat-video">
-        <video src="media/navbat-tish.mp4?v=2" poster="media/navbat-tish.jpg?v=2" controls playsinline preload="none"></video>
+        <video src="media/navbat-tish.mp4?v=3" poster="media/navbat-tish.jpg?v=3" controls playsinline preload="none"></video>
         <h3>🦷 Tish klinikasi uchun</h3>
         <ul>
           <li>Bemor xizmatni narxi bilan ko'rib tanlaydi</li>
@@ -201,7 +221,7 @@
         </ul>
       </div>
       <div class="navbat-video">
-        <video src="media/navbat-salon.mp4?v=2" poster="media/navbat-salon.jpg?v=2" controls playsinline preload="none"></video>
+        <video src="media/navbat-salon.mp4?v=3" poster="media/navbat-salon.jpg?v=3" controls playsinline preload="none"></video>
         <h3>💅 Go'zallik saloni uchun</h3>
         <ul>
           <li>Mijoz xizmat va mutaxassisni o'zi tanlaydi</li>
@@ -222,7 +242,7 @@
     <div class="hujjatlar">
       <a class="hujjat" href="hujjatlar/taqdimot.pdf" target="_blank"><div>📊</div><strong>Taqdimot</strong><span>Ilova nima beradi va qanday daromad keltiradi (1 bet, PDF)</span></a>
       <a class="hujjat" href="hujjatlar/hisob-kitob.pdf" target="_blank"><div>🧾</div><strong>Namunaviy hisob-kitob</strong><span>18 ta mahsulot, chegirma va yetkazib berish bilan (1 bet, PDF)</span></a>
-      <a class="hujjat" href="media/reklama.mp4" target="_blank"><div>🎬</div><strong>Reklama video</strong><span>Reels/Stories uchun, 1080×1920, o'zbekcha ovoz bilan</span></a>
+      <a class="hujjat" href="media/reklama.mp4?v=2" target="_blank"><div>🎬</div><strong>Reklama video</strong><span>Reels/Stories uchun, 1080×1920, o'zbekcha ovoz bilan</span></a>
       <a class="hujjat" href="media/logo.svg" target="_blank"><div><img src="media/logo.svg" alt="" width="34" height="34"></div><strong>Do'kon logosi</strong><span>Vektor (SVG) formatda, har qanday o'lchamda aniq</span></a>
     </div>
   </div>
@@ -261,7 +281,8 @@
 <footer id="aloqa">
   <div class="ichki">
     <h2>Do'koningiz, klinikangiz yoki saloningiz uchun ham qilib beraman</h2>
-    <p>Savollaringiz bo'lsa yoki narxini bilmoqchi bo'lsangiz, yozing.</p>
+    <div class="shior">Avval ishni ko'ring, keyin fikringizni bildiring</div>
+    <p>Oldindan pul to'lamasdan sinab ko'rasiz. Sizga ma'qul bo'lsa, narxini kelishamiz. Savollaringiz bo'lsa, yozing.</p>
     <div class="tugmalar">
       <a class="tugma asosiy" href="https://t.me/suhrobrajab" target="_blank" rel="noopener">✈️ Telegram: @suhrobrajab</a>
       <a class="tugma ikkinchi" href="https://instagram.com/suhrobrajaboff" target="_blank" rel="noopener">📸 Instagram: @suhrobrajaboff</a>
