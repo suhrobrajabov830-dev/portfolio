@@ -1,0 +1,52 @@
+{
+  "ovoz": "uz-UZ-SardorNeural",
+  "tezlik": "+0%",
+  "kontakt": ["✈️ Telegram: @suhrobrajab", "📸 Instagram: @suhrobrajaboff"],
+  "videolar": {
+    "reklama": {
+      "manba": "manba/reklama.mp4",
+      "yakun_fon": 38.4,
+      "yakun_shior": ["Mijozlaringiz Telegramda.", "Biznesingiz ham o'sha yerda bo'lsin."],
+      "yakun_qoshimcha": "🤖 Namuna: @ziyoda_market_bot",
+      "yakun_ovoz": "Mijozlaringiz Telegramda. Biznesingiz ham o'sha yerda bo'lsin. Menga Telegramda yozing!",
+      "sahnalar": [
+        {"bosh": 3.1, "oxir": 6.7, "ovoz": "Do'koningiz hali ham faqat telefon orqali buyurtma oladimi?"},
+        {"bosh": 6.7, "oxir": 10.8, "ovoz": "Band paytingizda javobsiz qolgan har bir qo'ng'iroq, bu yo'qotilgan xaridor."},
+        {"bosh": 10.8, "oxir": 16.9, "ovoz": "Yechim oddiy: mijoz Telegramda do'koningizni ochadi, mahsulotni tanlab, savatga soladi."},
+        {"bosh": 16.9, "oxir": 22.5, "ovoz": "Narx, chegirma va yetkazib berish o'zi hisoblanadi. Hech qanday xato bo'lmaydi."},
+        {"bosh": 22.5, "oxir": 27.2, "ovoz": "Buyurtma bir zumda Telegramingizga keladi: ism, telefon, manzil va to'liq ro'yxat bilan."},
+        {"bosh": 27.2, "oxir": 35.9, "ovoz": "Vositachi ham, komissiya ham yo'q. Xaridor do'kon narxida oladi, siz esa daromadni to'liq olasiz."}
+      ]
+    },
+    "navbat-tish": {
+      "manba": "manba/navbat-tish.mp4",
+      "yakun_fon": 30.5,
+      "yakun_shior": ["Mijozlaringiz Telegramda.", "Klinikangiz ham o'sha yerda bo'lsin."],
+      "yakun_ovoz": "Mijozlaringiz Telegramda. Klinikangiz ham o'sha yerda bo'lsin. Menga Telegramda yozing!",
+      "sahnalar": [
+        {"bosh": 0.0, "oxir": 2.0, "ovoz": "Klinikangizda navbatlar chalkashib ketyaptimi?"},
+        {"bosh": 2.0, "oxir": 2.45, "toxtat": true, "ovoz": "Unda navbatni bot olsin!"},
+        {"bosh": 6.9, "oxir": 11.1, "ovoz": "Bemor Telegramda xizmatni tanlaydi va narxini darhol ko'radi."},
+        {"bosh": 11.1, "oxir": 17.3, "ovoz": "Ekranda faqat bo'sh kun va soatlar chiqadi. Hech qanday chalkashlik yo'q."},
+        {"bosh": 17.3, "oxir": 21.0, "ovoz": "Navbat bir zumda tasdiqlanadi, bir kun oldin esa eslatma boradi."},
+        {"bosh": 21.0, "oxir": 22.8, "ovoz": "Shifokorga yangi navbat haqida darhol xabar keladi."},
+        {"bosh": 22.8, "oxir": 29.2, "ovoz": "Narxlar va ish vaqtini shifokor o'z telefonidan boshqaradi."}
+      ]
+    },
+    "navbat-salon": {
+      "manba": "manba/navbat-salon.mp4",
+      "yakun_fon": 30.3,
+      "yakun_shior": ["Mijozlaringiz Telegramda.", "Saloningiz ham o'sha yerda bo'lsin."],
+      "yakun_ovoz": "Mijozlaringiz Telegramda. Saloningiz ham o'sha yerda bo'lsin. Menga Telegramda yozing!",
+      "sahnalar": [
+        {"bosh": 0.0, "oxir": 2.4, "ovoz": "Mijozlar navbat so'rab kun bo'yi yozib, qo'ng'iroq qiladimi?"},
+        {"bosh": 2.4, "oxir": 3.05, "toxtat": true, "ovoz": "Unda navbatni bot olsin!"},
+        {"bosh": 7.6, "oxir": 13.7, "ovoz": "Mijoz Telegramda xizmatni va mutaxassisni o'zi tanlaydi."},
+        {"bosh": 13.7, "oxir": 17.7, "ovoz": "Mutaxassisning faqat bo'sh vaqtlari ko'rinadi."},
+        {"bosh": 17.7, "oxir": 21.4, "ovoz": "Navbat bir zumda tasdiqlanadi, ikki soat oldin esa eslatma boradi."},
+        {"bosh": 21.4, "oxir": 24.3, "ovoz": "Salon egasiga ham, mutaxassisga ham darhol xabar keladi."},
+        {"bosh": 24.3, "oxir": 28.7, "ovoz": "Yangi xizmat va narxni egasi o'z telefonidan qo'shadi."}
+      ]
+    }
+  }
+}
