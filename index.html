@@ -137,10 +137,33 @@
   .ariza .afzallik { list-style: none; margin-top: 18px; }
   .ariza .afzallik li { margin: 8px 0; }
 
+  /* Narxlar */
+  .narxlar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; align-items: stretch; }
+  .paket { background: #fff; border: 1px solid var(--chiziq); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 10px; position: relative; }
+  .paket.tavsiya { border: 2px solid var(--yashil); box-shadow: 0 16px 36px rgba(27,127,59,.12); }
+  .paket .belgi { position: absolute; top: -13px; left: 22px; background: var(--yashil); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 99px; }
+  .paket h3 { font-size: 20px; }
+  .paket .kimga { color: var(--kul); font-size: 14px; }
+  .paket .narx { white-space: nowrap; font-size: 28px; font-weight: 800; color: var(--toq); letter-spacing: -.5px; }
+  .paket .narx small { font-size: 15px; font-weight: 600; color: var(--kul); }
+  .paket ul { list-style: none; flex: 1; }
+  .paket li { font-size: 15px; margin: 6px 0; padding-left: 24px; position: relative; }
+  .paket li::before { content: "✓"; position: absolute; left: 0; color: var(--yashil); font-weight: 800; }
+  .paket .tugma { text-align: center; margin-top: 6px; }
+  .paket .tugma.ochiq { background: var(--och); color: var(--toq); }
+  .narx-izoh { margin-top: 22px; background: #fff; border: 1px dashed var(--chiziq); border-radius: 16px; padding: 16px 20px; color: var(--kul); font-size: 15px; }
+  .narx-izoh b { color: var(--matn); }
+  .tolov { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+  .tolov div { background: #fff; border: 1px solid var(--chiziq); border-radius: 18px; padding: 20px; }
+  .tolov .q { display: inline-block; font-size: 12px; font-weight: 800; color: #fff; background: var(--yashil); border-radius: 99px; padding: 3px 10px; margin-bottom: 8px; }
+  .tolov h3 { font-size: 17px; margin-bottom: 4px; }
+  .tolov p { color: var(--kul); font-size: 14px; }
+  .narx-qator { margin-top: 18px; text-align: center; color: var(--kul); font-size: 14px; }
+
   @media (max-width: 820px) {
     .bosh, .sinash-ichi { grid-template-columns: 1fr; }
     .bosh h1 { font-size: 34px; }
-    .kartalar, .hujjatlar, .texnik, .navbat-videolar, .ishlar, .ariza-ichi { grid-template-columns: 1fr; }
+    .kartalar, .hujjatlar, .texnik, .navbat-videolar, .ishlar, .ariza-ichi, .narxlar, .tolov { grid-template-columns: 1fr; }
     .ekranlar { grid-template-columns: 1fr 1fr; }
     .jarayon { grid-template-columns: 1fr 1fr; }
     nav .havolalar a:not(.til) { display: none; }
@@ -160,6 +183,7 @@
         <a href="#sinash">Sinab ko'rish</a>
         <a href="#navbat">Navbat boti</a>
         <a href="#hujjatlar">Hujjatlar</a>
+        <a href="#narxlar">Narxlar</a>
         <a href="#ariza">Ariza</a>
         <a class="til" href="ru.html" hreflang="ru">RU</a>
       </div>
@@ -345,6 +369,59 @@
         <span>Python</span><span>Starlette</span><span>python-telegram-bot</span><span>Telegram Mini App</span><span>SQLite</span><span>JavaScript</span><span>Render</span><span>ffmpeg</span>
       </div>
     </details>
+  </div>
+</section>
+
+<section id="narxlar" style="padding-top:0">
+  <div class="ichki">
+    <h2>Narxlar</h2>
+    <p class="izoh">Yakuniy narx biznesingizga nima kerakligiga bog'liq. Quyida boshlang'ich narxlar. Aniq narxni birinchi suhbatdan keyin bepul aytaman.</p>
+    <div class="narxlar">
+      <div class="paket">
+        <h3>Telegram bot</h3>
+        <div class="kimga">Navbat yoki buyurtma qabul qilish uchun</div>
+        <div class="narx">1 000 000 <small>so'mdan</small></div>
+        <ul>
+          <li>Xizmatlar yoki mahsulotlar ro'yxati</li>
+          <li>Navbatga yozilish yoki buyurtma</li>
+          <li>Ariza darhol sizning Telegramingizga</li>
+          <li>Narxlarni o'zingiz o'zgartirasiz</li>
+        </ul>
+        <a class="tugma ochiq" href="#ariza">Ariza qoldirish</a>
+      </div>
+      <div class="paket tavsiya">
+        <span class="belgi">Do'konlar uchun</span>
+        <h3>Bot + Mini App</h3>
+        <div class="kimga">Telegram ichidagi do'kon, Ziyoda Market kabi</div>
+        <div class="narx">2 500 000 <small>so'mdan</small></div>
+        <ul>
+          <li>Rasmli katalog va savat</li>
+          <li>Narx, chegirma va yetkazib berishni avtomatik hisoblash</li>
+          <li>Buyurtma egaga tayyor holda keladi</li>
+          <li>Do'kon nomi va logotipi bilan</li>
+        </ul>
+        <a class="tugma asosiy" href="#ariza">Ariza qoldirish</a>
+      </div>
+      <div class="paket">
+        <h3>Bot + Mini App + sayt</h3>
+        <div class="kimga">To'liq tizim: Telegram va internet</div>
+        <div class="narx">3 500 000 <small>so'mdan</small></div>
+        <ul>
+          <li>"Bot + Mini App" paketidagi hamma narsa</li>
+          <li>O'z domeningizdagi sayt</li>
+          <li>Bitta narxlar ro'yxati, bitta buyurtmalar bazasi</li>
+          <li>Taqdimot va reklama video</li>
+        </ul>
+        <a class="tugma ochiq" href="#ariza">Ariza qoldirish</a>
+      </div>
+    </div>
+    <h3 style="margin-top:34px;font-size:22px">To'lov tartibi</h3>
+    <div class="tolov">
+      <div><span class="q">1-qadam · bepul</span><h3>7 kun sinov</h3><p>Ilovani biznesingiz nomi va mahsulotlaringiz bilan tayyorlayman. 7 kun ishlatib ko'rasiz, hech narsa to'lamaysiz.</p></div>
+      <div><span class="q">2-qadam · bir martalik</span><h3>Natija bo'lsa, to'lov</h3><p>Buyurtmalar kela boshlasa, paket narxini bir marta to'laysiz: Click, Payme yoki karta orqali. Natija bo'lmasa, hech narsa to'lamaysiz.</p></div>
+      <div><span class="q">3-qadam · oylik</span><h3>Server va yordam</h3><p>Bot doim ishlab turishi va kichik o'zgarishlar uchun oyiga 200 000 so'mdan. Istalgan oy to'xtatishingiz mumkin.</p></div>
+    </div>
+    <p class="narx-qator">Narxlar 1 000 000 so'mdan · bir martalik to'lov · 7 kun bepul sinov</p>
   </div>
 </section>
 
