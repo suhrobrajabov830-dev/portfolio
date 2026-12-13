@@ -1,0 +1,25 @@
+{
+  "ovoz": "uz-UZ-SardorNeural",
+  "tezlik": "+0%",
+  "sahnalar": [
+    {"kadr": "karta", "belgi": "🍽", "sarlavha": "Buyurtmalar hali ham telefondami?",
+     "ovoz": "Kafengizga buyurtmalar hali ham telefon va Direct orqali keladimi?"},
+    {"kadr": "karta", "belgi": "📵", "sarlavha": "Javobsiz qo'ng'iroq = yo'qotilgan buyurtma", "ost": "Tushlik paytida mijoz kutib o'tirmaydi",
+     "ovoz": "Tushlik paytida javobsiz qolgan har bir qo'ng'iroq, bu yo'qotilgan buyurtma."},
+    {"kadr": "menyu", "sarlavha": "Mijoz Telegramda menyuni ochadi",
+     "ovoz": "Yechim oddiy: mijoz Telegramda menyuni rasmlari va narxlari bilan ko'radi."},
+    {"kadr": "menyu", "savat": "1", "sarlavha": "Taomni tanlab, savatga soladi",
+     "ovoz": "Taomni tanlab, savatga soladi."},
+    {"kadr": "savat", "sarlavha": "Yetkazib berish yoki olib ketish",
+     "ovoz": "Yetkazib berish yoki olib ketishni tanlaydi, summa o'zi hisoblanadi."},
+    {"kadr": "xabar", "sarlavha": "Buyurtma darhol sizga keladi",
+     "ovoz": "Buyurtma bir zumda Telegramingizga keladi: taomlar, telefon va manzil bilan."},
+    {"kadr": "admin", "sarlavha": "Menyu va narxni o'zingiz o'zgartirasiz",
+     "ovoz": "Menyu va narxlarni o'zingiz telefondan o'zgartirasiz. Agregator komissiyasi ham yo'q."}
+  ],
+  "yakun": {
+    "yakun_shior": ["Mijozlaringiz Telegramda.", "Kafengiz ham o'sha yerda bo'lsin."],
+    "yakun_qoshimcha": "🌐 suhrobrajabov.ru",
+    "ovoz": "Mijozlaringiz Telegramda. Kafengiz ham o'sha yerda bo'lsin. Menga Telegramda yozing!"
+  }
+}
