@@ -1,8 +1,8 @@
 """Kafe uchun reklama videosi (namunaviy demo): kadr.html dagi ekranlar + diktor ovozi + fon musiqa.
 
 Ishga tushirish (edge-tts o'rnatilgan Python bilan):
-    python video/kafe/yasash.py
-Natija: media/kafe.mp4 va media/kafe.jpg (poster).
+    python video/kafe/yasash.py        # o'zbekcha -> media/kafe.mp4, media/kafe.jpg
+    python video/kafe/yasash.py ru     # ruscha    -> media/kafe-ru.mp4, media/kafe-ru.jpg
 Kerak: ffmpeg, Google Chrome.
 """
 import json
@@ -18,6 +18,21 @@ from yasash import (CHROME, FPS, VIDEO_KOD, AUDIO_KOD, ffmpeg, davomiylik,  # no
                     ovoz_yasa, yakun_qatlami, musiqa_qosh)
 
 LOYIHA = PAPKA.parent.parent
+_ovoz_yasa = ovoz_yasa
+
+
+def ovoz_yasa(matn, ss, fayl, urinish=25):
+    """Ovoz xizmati ba'zan so'rovlarni cheklaydi: kutib, qayta urinamiz."""
+    import time
+    for n in range(urinish):
+        try:
+            d = _ovoz_yasa(matn, ss, fayl)
+            time.sleep(3)
+            return d
+        except Exception as xato:  # edge-tts ulanishi uzilsa
+            print(f"    ovoz xatosi, qayta urinish {n + 1}")
+            time.sleep(4)
+    raise SystemExit("Ovoz yasab bo'lmadi")
 
 
 def kadr_chiz(param, chiqish):
@@ -38,14 +53,16 @@ def klip(kadr, ovoz, ovoz_davom, chiqish, qoshimcha=0.6):
 
 
 def main():
-    ss = json.loads((PAPKA / "ssenariy.json").read_text(encoding="utf-8"))
+    til = sys.argv[1] if len(sys.argv) > 1 else "uz"
+    oxiri = "" if til == "uz" else f"-{til}"
+    ss = json.loads((PAPKA / f"ssenariy{oxiri}.json").read_text(encoding="utf-8"))
     umumiy = json.loads((PAPKA.parent / "ssenariy.json").read_text(encoding="utf-8"))
     ss.setdefault("kontakt", umumiy["kontakt"])
     ish = Path(tempfile.mkdtemp(prefix="video-kafe-"))
     print("Ish papkasi:", ish)
     klips = []
     for i, s in enumerate(ss["sahnalar"]):
-        param = {k: v for k, v in s.items() if k != "ovoz"}
+        param = {**{k: v for k, v in s.items() if k != "ovoz"}, "til": til}
         kadr_chiz(param, ish / f"kadr{i}.png")
         d = ovoz_yasa(s["ovoz"], ss, ish / f"ovoz{i}.mp3")
         klip(ish / f"kadr{i}.png", ish / f"ovoz{i}.mp3", d, ish / f"klip{i}.mp4")
@@ -53,7 +70,7 @@ def main():
         print(f"  sahna {i + 1}: {d:.1f} s")
 
     # Yakun: bo'sh fon + shior va kontakt qatlami
-    kadr_chiz({"kadr": "bosh"}, ish / "fon.png")
+    kadr_chiz({"kadr": "bosh", "til": til}, ish / "fon.png")
     yakun_qatlami(ss["yakun"], ss, ish / "qatlam.png")
     d = ovoz_yasa(ss["yakun"]["ovoz"], ss, ish / "ovoz-yakun.mp3")
     davom = d + 2.0
@@ -67,10 +84,10 @@ def main():
     kir = [a for k in klips for a in ("-i", str(k))]
     ulash = "".join(f"[{i}:v][{i}:a]" for i in range(len(klips))) + f"concat=n={len(klips)}:v=1:a=1[v][a]"
     ffmpeg(*kir, "-filter_complex", ulash, "-map", "[v]", "-map", "[a]", *VIDEO_KOD, *AUDIO_KOD, str(ish / "m.mp4"))
-    chiqish = LOYIHA / "media" / "kafe.mp4"
+    chiqish = LOYIHA / "media" / f"kafe{oxiri}.mp4"
     musiqa_qosh(ish / "m.mp4", chiqish)
     ffmpeg("-ss", "1.0", "-i", str(chiqish), "-frames:v", "1", "-vf", "scale=540:960", "-q:v", "4",
-           str(LOYIHA / "media" / "kafe.jpg"))
+           str(LOYIHA / "media" / f"kafe{oxiri}.jpg"))
     print(f"Tayyor: {chiqish} ({davomiylik(chiqish):.1f} s)")
 
 

@@ -76,72 +76,87 @@
 </head>
 <body>
 <div id="joy"></div>
-<div class="demo-belgi">Namunaviy demo · kafe nomi va narxlar xayoliy</div>
+<div class="demo-belgi" id="demo"></div>
 <script>
 const q = new URLSearchParams(location.search);
 const kadr = q.get("kadr"), joy = document.getElementById("joy");
+const RU = q.get("til") === "ru";
+const L = RU ? {
+  demo: "Демо · название кафе и цены вымышлены", yop: "✕ Закрыть", kafe: "Кафе «Лаззат»", mini: "мини-приложение",
+  kat: ["🍛 Блюда", "🥗 Салаты", "🫖 Напитки"], val: "₽",
+  taom: [["🍛","Плов","Порция","450"],["🥟","Манты","5 шт., со сметаной","380"],["🍢","Шашлык","Говядина, 2 шампура","420"],
+         ["🍜","Лагман","Ручная лапша","360"],["🥗","Ачичук","Помидоры, лук","150"],["🫖","Зелёный чай","Чайник","80"]],
+  savatT: "🛒 Корзина · 4", savatS: "1 400 ₽", savat: "Корзина", buyurtma: "Заказ",
+  sq: [["🍛 Плов × 2","900"],["🍢 Шашлык × 1","420"],["🫖 Зелёный чай × 1","80"]],
+  qanday: "Как получите?", yetkaz: "🚗 Доставка", olib: "🏃 Самовывоз", taomlar: "Блюда", yetkazS: "Доставка",
+  jami: "Итого", jamiS: "1 500 ₽", taomS: "1 400", yS: "100", berish: "✅ Оформить заказ",
+  xabarNom: "Кафе «Лаззат» · заказы", bot: "бот",
+  xabar: `🔔 <b>Новый заказ #58</b>\n\n🍛 Плов × 2 — 900\n🍢 Шашлык × 1 — 420\n🫖 Зелёный чай × 1 — 80\n🚗 Доставка — 100\n<b>Итого: 1 500 ₽</b>\n\n👤 Джасур\n📞 +7 900 000-00-00\n📍 ул. Садовая, 14\n💵 Оплата: наличными`,
+  qabul: "✅ Принят", yolda: "🚗 В пути",
+  admin: "Управление меню", faqat: "только для владельца", narxlar: "Блюда и цены", narx1: "480",
+  aq: [["🥟 Манты","380"],["🍢 Шашлык","420"],["🍜 Лагман","360"]], borYoq: "Есть сегодня?", baliq: "🐟 Рыба (сегодня нет)", saqla: "💾 Сохранить",
+  bron: "Бронь стола", kun: "Дата", kunlar: ["Пт 18", "Сб 19", "Вс 20"], vaqt: "Время", vaqtlar: ["18:00", "19:00", "20:00", "21:00"],
+  kishi: "Гостей", izoh: "Пожелание", izohT: "У окна, день рождения 🎂", bronT: "✅ Забронировать",
+  bronXabar: `📅 <b>Новая бронь</b>\nСб 19 · 19:00 · 6 гостей\n👤 Малика · у окна`
+} : {
+  demo: "Namunaviy demo · kafe nomi va narxlar xayoliy", yop: "✕ Yopish", kafe: "Lazzat kafe", mini: "mini ilova",
+  kat: ["🍛 Taomlar", "🥗 Salatlar", "🫖 Ichimliklar"], val: "so'm",
+  taom: [["🍛","Osh","Choyxona oshi, 1 porsiya","45 000"],["🥟","Manti","5 dona, qatiq bilan","38 000"],["🍢","Shashlik","Mol go'shti, 2 six","42 000"],
+         ["🍜","Lag'mon","Qo'lda cho'zilgan","36 000"],["🥗","Achchiq-chuchuk","Pomidor, piyoz","15 000"],["🫖","Ko'k choy","Choynakda","8 000"]],
+  savatT: "🛒 Savat · 4 ta", savatS: "140 000 so'm", savat: "Savat", buyurtma: "Buyurtma",
+  sq: [["🍛 Osh × 2","90 000"],["🍢 Shashlik × 1","42 000"],["🫖 Ko'k choy × 1","8 000"]],
+  qanday: "Qanday olasiz?", yetkaz: "🚗 Yetkazib berish", olib: "🏃 Olib ketish", taomlar: "Taomlar", yetkazS: "Yetkazib berish",
+  jami: "Jami", jamiS: "150 000 so'm", taomS: "140 000", yS: "10 000", berish: "✅ Buyurtma berish",
+  xabarNom: "Lazzat kafe · buyurtmalar", bot: "bot",
+  xabar: `🔔 <b>Yangi buyurtma #58</b>\n\n🍛 Osh × 2 — 90 000\n🍢 Shashlik × 1 — 42 000\n🫖 Ko'k choy × 1 — 8 000\n🚗 Yetkazib berish — 10 000\n<b>Jami: 150 000 so'm</b>\n\n👤 Jasur\n📞 +998 90 000 00 00\n📍 Navro'z ko'chasi 14\n💵 To'lov: naqd`,
+  qabul: "✅ Qabul qilindi", yolda: "🚗 Yo'lda",
+  admin: "Menyu boshqaruvi", faqat: "faqat egasi uchun", narxlar: "Taomlar va narxlar", narx1: "48 000",
+  aq: [["🥟 Manti","38 000"],["🍢 Shashlik","42 000"],["🍜 Lag'mon","36 000"]], borYoq: "Bugun bor-yo'qligi", baliq: "🐟 Baliq (bugun yo'q)", saqla: "💾 Saqlash",
+  bron: "Stol bron qilish", kun: "Sana", kunlar: ["Ju 18", "Sh 19", "Ya 20"], vaqt: "Vaqt", vaqtlar: ["18:00", "19:00", "20:00", "21:00"],
+  kishi: "Necha kishi", izoh: "Istak", izohT: "Deraza yonida, tug'ilgan kun 🎂", bronT: "✅ Bron qilish",
+  bronXabar: `📅 <b>Yangi bron</b>\nSh 19 · 19:00 · 6 kishi\n👤 Malika · deraza yonida`
+};
+document.getElementById("demo").textContent = L.demo;
 const sar = t => `<div class="sarlavha">${t}</div>`;
-const tg = (nom, ost) => `<div class="tg"><span class="yop">✕ Yopish</span><div class="nom">${nom}<small>${ost}</small></div></div>`;
-const TAOMLAR = [
-  ["🍛", "Osh", "Choyxona oshi, 1 porsiya", "45 000"],
-  ["🥟", "Manti", "5 dona, qatiq bilan", "38 000"],
-  ["🍢", "Shashlik", "Mol go'shti, 2 six", "42 000"],
-  ["🍜", "Lag'mon", "Qo'lda cho'zilgan", "36 000"],
-  ["🥗", "Achchiq-chuchuk", "Pomidor, piyoz", "15 000"],
-  ["🫖", "Ko'k choy", "Choynakda", "8 000"],
-];
-const t = s => s; // matn
+const tg = (nom, ost) => `<div class="tg"><span class="yop">${L.yop}</span><div class="nom">${nom}<small>${ost}</small></div></div>`;
+const tel = ichi => sar(q.get("sarlavha")) + `<div class="telefon"><div class="ekran">${ichi}</div></div>`;
 if (kadr === "karta") {
   joy.outerHTML = `<div class="karta"><div class="belgi">${q.get("belgi")}</div><h1>${q.get("sarlavha")}</h1>${q.get("ost") ? `<p>${q.get("ost")}</p>` : ""}</div>`;
 } else if (kadr === "menyu") {
   const tanlangan = { 0: 2, 2: 1, 5: 1 };
-  const kartalar = TAOMLAR.map(([b, n, tv, nx], i) => `<div class="taom"><div class="rasm">${b}</div><h4>${n}</h4><div class="t">${tv}</div>
-    <div class="past"><span class="narx">${nx}</span>${q.get("savat") && tanlangan[i] ? `<span class="soni">− ${tanlangan[i]} +</span>` : `<span class="qosh">+</span>`}</div></div>`).join("");
-  joy.outerHTML = sar(q.get("sarlavha")) + `<div class="telefon"><div class="ekran">${tg("Lazzat kafe", "mini ilova")}
-    <div class="kategoriya"><span class="faol">🍛 Taomlar</span><span>🥗 Salatlar</span><span>🫖 Ichimliklar</span></div>
-    <div class="taomlar">${kartalar}</div>
-    ${q.get("savat") ? `<div class="savat-tugma"><span>🛒 Savat · 4 ta</span><span>140 000 so'm</span></div>` : ""}</div></div>`;
+  const k = L.taom.map(([b, n, tv, nx], i) => `<div class="taom"><div class="rasm">${b}</div><h4>${n}</h4><div class="t">${tv}</div>
+    <div class="past"><span class="narx">${nx}${RU ? " ₽" : ""}</span>${q.get("savat") && tanlangan[i] ? `<span class="soni">− ${tanlangan[i]} +</span>` : `<span class="qosh">+</span>`}</div></div>`).join("");
+  joy.outerHTML = tel(`${tg(L.kafe, L.mini)}<div class="kategoriya">${L.kat.map((x, i) => `<span${i ? "" : ' class="faol"'}>${x}</span>`).join("")}</div>
+    <div class="taomlar">${k}</div>${q.get("savat") ? `<div class="savat-tugma"><span>${L.savatT}</span><span>${L.savatS}</span></div>` : ""}`);
 } else if (kadr === "savat") {
-  joy.outerHTML = sar(q.get("sarlavha")) + `<div class="telefon"><div class="ekran">${tg("Savat", "Lazzat kafe")}
-    <div class="bolim"><h3>Buyurtma</h3>
-      <div class="qator"><span>🍛 Osh × 2</span><b>90 000</b></div>
-      <div class="qator"><span>🍢 Shashlik × 1</span><b>42 000</b></div>
-      <div class="qator"><span>🫖 Ko'k choy × 1</span><b>8 000</b></div></div>
-    <div class="bolim"><h3>Qanday olasiz?</h3>
-      <div class="tanlov"><div class="faol">🚗 Yetkazib berish</div><div>🏃 Olib ketish</div></div></div>
-    <div class="bolim">
-      <div class="qator"><span>Taomlar</span><b>140 000</b></div>
-      <div class="qator"><span>Yetkazib berish</span><b>10 000</b></div>
-      <div class="qator jami"><span>Jami</span><span>150 000 so'm</span></div></div>
-    <div class="savat-tugma"><span>✅ Buyurtma berish</span><span>150 000 so'm</span></div></div></div>`;
-} else if (kadr === "xabar") {
-  const matn = `🔔 <b>Yangi buyurtma #58</b>
-
-🍛 Osh × 2 — 90 000
-🍢 Shashlik × 1 — 42 000
-🫖 Ko'k choy × 1 — 8 000
-🚗 Yetkazib berish — 10 000
-<b>Jami: 150 000 so'm</b>
-
-👤 Jasur
-📞 +998 90 000 00 00
-📍 Navro'z ko'chasi 14
-💵 To'lov: naqd`;
+  joy.outerHTML = tel(`${tg(L.savat, L.kafe)}
+    <div class="bolim"><h3>${L.buyurtma}</h3>${L.sq.map(([a, b]) => `<div class="qator"><span>${a}</span><b>${b}</b></div>`).join("")}</div>
+    <div class="bolim"><h3>${L.qanday}</h3><div class="tanlov"><div class="faol">${L.yetkaz}</div><div>${L.olib}</div></div></div>
+    <div class="bolim"><div class="qator"><span>${L.taomlar}</span><b>${L.taomS}</b></div>
+      <div class="qator"><span>${L.yetkazS}</span><b>${L.yS}</b></div>
+      <div class="qator jami"><span>${L.jami}</span><span>${L.jamiS}</span></div></div>
+    <div class="savat-tugma"><span>${L.berish}</span><span>${L.jamiS}</span></div>`);
+} else if (kadr === "xabar" || kadr === "bronxabar") {
+  const matn = kadr === "xabar" ? L.xabar : L.bronXabar;
   joy.outerHTML = sar(q.get("sarlavha")) + `<div class="chat"><div class="tepa"><div class="avatar">🍽</div>
-    <div><div class="nom">Lazzat kafe · buyurtmalar</div><div class="holat">bot</div></div></div>
+    <div><div class="nom">${L.xabarNom}</div><div class="holat">${L.bot}</div></div></div>
     <div class="ichi"><div class="pufak">${matn}<div class="vaqt">12:41</div></div>
-    <div class="tugmalar"><div>✅ Qabul qilindi</div><div>🚗 Yo'lda</div></div></div></div>`;
+    <div class="tugmalar"><div>${L.qabul}</div>${kadr === "xabar" ? `<div>${L.yolda}</div>` : ""}</div></div></div>`;
 } else if (kadr === "admin") {
-  joy.outerHTML = sar(q.get("sarlavha")) + `<div class="telefon"><div class="ekran admin">${tg("Menyu boshqaruvi", "faqat egasi uchun")}
-    <div class="bolim"><h3>Taomlar va narxlar</h3>
-      <div class="qator"><span>🍛 Osh</span><input value="48 000"></div>
-      <div class="qator"><span>🥟 Manti</span><b>38 000</b></div>
-      <div class="qator"><span>🍢 Shashlik</span><b>42 000</b></div>
-      <div class="qator"><span>🍜 Lag'mon</span><b>36 000</b></div></div>
-    <div class="bolim"><h3>Bugun bor-yo'qligi</h3>
-      <div class="qator"><span>🥟 Manti</span><span class="kalit"></span></div>
-      <div class="qator"><span>🐟 Baliq (bugun yo'q)</span><span class="kalit ochiq"></span></div></div>
-    <div class="saqlash">💾 Saqlash</div></div></div>`;
+  joy.outerHTML = tel(`<div class="admin" style="display:contents">${tg(L.admin, L.faqat)}
+    <div class="bolim admin"><h3>${L.narxlar}</h3><div class="qator"><span>${L.taom[0][0]} ${L.taom[0][1]}</span><input value="${L.narx1}"></div>
+      ${L.aq.map(([a, b]) => `<div class="qator"><span>${a}</span><b>${b}</b></div>`).join("")}</div>
+    <div class="bolim admin"><h3>${L.borYoq}</h3><div class="qator"><span>${L.aq[0][0]}</span><span class="kalit"></span></div>
+      <div class="qator"><span>${L.baliq}</span><span class="kalit ochiq"></span></div></div>
+    <div class="saqlash">${L.saqla}</div></div>`);
+} else if (kadr === "bron") {
+  const tl = (arr, f) => `<div class="tanlov">${arr.map((x, i) => `<div${i === f ? ' class="faol"' : ""}>${x}</div>`).join("")}</div>`;
+  joy.outerHTML = tel(`${tg(L.bron, L.kafe)}
+    <div class="bolim"><h3>${L.kun}</h3>${tl(L.kunlar, 1)}</div>
+    <div class="bolim"><h3>${L.vaqt}</h3>${tl(L.vaqtlar, 1)}</div>
+    <div class="bolim"><h3>${L.kishi}</h3>${tl(["2", "4", "6", "8+"], 2)}</div>
+    <div class="bolim"><h3>${L.izoh}</h3><div class="qator">${L.izohT}</div></div>
+    <div class="savat-tugma"><span>${L.bronT}</span><span>🪑</span></div>`);
 }
 </script>
 </body>
