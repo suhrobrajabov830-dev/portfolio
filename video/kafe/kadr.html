@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>kafe kadr</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(160deg, #6b2d0f 0%, #a84a1a 45%, #e07a2e 100%);
+    color: #fff; display: flex; flex-direction: column; align-items: center; position: relative;
+  }
+  .sarlavha { width: 100%; padding: 110px 70px 50px; text-align: center; font-size: 72px; font-weight: 800;
+    line-height: 1.12; letter-spacing: -1px; text-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  .demo-belgi { position: absolute; bottom: 38px; left: 0; right: 0; text-align: center; font-size: 30px; opacity: .75; }
+
+  /* Karta */
+  .karta { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 80px 140px; text-align: center; }
+  .karta .belgi { font-size: 260px; margin-bottom: 50px; filter: drop-shadow(0 12px 24px rgba(0,0,0,.3)); }
+  .karta h1 { font-size: 96px; font-weight: 900; line-height: 1.08; letter-spacing: -2px; text-shadow: 0 6px 24px rgba(0,0,0,.3); }
+  .karta p { font-size: 50px; margin-top: 40px; opacity: .93; line-height: 1.25; }
+
+  /* Telefon */
+  .telefon { width: 860px; height: 1500px; border-radius: 70px; background: #0b0b0b; padding: 22px; box-shadow: 0 40px 80px rgba(0,0,0,.45); }
+  .ekran { width: 816px; height: 1456px; border-radius: 50px; overflow: hidden; background: #f6f1ea; color: #2b1d14; display: flex; flex-direction: column; position: relative; }
+  .tg { background: #fff; padding: 34px 40px 26px; display: flex; align-items: center; gap: 24px; border-bottom: 1px solid #eee; }
+  .tg .yop { font-size: 38px; color: #2a8bd8; font-weight: 600; }
+  .tg .nom { font-size: 40px; font-weight: 700; flex: 1; text-align: center; margin-right: 90px; }
+  .tg .nom small { display: block; font-size: 26px; color: #888; font-weight: 500; }
+  .kategoriya { display: flex; gap: 16px; padding: 26px 32px 10px; }
+  .kategoriya span { font-size: 30px; padding: 14px 26px; border-radius: 40px; background: #fff; border: 2px solid #ead9c8; white-space: nowrap; }
+  .kategoriya span.faol { background: #a84a1a; color: #fff; border-color: #a84a1a; }
+  .taomlar { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 22px 32px; }
+  .taom { background: #fff; border-radius: 30px; padding: 20px; box-shadow: 0 6px 18px rgba(80,40,10,.08); }
+  .taom .rasm { height: 190px; border-radius: 22px; background: #fbe9d7; display: flex; align-items: center; justify-content: center; font-size: 130px; }
+  .taom h4 { font-size: 32px; margin: 16px 4px 4px; }
+  .taom .t { font-size: 24px; color: #8a7565; margin: 0 4px 12px; }
+  .taom .past { display: flex; align-items: center; justify-content: space-between; margin: 0 4px; }
+  .taom .narx { font-size: 30px; font-weight: 800; }
+  .taom .qosh { width: 64px; height: 64px; border-radius: 50%; background: #a84a1a; color: #fff; font-size: 44px; display: flex; align-items: center; justify-content: center; }
+  .taom .soni { background: #a84a1a; color: #fff; border-radius: 34px; font-size: 30px; font-weight: 700; padding: 10px 20px; }
+  .savat-tugma { position: absolute; left: 32px; right: 32px; bottom: 36px; background: #2fa355; color: #fff; border-radius: 30px; padding: 30px 36px; font-size: 36px; font-weight: 800; display: flex; justify-content: space-between; box-shadow: 0 12px 30px rgba(47,163,85,.4); }
+
+  /* Savat */
+  .bolim { background: #fff; margin: 22px 32px 0; border-radius: 30px; padding: 28px 32px; }
+  .bolim h3 { font-size: 32px; margin-bottom: 18px; color: #8a7565; font-weight: 600; }
+  .qator { display: flex; justify-content: space-between; align-items: center; font-size: 34px; padding: 14px 0; }
+  .qator b { font-weight: 800; }
+  .tanlov { display: flex; gap: 18px; }
+  .tanlov div { flex: 1; text-align: center; font-size: 32px; padding: 24px 10px; border-radius: 24px; border: 3px solid #ead9c8; }
+  .tanlov div.faol { border-color: #a84a1a; background: #fbe9d7; font-weight: 700; }
+  .jami { font-size: 44px; font-weight: 900; border-top: 2px dashed #ead9c8; margin-top: 10px; padding-top: 22px; }
+
+  /* Chat */
+  .chat { width: 940px; flex: 1; margin-bottom: 140px; border-radius: 50px; overflow: hidden; background: #e6d8c6; box-shadow: 0 40px 80px rgba(0,0,0,.4); display: flex; flex-direction: column; }
+  .chat .tepa { background: #517da2; color: #fff; padding: 36px 44px; display: flex; align-items: center; gap: 26px; }
+  .chat .avatar { width: 96px; height: 96px; border-radius: 50%; background: #e07a2e; display: flex; align-items: center; justify-content: center; font-size: 54px; }
+  .chat .nom { font-size: 44px; font-weight: 700; }
+  .chat .holat { font-size: 32px; opacity: .85; }
+  .chat .ichi { flex: 1; padding: 50px 44px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .pufak { background: #fff; color: #111; border-radius: 34px 34px 34px 8px; padding: 34px 40px; font-size: 38px; line-height: 1.45; white-space: pre-line; box-shadow: 0 4px 10px rgba(0,0,0,.08); }
+  .pufak .vaqt { text-align: right; font-size: 26px; color: #999; margin-top: 10px; }
+  .chat .tugmalar { display: flex; gap: 14px; margin-top: 14px; }
+  .chat .tugmalar div { flex: 1; text-align: center; background: rgba(255,255,255,.75); color: #2a6fa8; font-weight: 700; font-size: 32px; border-radius: 20px; padding: 22px; }
+
+  /* Admin */
+  .admin .qator { border-bottom: 1px solid #f0e6da; }
+  .admin .qator:last-child { border-bottom: 0; }
+  .admin input { font: inherit; font-size: 34px; width: 210px; text-align: right; border: 3px solid #a84a1a; border-radius: 16px; padding: 8px 14px; color: #2b1d14; background: #fffaf4; }
+  .kalit { width: 96px; height: 54px; border-radius: 30px; background: #2fa355; position: relative; }
+  .kalit::after { content: ""; position: absolute; right: 6px; top: 6px; width: 42px; height: 42px; border-radius: 50%; background: #fff; }
+  .kalit.ochiq { background: #ccc; } .kalit.ochiq::after { right: auto; left: 6px; }
+  .saqlash { margin: 30px 32px; background: #a84a1a; color: #fff; text-align: center; border-radius: 30px; padding: 30px; font-size: 38px; font-weight: 800; }
+</style>
+</head>
+<body>
+<div id="joy"></div>
+<div class="demo-belgi">Namunaviy demo · kafe nomi va narxlar xayoliy</div>
+<script>
+const q = new URLSearchParams(location.search);
+const kadr = q.get("kadr"), joy = document.getElementById("joy");
+const sar = t => `<div class="sarlavha">${t}</div>`;
+const tg = (nom, ost) => `<div class="tg"><span class="yop">✕ Yopish</span><div class="nom">${nom}<small>${ost}</small></div></div>`;
+const TAOMLAR = [
+  ["🍛", "Osh", "Choyxona oshi, 1 porsiya", "45 000"],
+  ["🥟", "Manti", "5 dona, qatiq bilan", "38 000"],
+  ["🍢", "Shashlik", "Mol go'shti, 2 six", "42 000"],
+  ["🍜", "Lag'mon", "Qo'lda cho'zilgan", "36 000"],
+  ["🥗", "Achchiq-chuchuk", "Pomidor, piyoz", "15 000"],
+  ["🫖", "Ko'k choy", "Choynakda", "8 000"],
+];
+const t = s => s; // matn
+if (kadr === "karta") {
+  joy.outerHTML = `<div class="karta"><div class="belgi">${q.get("belgi")}</div><h1>${q.get("sarlavha")}</h1>${q.get("ost") ? `<p>${q.get("ost")}</p>` : ""}</div>`;
+} else if (kadr === "menyu") {
+  const tanlangan = { 0: 2, 2: 1, 5: 1 };
+  const kartalar = TAOMLAR.map(([b, n, tv, nx], i) => `<div class="taom"><div class="rasm">${b}</div><h4>${n}</h4><div class="t">${tv}</div>
+    <div class="past"><span class="narx">${nx}</span>${q.get("savat") && tanlangan[i] ? `<span class="soni">− ${tanlangan[i]} +</span>` : `<span class="qosh">+</span>`}</div></div>`).join("");
+  joy.outerHTML = sar(q.get("sarlavha")) + `<div class="telefon"><div class="ekran">${tg("Lazzat kafe", "mini ilova")}
+    <div class="kategoriya"><span class="faol">🍛 Taomlar</span><span>🥗 Salatlar</span><span>🫖 Ichimliklar</span></div>
+    <div class="taomlar">${kartalar}</div>
+    ${q.get("savat") ? `<div class="savat-tugma"><span>🛒 Savat · 4 ta</span><span>140 000 so'm</span></div>` : ""}</div></div>`;
+} else if (kadr === "savat") {
+  joy.outerHTML = sar(q.get("sarlavha")) + `<div class="telefon"><div class="ekran">${tg("Savat", "Lazzat kafe")}
+    <div class="bolim"><h3>Buyurtma</h3>
+      <div class="qator"><span>🍛 Osh × 2</span><b>90 000</b></div>
+      <div class="qator"><span>🍢 Shashlik × 1</span><b>42 000</b></div>
+      <div class="qator"><span>🫖 Ko'k choy × 1</span><b>8 000</b></div></div>
+    <div class="bolim"><h3>Qanday olasiz?</h3>
+      <div class="tanlov"><div class="faol">🚗 Yetkazib berish</div><div>🏃 Olib ketish</div></div></div>
+    <div class="bolim">
+      <div class="qator"><span>Taomlar</span><b>140 000</b></div>
+      <div class="qator"><span>Yetkazib berish</span><b>10 000</b></div>
+      <div class="qator jami"><span>Jami</span><span>150 000 so'm</span></div></div>
+    <div class="savat-tugma"><span>✅ Buyurtma berish</span><span>150 000 so'm</span></div></div></div>`;
+} else if (kadr === "xabar") {
+  const matn = `🔔 <b>Yangi buyurtma #58</b>
+
+🍛 Osh × 2 — 90 000
+🍢 Shashlik × 1 — 42 000
+🫖 Ko'k choy × 1 — 8 000
+🚗 Yetkazib berish — 10 000
+<b>Jami: 150 000 so'm</b>
+
+👤 Jasur
+📞 +998 90 000 00 00
+📍 Navro'z ko'chasi 14
+💵 To'lov: naqd`;
+  joy.outerHTML = sar(q.get("sarlavha")) + `<div class="chat"><div class="tepa"><div class="avatar">🍽</div>
+    <div><div class="nom">Lazzat kafe · buyurtmalar</div><div class="holat">bot</div></div></div>
+    <div class="ichi"><div class="pufak">${matn}<div class="vaqt">12:41</div></div>
+    <div class="tugmalar"><div>✅ Qabul qilindi</div><div>🚗 Yo'lda</div></div></div></div>`;
+} else if (kadr === "admin") {
+  joy.outerHTML = sar(q.get("sarlavha")) + `<div class="telefon"><div class="ekran admin">${tg("Menyu boshqaruvi", "faqat egasi uchun")}
+    <div class="bolim"><h3>Taomlar va narxlar</h3>
+      <div class="qator"><span>🍛 Osh</span><input value="48 000"></div>
+      <div class="qator"><span>🥟 Manti</span><b>38 000</b></div>
+      <div class="qator"><span>🍢 Shashlik</span><b>42 000</b></div>
+      <div class="qator"><span>🍜 Lag'mon</span><b>36 000</b></div></div>
+    <div class="bolim"><h3>Bugun bor-yo'qligi</h3>
+      <div class="qator"><span>🥟 Manti</span><span class="kalit"></span></div>
+      <div class="qator"><span>🐟 Baliq (bugun yo'q)</span><span class="kalit ochiq"></span></div></div>
+    <div class="saqlash">💾 Saqlash</div></div></div>`;
+}
+</script>
+</body>
+</html>
