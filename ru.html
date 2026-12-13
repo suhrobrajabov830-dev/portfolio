@@ -107,10 +107,39 @@
   .navbat-video ul { margin: 10px 0 0 20px; color: var(--kul); font-size: 15px; }
   .navbat-video ul li { margin-bottom: 4px; }
 
+  /* Ishlarim */
+  .ishlar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+  .ish { background: #fff; border: 1px solid var(--chiziq); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+  .ish .rasm { height: 190px; background: var(--och); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .ish .rasm img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .ish .rasm img.vizitka-rasm { object-fit: contain; object-position: center; padding: 16px; }
+  .ish .ichi { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .ish .tur { font-size: 12px; font-weight: 700; color: var(--yashil); text-transform: uppercase; letter-spacing: .5px; }
+  .ish h3 { font-size: 19px; }
+  .ish p { color: var(--kul); font-size: 15px; flex: 1; }
+  .ish .havola { font-weight: 700; text-decoration: none; font-size: 15px; }
+
+  /* Ariza formasi */
+  .ariza { background: var(--och); }
+  .ariza-ichi { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
+  .ariza form { background: #fff; border: 1px solid var(--chiziq); border-radius: 20px; padding: 26px; display: grid; gap: 14px; }
+  .ariza label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+  .ariza input, .ariza select, .ariza textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid var(--chiziq); border-radius: 12px; background: #fbfdfc; color: var(--matn); width: 100%; }
+  .ariza input:focus, .ariza select:focus, .ariza textarea:focus { outline: 2px solid var(--yashil); border-color: transparent; }
+  .ariza textarea { min-height: 110px; resize: vertical; }
+  .ariza button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+  .ariza button:disabled { opacity: .6; cursor: wait; }
+  .ariza .yashirin { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .ariza .holat { font-size: 15px; display: none; padding: 14px 16px; border-radius: 12px; }
+  .ariza .holat.ok { display: block; background: var(--och); color: var(--toq); font-weight: 600; }
+  .ariza .holat.xato { display: block; background: #fdecec; color: #8a1c1c; }
+  .ariza .afzallik { list-style: none; margin-top: 18px; }
+  .ariza .afzallik li { margin: 8px 0; }
+
   @media (max-width: 820px) {
     .bosh, .sinash-ichi { grid-template-columns: 1fr; }
     .bosh h1 { font-size: 34px; }
-    .kartalar, .hujjatlar, .texnik, .navbat-videolar { grid-template-columns: 1fr; }
+    .kartalar, .hujjatlar, .texnik, .navbat-videolar, .ishlar, .ariza-ichi { grid-template-columns: 1fr; }
     .ekranlar { grid-template-columns: 1fr 1fr; }
     .jarayon { grid-template-columns: 1fr 1fr; }
     nav .havolalar a:not(.til) { display: none; }
@@ -126,11 +155,12 @@
     <nav>
       <div class="ism">Suhrob Rajabov</div>
       <div class="havolalar">
+        <a href="#ishlar">Работы</a>
         <a href="#namuna">Пример</a>
         <a href="#sinash">Попробовать</a>
         <a href="#navbat">Бот записи</a>
         <a href="#hujjatlar">Документы</a>
-        <a href="#aloqa">Контакты</a>
+        <a href="#ariza">Заявка</a>
         <a class="til" href="index.html" hreflang="uz">UZ</a>
       </div>
     </nav>
@@ -141,6 +171,7 @@
         <p>Клиент открывает ваш магазин прямо в Telegram, выбирает товары и оформляет заказ. Заказ сразу приходит вам в Telegram. Ничего скачивать не нужно: Telegram и так есть у всех.</p>
         <div class="tugmalar">
           <a class="tugma asosiy" href="https://t.me/suhrobrajab" target="_blank" rel="noopener">✈️ Написать в Telegram</a>
+          <a class="tugma ikkinchi" href="#ariza">📝 Оставить заявку</a>
           <a class="tugma ikkinchi" href="#sinash">Попробовать пример</a>
         </div>
       </div>
@@ -173,6 +204,42 @@
         <li>🧑‍🏫 <b>Научу самостоятельно менять цены и товары.</b> Никакой зависимости от программиста.</li>
       </ul>
       <div class="sohalar"><span>🛒 Магазин</span><span>🍽 Кафе и столовая</span><span>🦷 Клиника</span><span>💅 Салон</span><span>💈 Барбершоп</span><span>🚚 Доставка</span><span>➕ Любой бизнес с клиентами</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="ishlar" style="padding-top:0">
+  <div class="ichki">
+    <h2>Мои работы</h2>
+    <p class="izoh">Каждую можно открыть или попробовать самому.</p>
+    <div class="ishlar">
+      <div class="ish">
+        <div class="rasm"><img src="media/kadr3.jpg" alt="Экран Mini App Ziyoda Market" loading="lazy"></div>
+        <div class="ichi">
+          <span class="tur">Бот + Mini App + сайт</span>
+          <h3>Ziyoda Market</h3>
+          <p>Telegram-приложение для продуктового магазина: каталог, корзина, автоматический расчёт, заказ сразу приходит владельцу. Работает, можно попробовать.</p>
+          <a class="havola" href="#sinash">Попробовать →</a>
+        </div>
+      </div>
+      <div class="ish">
+        <div class="rasm"><img src="media/navbat-tish.jpg?v=5" alt="Демо бота записи" loading="lazy"></div>
+        <div class="ichi">
+          <span class="tur">Telegram-бот · демо</span>
+          <h3>Бот онлайн-записи</h3>
+          <p>Онлайн-запись для стоматологии и салона красоты: свободное время, подтверждение, напоминание. Владелец меняет цены и график с телефона.</p>
+          <a class="havola" href="#navbat">Смотреть видео →</a>
+        </div>
+      </div>
+      <div class="ish">
+        <div class="rasm"><img class="vizitka-rasm" src="vizitka/vizitka-ru-old.png" alt="Дизайн визитки" loading="lazy"></div>
+        <div class="ichi">
+          <span class="tur">Дизайн · печать</span>
+          <h3>Визитка</h3>
+          <p>Визитка 90×50 мм: узбекский, русский и двуязычный варианты. QR-код на обороте ведёт прямо на сайт.</p>
+          <a class="havola" href="vizitka/vizitka-uz-ru.pdf" target="_blank">Открыть PDF →</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -281,6 +348,56 @@
   </div>
 </section>
 
+<section id="ariza" class="ariza">
+  <div class="ichki ariza-ichi">
+    <div>
+      <h2>Оставьте заявку</h2>
+      <p class="izoh">Коротко напишите о вашем бизнесе. Отвечу в течение дня и бесплатно подскажу, какое приложение вам нужно.</p>
+      <ul class="afzallik">
+        <li>✅ Бесплатная консультация</li>
+        <li>✅ Без обязательств</li>
+        <li>✅ Отвечу в Telegram или по телефону</li>
+      </ul>
+    </div>
+    <form id="ariza-forma" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="728aa929-e128-4672-8cd3-3687cd07a152">
+      <input type="hidden" name="subject" value="Новая заявка с сайта (RU)">
+      <input type="checkbox" name="botcheck" class="yashirin" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Ваше имя
+        <input type="text" name="ism" required maxlength="80" autocomplete="name">
+      </label>
+      <label>Телефон или Telegram
+        <input type="text" name="aloqa" required maxlength="80" placeholder="+7 900 123-45-67 или @username">
+      </label>
+      <label>Тип бизнеса
+        <select name="biznes" required>
+          <option value="" disabled selected>Выберите</option>
+          <option>Магазин</option>
+          <option>Кафе или столовая</option>
+          <option>Клиника</option>
+          <option>Салон красоты</option>
+          <option>Барбершоп</option>
+          <option>Доставка</option>
+          <option>Другое</option>
+        </select>
+      </label>
+      <label>Когда хотите начать?
+        <select name="qachon" required>
+          <option value="" disabled selected>Выберите</option>
+          <option>В этом месяце</option>
+          <option>В течение 1–3 месяцев</option>
+          <option>Пока просто интересуюсь</option>
+        </select>
+      </label>
+      <label>Сообщение
+        <textarea name="xabar" maxlength="2000" placeholder="Что хотите сделать? Например: нужен бот для заказов в магазин"></textarea>
+      </label>
+      <button class="tugma asosiy" type="submit">📨 Отправить заявку</button>
+      <div class="holat" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
 <footer id="aloqa">
   <div class="ichki">
     <h2>Сделаю для вашего магазина, кафе, клиники или салона</h2>
@@ -293,6 +410,33 @@
     <div class="past">© 2026 Suhrob Rajabov · Ziyoda Market — демо-проект</div>
   </div>
 </footer>
+
+<script>
+// Ariza formasi: Web3Forms'ga yuboradi, sahifa qayta yuklanmaydi
+(function () {
+  var forma = document.getElementById('ariza-forma');
+  if (!forma) return;
+  var holat = forma.querySelector('.holat');
+  var tugma = forma.querySelector('button[type=submit]');
+  var matn = { ok: '✅ Спасибо! Заявка принята. Отвечу в течение дня.', xato: 'Не удалось отправить. Пожалуйста, напишите в Telegram: @suhrobrajab', kut: 'Отправка...' };
+  forma.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (forma.botcheck.checked) return; // honeypot: bot belgilagan bo'lsa, jim turamiz
+    var asl = tugma.textContent;
+    tugma.disabled = true; tugma.textContent = matn.kut;
+    holat.className = 'holat';
+    fetch(forma.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(forma) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.success) throw new Error(j.message || 'xato');
+        forma.reset();
+        holat.textContent = matn.ok; holat.className = 'holat ok';
+      })
+      .catch(function () { holat.textContent = matn.xato; holat.className = 'holat xato'; })
+      .then(function () { tugma.disabled = false; tugma.textContent = asl; });
+  });
+})();
+</script>
 
 </body>
 </html>
