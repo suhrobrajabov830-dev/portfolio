@@ -3,6 +3,7 @@
 Ishga tushirish (edge-tts o'rnatilgan Python bilan):
     python video/kafe/yasash.py        # o'zbekcha -> media/kafe.mp4, media/kafe.jpg
     python video/kafe/yasash.py ru     # ruscha    -> media/kafe-ru.mp4, media/kafe-ru.jpg
+    python video/kafe/yasash.py ru ssenariy-biznes-ru.json  # Rossiyadagi biznes egalari uchun umumiy video
 Kerak: ffmpeg, Google Chrome.
 """
 import json
@@ -55,7 +56,8 @@ def klip(kadr, ovoz, ovoz_davom, chiqish, qoshimcha=0.6):
 def main():
     til = sys.argv[1] if len(sys.argv) > 1 else "uz"
     oxiri = "" if til == "uz" else f"-{til}"
-    ss = json.loads((PAPKA / f"ssenariy{oxiri}.json").read_text(encoding="utf-8"))
+    fayl = sys.argv[2] if len(sys.argv) > 2 else f"ssenariy{oxiri}.json"  # boshqa ssenariy ham berish mumkin
+    ss = json.loads((PAPKA / fayl).read_text(encoding="utf-8"))
     umumiy = json.loads((PAPKA.parent / "ssenariy.json").read_text(encoding="utf-8"))
     ss.setdefault("kontakt", umumiy["kontakt"])
     ish = Path(tempfile.mkdtemp(prefix="video-kafe-"))
@@ -84,10 +86,11 @@ def main():
     kir = [a for k in klips for a in ("-i", str(k))]
     ulash = "".join(f"[{i}:v][{i}:a]" for i in range(len(klips))) + f"concat=n={len(klips)}:v=1:a=1[v][a]"
     ffmpeg(*kir, "-filter_complex", ulash, "-map", "[v]", "-map", "[a]", *VIDEO_KOD, *AUDIO_KOD, str(ish / "m.mp4"))
-    chiqish = LOYIHA / "media" / f"kafe{oxiri}.mp4"
+    nom = ss.get("chiqish", f"kafe{oxiri}")
+    chiqish = LOYIHA / "media" / f"{nom}.mp4"
     musiqa_qosh(ish / "m.mp4", chiqish)
     ffmpeg("-ss", "1.0", "-i", str(chiqish), "-frames:v", "1", "-vf", "scale=540:960", "-q:v", "4",
-           str(LOYIHA / "media" / f"kafe{oxiri}.jpg"))
+           str(LOYIHA / "media" / f"{nom}.jpg"))
     print(f"Tayyor: {chiqish} ({davomiylik(chiqish):.1f} s)")
 
 
