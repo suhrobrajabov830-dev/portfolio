@@ -214,6 +214,45 @@
     .chiq { opacity: 1; transform: none; transition: none; }
     .almash, .karta, .ish, .paket, .xizmat, .navbat-video { transition: none; }
   }
+
+  /* Narx kalkulyatori */
+  .kalk { display: grid; grid-template-columns: 1.15fr .85fr; gap: 26px; margin-top: 28px; align-items: start; }
+  .kalk-chap, .kalk-natija { background: var(--oq); border: 1px solid var(--chiziq); border-radius: 22px; padding: 24px; }
+  .kalk-qadam { font-size: 13px; font-weight: 800; color: var(--yashil); text-transform: uppercase; letter-spacing: .5px; margin: 4px 0 10px; }
+  .kalk-qadam + .chiplar { margin-bottom: 22px; }
+  .chiplar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 1px solid var(--chiziq); background: var(--maydon); color: var(--matn); border-radius: 99px; padding: 9px 14px; transition: transform .15s, background-color .2s, border-color .2s; }
+  .chip:hover { transform: translateY(-2px); border-color: var(--yashil); }
+  .chip[aria-pressed="true"] { background: var(--yashil); border-color: var(--yashil); color: #fff; }
+  :root[data-mavzu="qora"] .chip[aria-pressed="true"] { color: #08200f; }
+  .ehtiyoj { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ehtiyoj .chip { border-radius: 14px; text-align: left; display: flex; gap: 8px; align-items: flex-start; }
+  .ehtiyoj .chip::before { content: "＋"; font-weight: 800; }
+  .ehtiyoj .chip[aria-pressed="true"]::before { content: "✓"; }
+  .kalk-natija { position: sticky; top: 16px; overflow: hidden; }
+  .kalk-natija .paket-nomi { font-size: 14px; font-weight: 700; color: var(--kul); }
+  .kalk-natija .summa { font-size: 38px; font-weight: 800; color: var(--toq); letter-spacing: -1px; line-height: 1.1; margin: 4px 0 2px; white-space: nowrap; }
+  .kalk-natija .summa small { font-size: 16px; font-weight: 600; color: var(--kul); letter-spacing: 0; }
+  .kalk-natija .oylik { font-size: 14px; color: var(--kul); }
+  .yol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 18px 0; }
+  .yol div { background: var(--och); border-radius: 12px; padding: 10px; font-size: 12px; color: var(--kul); }
+  .yol b { display: block; font-size: 15px; color: var(--toq); }
+  .yol div:first-child { background: var(--sariq); color: #1f2d24; }
+  .yol div:first-child b { color: #1f2d24; }
+  .kalk-natija ul { list-style: none; margin: 6px 0 16px; }
+  .kalk-natija li { font-size: 14px; margin: 5px 0; padding-left: 22px; position: relative; }
+  .kalk-natija li::before { content: "✓"; position: absolute; left: 0; color: var(--yashil); font-weight: 800; }
+  .xabar-namuna { background: var(--och); border-radius: 16px; padding: 12px 14px; margin-bottom: 16px; font-size: 14px; }
+  .xabar-namuna .sarlavha { font-size: 12px; color: var(--kul); margin-bottom: 6px; }
+  .pufak { background: var(--oq); border: 1px solid var(--chiziq); border-radius: 14px 14px 14px 4px; padding: 10px 12px; white-space: pre-line; animation: pufak .45s ease; }
+  @keyframes pufak { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+  .kalk-natija .tugma { display: block; text-align: center; border: 0; cursor: pointer; font: inherit; font-weight: 700; width: 100%; }
+  .kalk-natija .namuna-havola { display: block; text-align: center; margin-top: 10px; font-size: 14px; font-weight: 700; text-decoration: none; }
+  .kalk-izoh { font-size: 12px; color: var(--kul); margin-top: 12px; text-align: center; }
+  .summa.sakra { animation: sakra .4s ease; }
+  @keyframes sakra { 40% { transform: scale(1.06); } }
+  @media (max-width: 820px) { .kalk, .ehtiyoj { grid-template-columns: 1fr; } .kalk-natija { position: static; } }
+  @media (prefers-reduced-motion: reduce) { .pufak, .summa.sakra { animation: none; } }
 </style>
 <link rel="canonical" href="https://suhrobrajabov.ru/ru.html">
 <link rel="alternate" hreflang="uz" href="https://suhrobrajabov.ru/">
@@ -239,7 +278,7 @@
         <a href="#sinash">Попробовать</a>
         <a href="#navbat">Бот записи</a>
         <a href="#hujjatlar">Документы</a>
-        <a href="#narxlar">Цены</a>
+        <a href="#kalkulyator">Калькулятор</a><a href="#narxlar">Цены</a>
         <a href="#xizmatlar">Услуги</a>
         <a href="#ariza">Заявка</a>
         <a class="til" href="index.html" hreflang="uz">UZ</a>
@@ -454,6 +493,33 @@
         <span>Python</span><span>Starlette</span><span>python-telegram-bot</span><span>Telegram Mini App</span><span>SQLite</span><span>JavaScript</span><span>Render</span><span>ffmpeg</span>
       </div>
     </details>
+  </div>
+</section>
+
+<section id="kalkulyator" style="padding-top:0">
+  <div class="ichki">
+    <h2>🧮 Посчитайте цену за 30 секунд</h2>
+    <p class="izoh">Выберите сферу и что нужно. Сразу увидите подходящий пакет, стартовую цену и какое сообщение будет приходить вам в Telegram.</p>
+    <div class="kalk">
+      <div class="kalk-chap">
+        <div class="kalk-qadam">1. Ваш бизнес</div>
+        <div class="chiplar"><button type="button" class="chip" data-soha aria-pressed="false">🛒 Магазин</button><button type="button" class="chip" data-soha aria-pressed="false">🍽 Кафе</button><button type="button" class="chip" data-soha aria-pressed="false">🍲 Ресторан</button><button type="button" class="chip" data-soha aria-pressed="false">🦷 Клиника</button><button type="button" class="chip" data-soha aria-pressed="false">💅 Салон</button><button type="button" class="chip" data-soha aria-pressed="false">💈 Барбершоп</button><button type="button" class="chip" data-soha aria-pressed="false">🚚 Доставка</button><button type="button" class="chip" data-soha aria-pressed="false">🏋️ Фитнес</button><button type="button" class="chip" data-soha aria-pressed="false">📚 Учебный центр</button><button type="button" class="chip" data-soha aria-pressed="false">🚗 Автосервис</button><button type="button" class="chip" data-soha aria-pressed="false">🏨 Гостиница</button><button type="button" class="chip" data-soha aria-pressed="false">➕ Другое</button></div>
+        <div class="kalk-qadam">2. Что нужно? (можно несколько)</div>
+        <div class="chiplar ehtiyoj"><button type="button" class="chip" data-ehtiyoj="royxat" aria-pressed="false">Список услуг или товаров</button><button type="button" class="chip" data-ehtiyoj="ariza" aria-pressed="false">Заявки / заказы сразу мне в Telegram</button><button type="button" class="chip" data-ehtiyoj="navbat" aria-pressed="false">Онлайн-запись (день и время)</button><button type="button" class="chip" data-ehtiyoj="katalog" aria-pressed="false">Каталог с фото и корзина</button><button type="button" class="chip" data-ehtiyoj="hisob" aria-pressed="false">Автоподсчёт цены, скидки, доставки</button><button type="button" class="chip" data-ehtiyoj="bron" aria-pressed="false">Бронь столов</button><button type="button" class="chip" data-ehtiyoj="sayt" aria-pressed="false">Сайт на своём домене</button><button type="button" class="chip" data-ehtiyoj="video" aria-pressed="false">Рекламное видео и презентация</button></div>
+      </div>
+      <div class="kalk-natija" aria-live="polite">
+        <div class="paket-nomi">Telegram-бот — цена от:</div>
+        <div class="summa">0 <small>₽</small></div>
+        <div class="oylik">Дальше сервер и поддержка: от 3 000 ₽ в месяц, можно отключить в любой месяц.</div>
+        <div class="yol"><div><b>0 ₽</b>1-я неделя — тест</div><div><b>Есть результат</b>оплата один раз</div><div><b>Нет результата</b>ничего не платите</div></div>
+        <div style="font-weight:700;font-size:14px">Вы получите:</div>
+        <ul></ul>
+        <div class="xabar-namuna"><div class="sarlavha">📩 Так будет выглядеть сообщение вам в Telegram (пример):</div><div class="pufak"></div></div>
+        <button type="button" class="tugma asosiy kalk-ariza">📝 Оставить заявку с этим расчётом</button>
+        <a class="namuna-havola" href="#ishlar">Посмотреть похожую работу →</a>
+        <p class="kalk-izoh">Это стартовая цена. Точную назову бесплатно после первого разговора.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -694,6 +760,77 @@
       e.style.transitionDelay = (n % 3) * 80 + 'ms';
       k.observe(e);
     });
+  })();
+</script>
+<script>
+  // Narx kalkulyatori: soha + ehtiyojlar -> paket, narx, xabar namunasi, forma
+  (function () {
+    var D = {"sohalar": [["🛒", "Магазин", "Магазин", "dokon"], ["🍽", "Кафе", "Кафе или столовая", "kafe"], ["🍲", "Ресторан", "Ресторан", "kafe"], ["🦷", "Клиника", "Клиника", "navbat"], ["💅", "Салон", "Салон красоты", "navbat"], ["💈", "Барбершоп", "Барбершоп", "navbat"], ["🚚", "Доставка", "Доставка", "dokon"], ["🏋️", "Фитнес", "Фитнес или спорт", "navbat"], ["📚", "Учебный центр", "Учебный центр", "navbat"], ["🚗", "Автосервис", "Автосервис", "navbat"], ["🏨", "Гостиница", "Гостиница", "navbat"], ["➕", "Другое", "Другое", "boshqa"]], "ehtiyojlar": [["royxat", 1, "Список услуг или товаров"], ["ariza", 1, "Заявки / заказы сразу мне в Telegram"], ["navbat", 1, "Онлайн-запись (день и время)"], ["katalog", 2, "Каталог с фото и корзина"], ["hisob", 2, "Автоподсчёт цены, скидки, доставки"], ["bron", 2, "Бронь столов"], ["sayt", 3, "Сайт на своём домене"], ["video", 3, "Рекламное видео и презентация"]], "xabarlar": {"dokon": "🛒 Новый заказ #128\n👤 Анна, +7 9•• ••• •• 12\n• Капучино × 2\n• Хлеб × 1\n💰 Итого: 640 ₽ · 🚚 доставка", "kafe": "🍽 Новый заказ · стол 3\n• Лагман × 2\n• Чай × 1\n💰 Итого: 1 150 ₽", "bron": "📅 Забронирован стол\n👤 Игорь, 4 гостя\n🕖 Сегодня, 19:00\n📞 +7 9•• ••• •• 45", "navbat": "📅 Новая запись\n👤 Мария, +7 9•• ••• •• 08\n💼 Услуга: консультация\n🕑 Завтра, 14:30", "boshqa": "📩 Новая заявка\n👤 Алексей, +7 9•• ••• •• 77\n💬 «Хочу узнать цены»"}, "namunalar": {"dokon": "#namuna", "kafe": "#kafe", "navbat": "#navbat", "boshqa": "#ishlar"}, "nomq": " — цена от:", "dan": "₽", "forma_matn": "Из калькулятора: пакет «{paket}» (от {narx}). Нужно: {royxat}.", "paketlar": {"1": ["Telegram-бот", 15000], "2": ["Бот + Mini App", 30000], "3": ["Бот + Mini App + сайт", 45000]}};
+    var box = document.getElementById('kalkulyator'); if (!box) return;
+    var soha = null, tanlangan = {};
+    var $ = function (s) { return box.querySelector(s); };
+    var summaEl = $('.summa'), nomEl = $('.paket-nomi'), ulEl = $('.kalk-natija ul'), pufak = $('.pufak'), namuna = $('.namuna-havola');
+    var hozirgi = 0;
+    function fmt(n) { return n.toLocaleString('ru-RU').replace(/ /g, ' '); }
+    function sana(yangi) {
+      var bosh = hozirgi, t0 = performance.now(), dur = 600;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) dur = 0;
+      summaEl.classList.remove('sakra'); void summaEl.offsetWidth; summaEl.classList.add('sakra');
+      function q(t) {
+        var k = dur ? Math.min(1, (t - t0) / dur) : 1; k = 1 - Math.pow(1 - k, 3);
+        summaEl.firstChild.nodeValue = fmt(Math.round(bosh + (yangi - bosh) * k)) + ' ';
+        if (k < 1) requestAnimationFrame(q);
+      }
+      requestAnimationFrame(q); hozirgi = yangi;
+    }
+    function yangila() {
+      var daraja = 1, royxat = [];
+      D.ehtiyojlar.forEach(function (e) { if (tanlangan[e[0]]) { daraja = Math.max(daraja, e[1]); royxat.push(e[2]); } });
+      var p = D.paketlar[daraja];
+      nomEl.textContent = p[0] + (D.nomq || '');
+      sana(p[1]);
+      ulEl.innerHTML = '';
+      (royxat.length ? royxat : [D.ehtiyojlar[0][2], D.ehtiyojlar[1][2]]).forEach(function (r) {
+        var li = document.createElement('li'); li.textContent = r; ulEl.appendChild(li);
+      });
+      var tur = soha ? soha[3] : 'boshqa';
+      var xabarTur = tanlangan.bron ? 'bron' : (tanlangan.navbat ? 'navbat' : tur);
+      if (soha === null) xabarTur = 'boshqa';
+      pufak.textContent = D.xabarlar[xabarTur];
+      pufak.style.animation = 'none'; void pufak.offsetWidth; pufak.style.animation = '';
+      namuna.href = D.namunalar[tur];
+      box.dataset.paket = p[0]; box.dataset.narx = fmt(p[1]) + ' ' + D.dan; box.dataset.royxat = royxat.join(', ') || D.ehtiyojlar[1][2];
+    }
+    // standart tanlovlar har bir soha uchun
+    var standart = { dokon: ['royxat','ariza','katalog','hisob'], kafe: ['royxat','ariza','katalog'], navbat: ['royxat','navbat'], boshqa: ['royxat','ariza'] };
+    box.querySelectorAll('[data-soha]').forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        box.querySelectorAll('[data-soha]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        soha = D.sohalar[i];
+        tanlangan = {};
+        standart[soha[3]].forEach(function (k) { tanlangan[k] = true; });
+        if (soha[2] === D.sohalar[1][2] || soha[2] === D.sohalar[2][2]) tanlangan.bron = true; // kafe/restoran: bron ham
+        box.querySelectorAll('[data-ehtiyoj]').forEach(function (x) { x.setAttribute('aria-pressed', tanlangan[x.dataset.ehtiyoj] ? 'true' : 'false'); });
+        yangila();
+      });
+    });
+    box.querySelectorAll('[data-ehtiyoj]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.dataset.ehtiyoj; tanlangan[k] = !tanlangan[k];
+        b.setAttribute('aria-pressed', tanlangan[k] ? 'true' : 'false');
+        yangila();
+      });
+    });
+    $('.kalk-ariza').addEventListener('click', function () {
+      var f = document.querySelector('#ariza form');
+      if (soha) { var sel = f.querySelector('[name=biznes]'); sel.value = soha[2]; }
+      var ta = f.querySelector('[name=xabar]');
+      ta.value = D.forma_matn.replace('{paket}', box.dataset.paket).replace('{narx}', box.dataset.narx).replace('{royxat}', box.dataset.royxat);
+      document.getElementById('ariza').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(function () { f.querySelector('[name=ism]').focus({ preventScroll: true }); }, 700);
+    });
+    yangila();
   })();
 </script>
 </body>
