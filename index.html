@@ -269,6 +269,76 @@
   .mavzu-tugma .ik { width: 18px; height: 18px; }
   h1, h2, h3, .narx, .summa { font-feature-settings: "ss01"; }
   h1, h2 { font-weight: 800; }
+
+  /* ===== Dizayn v2 (DESIGN.md) ===== */
+  :root { --sariq: var(--yashil); --fon2: #ffffff; }
+  :root[data-mavzu="qora"] { --fon2: #101812; }
+  body { font-size: 16px; line-height: 1.6; }
+  section { padding: 96px 0; }
+  section[style*="padding-top:0"] { padding-top: 96px !important; }
+  main > section:nth-of-type(even), body > section:nth-of-type(even) { background: var(--fon2); }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -1px; margin-bottom: 16px; }
+  .izoh { font-size: 18px; line-height: 1.6; margin-bottom: 8px; }
+  h3 { letter-spacing: -.2px; }
+
+  /* Menyu: yopishqoq, oq */
+  .menyu { margin: 0; display: block; flex-wrap: nowrap; position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--fon) 85%, transparent); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid var(--chiziq); }
+  .menyu .ichki { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .menyu .ism { font-weight: 800; font-size: 18px; letter-spacing: -.3px; color: var(--matn); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+  .menyu .ism img { width: 30px; height: 30px; }
+  .menyu .havolalar { display: flex; align-items: center; gap: 4px; }
+  .menyu .havolalar a { color: var(--kul); text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 12px; border-radius: 10px; margin: 0; opacity: 1; }
+  .menyu .havolalar a:hover { color: var(--matn); background: var(--och); }
+  .menyu .havolalar a.cta { background: var(--yashil); color: #fff; font-weight: 700; margin-left: 6px; }
+  .menyu .havolalar a.cta:hover { background: var(--toq); color: #fff; }
+  :root[data-mavzu="qora"] .menyu .havolalar a.cta { color: #0c130f; }
+  .menyu .t-qisqa { display: none; }
+  .menyu .ism, .menyu a.cta { white-space: nowrap; }
+  .menyu .mavzu-tugma { background: transparent; border: 1px solid var(--chiziq); color: var(--matn); width: 38px; height: 36px; border-radius: 10px; margin-left: 4px; }
+
+  /* Bosh qism: ochiq fon */
+  header { background: radial-gradient(900px 420px at 85% 10%, color-mix(in srgb, var(--yashil) 14%, transparent), transparent 70%), var(--fon); color: var(--matn); padding: 72px 0 96px; }
+  :root[data-mavzu="qora"] header { background: radial-gradient(900px 420px at 85% 10%, color-mix(in srgb, var(--yashil) 18%, transparent), transparent 70%), var(--fon); }
+  .bosh { gap: 56px; }
+  .bosh h1 { font-size: clamp(38px, 5.6vw, 64px); line-height: 1.04; letter-spacing: -2px; font-weight: 800; margin-bottom: 22px; }
+  .bosh h1 .almash { color: var(--yashil); }
+  .bosh p { font-size: 19px; color: var(--kul); opacity: 1; max-width: 560px; margin-bottom: 32px; }
+  header .shior { transform: none; box-shadow: none; background: var(--och); color: var(--toq); font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 99px; margin: 0 0 22px; border: 1px solid color-mix(in srgb, var(--yashil) 25%, transparent); }
+  header .shior .ik { width: 16px; height: 16px; }
+  :root[data-mavzu="qora"] header .shior { color: var(--toq); }
+  .tugma { border-radius: 12px; padding: 14px 22px; transition: transform .15s, background-color .2s, box-shadow .2s; }
+  .tugma.asosiy { background: var(--yashil); color: #fff; box-shadow: 0 8px 20px color-mix(in srgb, var(--yashil) 30%, transparent); }
+  .tugma.asosiy:hover { background: var(--toq); transform: translateY(-1px); }
+  :root[data-mavzu="qora"] .tugma.asosiy { color: #0c130f; }
+  header .tugma.ikkinchi { background: var(--oq); color: var(--matn); border: 1px solid var(--chiziq); }
+  header .tugma.ikkinchi:hover { border-color: var(--yashil); }
+  header .showcase { color: var(--kul); background: transparent; border: 1px solid var(--chiziq); }
+  header .video-quti small { color: var(--kul); }
+  header video { border-radius: 24px; box-shadow: 0 30px 60px -20px var(--soya), 0 0 0 1px var(--chiziq); }
+
+  /* Kartalar: yengil, bir xil */
+  .karta, .ish, .paket, .xizmat, .hujjat, .navbat-video { border-radius: 20px; border-color: var(--chiziq); box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+  .karta:hover, .ish:hover, .paket:hover, .xizmat:hover, .navbat-video:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -12px var(--soya); }
+  .vada { border: 1px solid var(--chiziq); border-left: 4px solid var(--yashil); }
+  .oqish { background: var(--yashil); }
+
+  /* Pastki qism */
+  footer { padding: 96px 0 40px; }
+  footer h2 { color: #fff; }
+  footer .shior { transform: none; background: rgba(255,255,255,.12); color: #fff; font-size: 15px; font-weight: 600; box-shadow: none; border: 1px solid rgba(255,255,255,.25); }
+  footer .tugma.asosiy { background: #fff; color: var(--toq-fon); box-shadow: none; }
+
+  @media (max-width: 860px) {
+    .menyu .havolalar a:not(.cta):not(.til) { display: none; }
+    .menyu .havolalar a.cta { display: inline-flex; padding: 8px 12px; font-size: 14px; }
+    .menyu .ism { font-size: 16px; }
+    .menyu .t-uzun { display: none; }
+    .menyu .t-qisqa { display: inline; }
+    .menyu .havolalar a.til { padding: 8px; }
+    header .tugmalar .tugma { flex: 1 1 100%; justify-content: center; }
+    header { padding: 40px 0 64px; }
+    section, section[style*="padding-top:0"] { padding: 64px 0 !important; }
+  }
 </style>
 <script>
   // Mavzuni sahifa chizilishidan oldin qo'yamiz, aks holda oq rang bir lahza "yaltirab" ketadi
@@ -282,26 +352,14 @@
 <body>
 <div class="oqish" aria-hidden="true"></div>
 
+<nav class="menyu"><div class="ichki"><a class="ism" href="index.html">Suhrob Rajabov</a><div class="havolalar"><a href="#ishlar">Ishlarim</a><a href="#navbat">Namunalar</a><a href="#kalkulyator">Kalkulyator</a><a href="#narxlar">Narxlar</a><a class="til" href="ru.html" hreflang="ru">RU</a><a class="cta" href="#ariza"><span class="t-uzun">Ariza qoldirish</span><span class="t-qisqa">Ariza</span></a><button class="mavzu-tugma" type="button" aria-label="Qorong'i mavzu"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/></svg></button></div></div></nav>
+
 <header>
   <div class="ichki">
-    <nav>
-      <div class="ism">Suhrob Rajabov</div>
-      <div class="havolalar">
-        <a href="#ishlar">Ishlarim</a>
-        <a href="#namuna">Namuna</a>
-        <a href="#sinash">Sinab ko'rish</a>
-        <a href="#navbat">Navbat boti</a>
-        <a href="#hujjatlar">Hujjatlar</a>
-        <a href="#kalkulyator">Kalkulyator</a><a href="#narxlar">Narxlar</a>
-        <a href="#xizmatlar">Xizmatlar</a>
-        <a href="#ariza">Ariza</a>
-        <a class="til" href="ru.html" hreflang="ru">RU</a>
-      <button class="mavzu-tugma" type="button" aria-label="Qorong'i mavzu"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/></svg></button></div>
-    </nav>
     <div class="bosh">
       <div>
-        <h1><span class="almash" data-sozlar="Biznesingiz|Do'koningiz|Kafengiz|Saloningiz|Klinikangiz|Biznesingiz">Biznesingiz</span> uchun Telegram ilova</h1>
         <div class="shior"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3h10v8h-3l-4 2v-2h-3l0 -8"/><path d="M15 16v4a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1h2"/><path d="M10 18v.01"/></svg> Qo'ng'iroq kutmang: buyurtma o'zi keladi</div>
+        <h1><span class="almash" data-sozlar="Biznesingiz|Do'koningiz|Kafengiz|Saloningiz|Klinikangiz|Biznesingiz">Biznesingiz</span> uchun Telegram ilova</h1>
         <p>Do'kon, kafe, restoran, salon yoki klinika: mijoz Telegramda biznesingizni ochadi, buyurtma beradi yoki navbatga yoziladi. Xabar darhol sizning Telegramingizga keladi. Ilova yuklash shart emas: Telegram hammada bor.</p>
         <div class="tugmalar">
           <a class="tugma asosiy" href="https://t.me/suhrobrajab" target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Telegramda yozing</a>
