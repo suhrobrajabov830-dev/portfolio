@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suhrob Rajabov — Xizmat ko'rsatish biznesi uchun Telegram ilovalar</title>
-<meta name="description" content="Do'kon, kafe, restoran, salon, klinika va har qanday xizmat ko'rsatish biznesi uchun Telegram ilova: mijoz Telegramda buyurtma beradi yoki navbatga yoziladi, xabar darhol sizga keladi. Ishlab turgan namuna: Ziyoda Market.">
-<meta property="og:title" content="Biznesingiz uchun Telegram ilova — Suhrob Rajabov">
-<meta property="og:description" content="Ishlab turgan namuna: Ziyoda Market. Ilova yuklash shart emas — Telegram hammada bor.">
+<title>Suhrob Rajabov — Telegram bot, Mini App va biznesni avtomatlashtirish</title>
+<meta name="description" content="Kichik va o'rta biznes uchun Telegram bot, Mini App, sayt va avtomatlashtirish: buyurtma, navbat va hisob o'zi ishlaydi. Bepul konsultatsiya va demo.">
+<meta property="og:title" content="Telegram bot, Mini App va biznesni avtomatlashtirish — Suhrob Rajabov">
+<meta property="og:description" content="Buyurtma, navbat va hisob o'zi ishlasin. Ishlab turgan namuna: Ziyoda Market. Bepul konsultatsiya va demo.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://suhrobrajabov.ru/">
 <meta property="og:locale" content="uz_UZ">
@@ -375,6 +375,56 @@
     .menyu .ism { font-size: 15px; }
     .jarayon { grid-template-columns: 1fr; }
   }
+
+  /* 2-bosqich: yangi bo'limlar */
+  .bosh h1 .urgu { color: var(--yashil); }
+  .ishonch { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 22px; color: var(--kul); font-size: 15px; }
+  .ishonch li { display: inline-flex; align-items: center; gap: 6px; }
+  .ishonch .ik { color: var(--yashil); width: 18px; height: 18px; }
+  .ishonch a { font-weight: 700; }
+  .kartalar.tort { grid-template-columns: repeat(4, 1fr); }
+  .xizmat4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 30px; }
+  .xk { background: var(--oq); border: 1px solid var(--chiziq); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+  .xk .bosh-qator { display: flex; align-items: center; gap: 14px; }
+  .xk .b { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 14px; background: var(--och); color: var(--yashil); flex: none; }
+  .xk .b .ik { width: 28px; height: 28px; }
+  .xk h3 { font-size: 21px; }
+  .xk dl { display: grid; gap: 8px; flex: 1; }
+  .xk dt { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--yashil); }
+  .xk dd { color: var(--kul); font-size: 15px; margin: 0 0 4px; }
+  .xk .xk-past { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--chiziq); padding-top: 14px; }
+  .xk .xk-narx { font-weight: 800; color: var(--toq); font-size: 17px; }
+  .xk .xk-past a { font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  .ishlar.tort { grid-template-columns: repeat(2, 1fr); }
+  .ish .rasm.ikon-rasm .ik { width: 64px; height: 64px; color: var(--yashil); }
+  .ish .func { color: var(--matn); font-size: 14px; }
+  .ish .func b, .ish .tex b { font-weight: 700; }
+  .ish .teglar { margin-top: 2px; }
+  .ish .isbot { font-size: 13px; color: var(--toq); background: var(--och); border-radius: 10px; padding: 6px 10px; align-self: flex-start; }
+  .jarayon.besh { grid-template-columns: repeat(5, 1fr); }
+  .yordam { background: var(--oq); border: 1px solid var(--chiziq); border-left: 4px solid var(--yashil); border-radius: 18px; padding: 22px 24px; margin-top: 18px; }
+  .yordam h3 { font-size: 19px; margin-bottom: 4px; }
+  .yordam > p { color: var(--kul); margin-bottom: 10px; }
+  .yordam ul { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+  .yordam li { padding-left: 24px; position: relative; font-size: 15px; }
+  .yordam li::before { content: "✓"; position: absolute; left: 0; color: var(--yashil); font-weight: 800; }
+  .narx-qosh { margin-top: 18px; color: var(--kul); font-size: 15px; }
+  .men { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: start; background: var(--oq); border: 1px solid var(--chiziq); border-radius: 20px; padding: 28px; margin-top: 24px; }
+  .men .avatar { width: 120px; height: 120px; border-radius: 28px; background: var(--yashil); color: #fff; font-size: 44px; font-weight: 800; display: flex; align-items: center; justify-content: center; letter-spacing: -1px; }
+  :root[data-mavzu="qora"] .men .avatar { color: #0c130f; }
+  .men p { margin-bottom: 10px; font-size: 17px; }
+  .men .men-havolalar { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; }
+  .men .men-havolalar a { font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  .savollar details { margin-top: 12px; padding: 0; }
+  .savollar summary { padding: 18px 22px; min-height: 44px; list-style-position: outside; }
+  .savollar details p { padding: 0 22px 18px; color: var(--kul); }
+  @media (max-width: 960px) { .jarayon.besh { grid-template-columns: repeat(2, 1fr); } .kartalar.tort { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 820px) {
+    .xizmat4, .ishlar.tort, .kartalar.tort, .yordam ul { grid-template-columns: 1fr; }
+    .men { grid-template-columns: 1fr; padding: 22px; }
+    .men .avatar { width: 84px; height: 84px; font-size: 32px; border-radius: 22px; }
+  }
+  @media (max-width: 400px) { .jarayon.besh { grid-template-columns: 1fr; } }
   .tg-suzuvchi { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: none; align-items: center; gap: 8px; background: var(--yashil); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 0 18px; min-height: 52px; border-radius: 99px; box-shadow: 0 10px 24px rgba(0,0,0,.25); opacity: 0; transform: translateY(16px); transition: opacity .25s, transform .25s; pointer-events: none; }
   .tg-suzuvchi .ik { width: 22px; height: 22px; }
   :root[data-mavzu="qora"] .tg-suzuvchi { color: #0c130f; }
@@ -396,21 +446,20 @@
 <body>
 <div class="oqish" aria-hidden="true"></div>
 
-<nav class="menyu"><div class="ichki"><a class="ism" href="/">Suhrob Rajabov</a><div class="havolalar"><a href="#ishlar">Ishlarim</a><a href="#navbat">Namunalar</a><a href="#kalkulyator">Kalkulyator</a><a href="#narxlar">Narxlar</a><a class="til" href="ru.html" hreflang="ru">RU</a><a class="cta" href="#ariza"><span class="t-uzun">Ariza qoldirish</span><span class="t-qisqa">Ariza</span></a><button class="menyu-tugma" type="button" aria-label="Menyu" aria-expanded="false" aria-controls="mobil-menyu"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l16 0"/><path d="M4 12l16 0"/><path d="M4 18l16 0"/></svg></button><button class="mavzu-tugma" type="button" aria-label="Qorong'i mavzu"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/></svg></button></div></div><div class="mobil-menyu" id="mobil-menyu"><a href="#ishlar">Ishlarim</a><a href="#navbat">Namunalar</a><a href="#kalkulyator">Kalkulyator</a><a href="#narxlar">Narxlar</a><a href="#ariza">Ariza qoldirish</a><a class="mm-til" href="ru.html" hreflang="ru">Русская версия</a></div></nav>
+<nav class="menyu"><div class="ichki"><a class="ism" href="/">Suhrob Rajabov</a><div class="havolalar"><a href="#xizmatlar">Xizmatlar</a><a href="#ishlar">Ishlarim</a><a href="#narxlar">Narxlar</a><a href="#savollar">Savollar</a><a class="til" href="ru.html" hreflang="ru">RU</a><a class="cta" href="#ariza"><span class="t-uzun">Ariza qoldirish</span><span class="t-qisqa">Ariza</span></a><button class="menyu-tugma" type="button" aria-label="Menyu" aria-expanded="false" aria-controls="mobil-menyu"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l16 0"/><path d="M4 12l16 0"/><path d="M4 18l16 0"/></svg></button><button class="mavzu-tugma" type="button" aria-label="Qorong'i mavzu"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/></svg></button></div></div><div class="mobil-menyu" id="mobil-menyu"><a href="#xizmatlar">Xizmatlar</a><a href="#ishlar">Ishlarim</a><a href="#kalkulyator">Kalkulyator</a><a href="#narxlar">Narxlar</a><a href="#savollar">Savollar</a><a href="#ariza">Ariza qoldirish</a><a class="mm-til" href="ru.html" hreflang="ru">Русская версия</a></div></nav>
 
 <header>
   <div class="ichki">
     <div class="bosh">
       <div>
-        <div class="shior"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3h10v8h-3l-4 2v-2h-3l0 -8"/><path d="M15 16v4a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1h2"/><path d="M10 18v.01"/></svg> Qo'ng'iroq kutmang: buyurtma o'zi keladi</div>
-        <h1><span class="almash" data-sozlar="Biznesingiz|Do'koningiz|Kafengiz|Saloningiz|Klinikangiz|Biznesingiz">Biznesingiz</span> uchun Telegram ilova</h1>
-        <p>Do'kon, kafe, restoran, salon yoki klinika: mijoz Telegramda biznesingizni ochadi, buyurtma beradi yoki navbatga yoziladi. Xabar darhol sizning Telegramingizga keladi. Ilova yuklash shart emas: Telegram hammada bor.</p>
+        <div class="shior"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg> Telegram bot · Mini App · Avtomatlashtirish · Sayt</div>
+        <h1>Buyurtma, navbat va hisob <span class="urgu">o'zi ishlasin</span></h1>
+        <p>Kichik va o'rta biznes uchun Telegram bot, Mini App va avtomatlashtirish qilaman. Buyurtmalar tartibli keladi, hisob o'zi yuritiladi, mijozga tez javob beriladi. Siz esa qo'lda qilinadigan ishga vaqt sarflamaysiz.</p>
         <div class="tugmalar">
-          <a class="tugma asosiy" href="https://t.me/suhrobrajab?text=Salom%21%20Saytingizdan%20yozyapman.%20Biznesim%20uchun%20Telegram%20bot%20kerak%20edi." target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Telegramda yozing</a>
-          <a class="tugma ikkinchi" href="#ariza"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/></svg> Ariza qoldirish</a>
-          <a class="tugma ikkinchi" href="#sinash">Namunani sinab ko'ring</a>
+          <a class="tugma asosiy" href="https://t.me/suhrobrajab?text=Salom%21%20Saytingizdan%20yozyapman.%20Biznesim%20uchun%20Telegram%20bot%20kerak%20edi." target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Bepul konsultatsiya</a>
+          <a class="tugma ikkinchi" href="#kalkulyator"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -14"/><path d="M8 8a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -1"/><path d="M8 14l0 .01"/><path d="M12 14l0 .01"/><path d="M16 14l0 .01"/><path d="M8 17l0 .01"/><path d="M12 17l0 .01"/><path d="M16 17l0 .01"/></svg> Narxni hisoblash</a>
         </div>
-        <a class="showcase" href="https://vibecoding.uz/klub" target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245"/></svg> Loyiha Claude Club Showcase'ga qo'yilgan ↗</a>
+        <ul class="ishonch"><li><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10"/></svg> Ishlab turgan demo: <a href="#sinash">sinab ko'ring</a></li><li><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10"/></svg> 1 kun ichida javob</li><li><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10"/></svg> Ishga tushgandan keyin texnik yordam</li></ul>
       </div>
       <div class="video-quti">
         <video src="media/reklama.mp4?v=5" poster="media/kadr1.jpg" controls playsinline preload="metadata"></video>
@@ -420,42 +469,42 @@
   </div>
 </header>
 
-<section>
+<section id="muammo">
   <div class="ichki">
-    <h2>Biznes egasiga nima beradi?</h2>
-    <p class="izoh">Telefon qo'ng'irog'i bilan buyurtma olish sekin va xatoli. Ilova bu ishni o'zi bajaradi.</p>
-    <div class="kartalar">
-      <div class="karta"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l18 -18"/><path d="M5.831 14.161a15.946 15.946 0 0 1 -2.831 -8.161a2 2 0 0 1 2 -2h4l2 5l-2.5 1.5c.108 .22 .223 .435 .345 .645m1.751 2.277c.843 .84 1.822 1.544 2.904 2.078l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a15.963 15.963 0 0 1 -10.344 -4.657"/></svg></div><h3>Xaridor yo'qolmaydi</h3><p>Band paytda ham buyurtma qabul qilinadi. Javobsiz qolgan qo'ng'iroq yo'q.</p></div>
-      <div class="karta"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -14"/><path d="M8 8a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -1"/><path d="M8 14l0 .01"/><path d="M12 14l0 .01"/><path d="M16 14l0 .01"/><path d="M8 17l0 .01"/><path d="M12 17l0 .01"/><path d="M16 17l0 .01"/></svg></div><h3>Hisob avtomatik</h3><p>Narx, chegirma va yetkazib berish narxini ilova o'zi hisoblaydi. Xato bo'lmaydi.</p></div>
-      <div class="karta"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M4 13h3l3 3h4l3 -3h3"/></svg></div><h3>Buyurtma darhol keladi</h3><p>Ism, telefon, manzil va ro'yxat tayyor holda Telegramingizga keladi.</p></div>
-      <div class="karta"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/><path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25"/><path d="M12.5 15.5l2 2"/><path d="M15 13l2 2"/></svg></div><h3>Vositachisiz</h3><p>Komissiya yo'q. Xaridor do'kon narxida oladi, sotuvchi to'liq daromadni oladi.</p></div>
-      <div class="karta"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14"/><path d="M11 4h2"/><path d="M12 17v.01"/></svg></div><h3>Yuklash shart emas</h3><p>Ilova Telegram ichida ochiladi. Mijozga hech narsa o'rnatish kerak emas.</p></div>
-      <div class="karta"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg></div><h3>Bot + sayt + Mini App</h3><p>Uchalasi bitta tizim: bitta narxlar ro'yxati, bitta buyurtmalar bazasi.</p></div>
-    </div>
-
-    <div class="vada">
-      <h3><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2"/><path d="M12 8l0 13"/><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5"/></svg> Tavakkalsiz boshlang</h3>
-      <ul>
-        <li><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5"/></svg> <b>Ilovani biznesingiz nomi bilan tayyorlab beraman.</b> Sinov davri bepul.</li>
-        <li><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6 -6l4 4l8 -8"/><path d="M14 7l7 0l0 7"/></svg> <b>Buyurtmalar kela boshlasa, narxni kelishamiz.</b> Natija bo'lmasa, hech narsa to'lamaysiz.</li>
-        <li><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></svg> <b>Narx, menyu va xizmatlarni o'zingiz o'zgartirishni o'rgataman.</b> Dasturchiga qaram bo'lmaysiz.</li>
-      </ul>
-      <div class="sohalar"><span><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17h-11v-14h-2"/><path d="M6 5l14 1l-1 7h-13"/></svg> Do'kon</span><span><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12m0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3"/></svg> Kafe va oshxona</span><span><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1"/><path d="M12 4a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2"/><path d="M16 4a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2"/><path d="M8 4a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2"/></svg> Restoran</span><span><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5c-1.074 -.586 -2.583 -1.5 -4 -1.5c-2.1 0 -4 1.247 -4 5c0 4.899 1.056 8.41 2.671 10.537c.573 .756 1.97 .521 2.567 -.236c.398 -.505 .819 -1.439 1.262 -2.801c.292 -.771 .892 -1.504 1.5 -1.5c.602 0 1.21 .737 1.5 1.5c.443 1.362 .864 2.295 1.262 2.8c.597 .759 2 .993 2.567 .237c1.615 -2.127 2.671 -5.637 2.671 -10.537c0 -3.74 -1.908 -5 -4 -5c-1.423 0 -2.92 .911 -4 1.5"/><path d="M12 5.5l3 1.5"/></svg> Klinika</span><span><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"/></svg> Salon</span><span><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M3 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.6 8.6l10.4 10.4"/><path d="M8.6 15.4l10.4 -10.4"/></svg> Sartaroshxona</span><span><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-4m-1 -8h11v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5"/><path d="M3 9l4 0"/></svg> Yetkazib berish</span><span><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h1"/><path d="M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2"/><path d="M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M9 12h6"/><path d="M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2"/><path d="M22 12h-1"/></svg> Fitnes zal</span><span><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg> O'quv markaz</span><span><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/></svg> Avtoservis</span><span><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l18 0"/><path d="M5 21v-14l8 -4v18"/><path d="M19 21v-10l-6 -4"/><path d="M9 9l0 .01"/><path d="M9 12l0 .01"/><path d="M9 15l0 .01"/><path d="M9 18l0 .01"/></svg> Mehmonxona</span><span><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg> Har qanday xizmat ko'rsatish biznesi</span></div>
+    <h2>Tanish holatmi?</h2>
+    <p class="izoh">Ko'p biznes egalari shu muammolarga har kuni vaqt va pul yo'qotadi.</p>
+    <div class="kartalar tort">
+      <div class="karta"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l18 -18"/><path d="M5.831 14.161a15.946 15.946 0 0 1 -2.831 -8.161a2 2 0 0 1 2 -2h4l2 5l-2.5 1.5c.108 .22 .223 .435 .345 .645m1.751 2.277c.843 .84 1.822 1.544 2.904 2.078l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a15.963 15.963 0 0 1 -10.344 -4.657"/></svg></div><h3>Qo'ng'iroqlar javobsiz qoladi</h3><p>Band paytingizda mijoz qo'ng'iroq qiladi, javob olmaydi va raqobatchiga ketadi.</p></div><div class="karta"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M4 13h3l3 3h4l3 -3h3"/></svg></div><h3>Buyurtmalar yo'qoladi</h3><p>Buyurtmalar daftarda, Telegram chatlarda va xotirada. Biri esdan chiqadi, mijoz norozi.</p></div><div class="karta"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -14"/><path d="M8 8a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -1"/><path d="M8 14l0 .01"/><path d="M12 14l0 .01"/><path d="M16 14l0 .01"/><path d="M8 17l0 .01"/><path d="M12 17l0 .01"/><path d="M16 17l0 .01"/></svg></div><h3>Hisob qo'lda va xatoli</h3><p>Narx, chegirma, yetkazib berishni har safar kalkulyatorda hisoblaysiz. Bitta xato daromadni yeydi.</p></div><div class="karta"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3h10v8h-3l-4 2v-2h-3l0 -8"/><path d="M15 16v4a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1h2"/><path d="M10 18v.01"/></svg></div><h3>Kechqurun yana jadval</h3><p>Kun oxirida Excel to'ldirish, hisobot yozish, kanalga post qo'yish. Bu ishni dastur qila oladi.</p></div>
     </div>
   </div>
 </section>
 
-<section id="ishlar" style="padding-top:0">
+<section id="xizmatlar" style="padding-top:0">
+  <div class="ichki">
+    <h2>Xizmatlar</h2>
+    <p class="izoh">Texnologiya emas, natija sotaman. Har bir xizmatda: qanday muammo hal bo'ladi va siz nima olasiz.</p>
+    <div class="xizmat4">
+      <div class="xk"><div class="bosh-qator"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -4"/><path d="M12 2v2"/><path d="M9 12v9"/><path d="M15 12v9"/><path d="M5 16l4 -2"/><path d="M15 14l4 2"/><path d="M9 18h6"/><path d="M10 8v.01"/><path d="M14 8v.01"/></svg></div><h3>Telegram botlar</h3></div><dl><dt>Muammo</dt><dd>Mijozlar yozadi, siz javob berishga ulgurmaysiz.</dd><dt>Yechim</dt><dd>Bot xizmatlar va narxlarni ko'rsatadi, buyurtma yoki navbatni o'zi qabul qiladi.</dd><dt>Natija</dt><dd>Ariza ism, telefon va tafsilotlar bilan darhol Telegramingizga keladi.</dd></dl><div class="xk-past"><span class="xk-narx">1 000 000 so'mdan</span><a href="ishlar.html#navbat">Batafsil va namuna →</a></div></div>
+      <div class="xk"><div class="bosh-qator"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14"/><path d="M11 4h2"/><path d="M12 17v.01"/></svg></div><h3>Telegram Mini App</h3></div><dl><dt>Muammo</dt><dd>Mijoz katalogni ko'ra olmaydi, buyurtma telefonda uzoq va xatoli.</dd><dt>Yechim</dt><dd>Telegram ichida rasmli katalog, savat va avtomatik hisob. Hech narsa yuklash shart emas.</dd><dt>Natija</dt><dd>Mijoz o'zi buyurtma beradi, siz tayyor ro'yxatni olasiz. Agregator komissiyasi yo'q.</dd></dl><div class="xk-past"><span class="xk-narx">2 500 000 so'mdan</span><a href="#sinash">Batafsil va namuna →</a></div></div>
+      <div class="xk"><div class="bosh-qator"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -14"/><path d="M8 8a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -1"/><path d="M8 14l0 .01"/><path d="M12 14l0 .01"/><path d="M16 14l0 .01"/><path d="M8 17l0 .01"/><path d="M12 17l0 .01"/><path d="M16 17l0 .01"/></svg></div><h3>Biznes jarayonlarini avtomatlashtirish</h3></div><dl><dt>Muammo</dt><dd>Har kuni bir xil qo'l ishlari: jadval, hisobot, eslatma, post.</dd><dt>Yechim</dt><dd>Takrorlanadigan ishni dastur bajaradi: hisoblaydi, eslatadi, xabar yuboradi, kanalga post qo'yadi.</dd><dt>Natija</dt><dd>Har kuni soatlab vaqt tejaladi, inson xatosi kamayadi.</dd></dl><div class="xk-past"><span class="xk-narx">Narx loyihaga qarab</span><a href="#ishlar">Batafsil va namuna →</a></div></div>
+      <div class="xk"><div class="bosh-qator"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg></div><h3>Veb-sayt va maxsus yechimlar</h3></div><dl><dt>Muammo</dt><dd>Mijoz internetda sizni topadi, lekin ishonchli ma'lumot va ariza formasini topmaydi.</dd><dt>Yechim</dt><dd>Tez ochiladigan sayt: xizmatlar, narxlar, ariza formasi, bot bilan bitta tizim.</dd><dt>Natija</dt><dd>Arizalar to'g'ridan-to'g'ri sizga keladi, Google va Yandex'da topiladi.</dd></dl><div class="xk-past"><span class="xk-narx">3 500 000 so'mdan (bot + Mini App + sayt bilan)</span><a href="#ishlar">Batafsil va namuna →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ishlar">
   <div class="ichki">
     <h2>Ishlarim</h2>
-    <p class="izoh">Har birini ochib ko'rishingiz yoki sinab ko'rishingiz mumkin.</p>
-    <div class="ishlar">
+    <p class="izoh">Faqat haqiqiy loyihalar: har birini ochib ko'rish yoki sinab ko'rish mumkin.</p>
+    <div class="ishlar tort">
       <div class="ish">
         <div class="rasm"><img src="media/kadr3.jpg" alt="Ziyoda Market Mini App ekrani" loading="lazy"></div>
         <div class="ichi">
-          <span class="tur">Bot + Mini App + sayt</span>
+          <span class="tur">Bot + Mini App + sayt · ishlab turibdi</span>
           <h3>Ziyoda Market</h3>
-          <p>Oziq-ovqat do'koni uchun Telegram ilova: katalog, savat, avtomatik hisob, buyurtma egaga darhol keladi. Ishlab turibdi, sinab ko'rish mumkin.</p>
+          <p>Muammo: oziq-ovqat do'koni buyurtmalarni telefon orqali qabul qiladi, hisob qo'lda. Yechim: Telegram ichidagi do'kon.</p>
+          <p class="func"><b>Funksiyalar:</b> Katalog va savat, chegirma va yetkazib berish avtomatik hisoblanadi, buyurtma egaga darhol keladi.</p>
+          <div class="teglar"><span>Python</span><span>python-telegram-bot</span><span>Telegram Mini App</span><span>SQLite</span></div>
           <a class="havola" href="#sinash">Sinab ko'rish →</a>
         </div>
       </div>
@@ -464,32 +513,36 @@
         <div class="ichi">
           <span class="tur">Telegram bot · demo</span>
           <h3>Navbat boti</h3>
-          <p>Tish klinikasi va go'zallik saloni uchun onlayn navbat: bo'sh vaqtlar, tasdiqlash, eslatma. Ega narx va jadvalni telefondan o'zgartiradi.</p>
-          <a class="havola" href="#navbat">Videolarni ko'rish →</a>
+          <p>Muammo: klinika va salonda navbat telefonda yoziladi, mijoz unutib qo'yadi. Yechim: onlayn navbat boti.</p>
+          <p class="func"><b>Funksiyalar:</b> Bo'sh kun va soatlar, darhol tasdiqlash, eslatma, ega narx va jadvalni telefondan o'zgartiradi.</p>
+          
+          <a class="havola" href="ishlar.html#navbat">Videolarni ko'rish →</a>
         </div>
       </div>
       <div class="ish">
-        <div class="rasm"><img class="vizitka-rasm" src="vizitka/vizitka-old.webp" alt="Vizitka dizayni" loading="lazy"></div>
+        <div class="rasm"><img src="media/kafe.jpg?v=2" alt="Kafe boti demosi" loading="lazy"></div>
         <div class="ichi">
-          <span class="tur">Dizayn · bosma</span>
-          <h3>Vizitka</h3>
-          <p>90×50 mm vizitka: o'zbekcha, ruscha va ikki tilli variant. Orqa tomonidagi QR kod to'g'ri saytga olib boradi.</p>
-          <a class="havola" href="vizitka/vizitka-uz-ru.pdf" target="_blank">PDF'ni ochish →</a>
+          <span class="tur">Bot + Mini App · demo</span>
+          <h3>Kafe va restoran ilovasi</h3>
+          <p>Muammo: agregator komissiya oladi, buyurtma qo'ng'iroqda adashadi. Yechim: kafening o'z Telegram ilovasi.</p>
+          <p class="func"><b>Funksiyalar:</b> Rasmli menyu, savat, yetkazish yoki olib ketish, stol bron, buyurtma oshxonaga darhol keladi.</p>
+          
+          <a class="havola" href="ishlar.html#kafe">Videoni ko'rish →</a>
+        </div>
+      </div>
+      <div class="ish">
+        <div class="rasm ikon-rasm"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a3 3 0 0 1 0 6"/><path d="M10 8v11a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-5"/><path d="M12 8l4.524 -3.77a.9 .9 0 0 1 1.476 .692v12.156a.9 .9 0 0 1 -1.476 .692l-4.524 -3.77h-8a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h8"/></svg></div>
+        <div class="ichi">
+          <span class="tur">Avtomatlashtirish · ishlab turibdi</span>
+          <h3>Kanalga avtomatik post</h3>
+          <p>Muammo: kanalga har kuni qo'lda post qo'yish vaqt oladi. Yechim: postni tayyorlab, tasdiqlatib, o'zi chiqaradigan bot.</p>
+          <p class="func"><b>Funksiyalar:</b> Bot postni avval egaga ko'rsatadi, ega tasdiqlaydi, post belgilangan vaqtda kanalga chiqadi.</p>
+          <span class="isbot">O'z kanalim shu bot bilan ishlaydi</span>
+          <a class="havola" href="#ariza">Shunday bot so'rash →</a>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="namuna" style="padding-top:0">
-  <div class="ichki">
-    <h2 style="display:flex;align-items:center;gap:14px"><img src="media/logo.svg" alt="Ziyoda Market logosi" width="56" height="56">Ishlab turgan namuna: Ziyoda Market</h2>
-    <p class="izoh">Xonqadagi oziq-ovqat do'koni uchun qilingan namunaviy ilova: do'kon logosi, bot, sayt va Mini App. Quyidagi rasmlar ilovaning haqiqiy ekranlari.</p>
-    <div class="ekranlar">
-      <figure><img src="media/kadr3.jpg" alt="Mahsulotlar ro'yxati" loading="lazy"><figcaption>Mahsulotlar va savat</figcaption></figure>
-      <figure><img src="media/kadr4.jpg" alt="Buyurtma hisobi" loading="lazy"><figcaption>Avtomatik hisob</figcaption></figure>
-      <figure><img src="media/kadr5.jpg" alt="Egaga keladigan xabar" loading="lazy"><figcaption>Egaga keladigan buyurtma</figcaption></figure>
-    </div>
+    <p style="margin-top:22px"><a class="tugma" style="background:var(--och);color:var(--toq)" href="ishlar.html">Barcha ishlar va batafsil →</a></p>
   </div>
 </section>
 
@@ -512,101 +565,13 @@
   </div>
 </section>
 
-<section id="navbat">
-  <div class="ichki">
-    <h2>Yangi: klinika va salonlar uchun navbat boti</h2>
-    <p class="izoh">Mijoz Telegramda xizmatni, bo'sh kun va soatni tanlab o'zi navbatga yoziladi. Ega esa ish kunlari, soatlar, xizmatlar va narxlarni telefondan o'zi belgilaydi. Quyida bot qanday ishlashini ko'rsatadigan namunaviy videolar (o'zbekcha ovoz va musiqa bilan).</p>
-    <div class="navbat-videolar">
-      <div class="navbat-video">
-        <video src="media/navbat-tish.mp4?v=5" poster="media/navbat-tish.jpg?v=5" controls playsinline preload="none"></video>
-        <h3><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5c-1.074 -.586 -2.583 -1.5 -4 -1.5c-2.1 0 -4 1.247 -4 5c0 4.899 1.056 8.41 2.671 10.537c.573 .756 1.97 .521 2.567 -.236c.398 -.505 .819 -1.439 1.262 -2.801c.292 -.771 .892 -1.504 1.5 -1.5c.602 0 1.21 .737 1.5 1.5c.443 1.362 .864 2.295 1.262 2.8c.597 .759 2 .993 2.567 .237c1.615 -2.127 2.671 -5.637 2.671 -10.537c0 -3.74 -1.908 -5 -4 -5c-1.423 0 -2.92 .911 -4 1.5"/><path d="M12 5.5l3 1.5"/></svg> Tish klinikasi uchun</h3>
-        <ul>
-          <li>Bemor xizmatni narxi bilan ko'rib tanlaydi</li>
-          <li>Faqat bo'sh kun va soatlar chiqadi</li>
-          <li>Navbat darhol tasdiqlanadi, bir kun oldin eslatma</li>
-          <li>Shifokor narxni o'zgartiradi, kerakli kunni yopadi</li>
-        </ul>
-      </div>
-      <div class="navbat-video">
-        <video src="media/navbat-salon.mp4?v=5" poster="media/navbat-salon.jpg?v=5" controls playsinline preload="none"></video>
-        <h3><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"/></svg> Go'zallik saloni uchun</h3>
-        <ul>
-          <li>Mijoz xizmat va mutaxassisni o'zi tanlaydi</li>
-          <li>Mutaxassisning faqat bo'sh vaqtlari ko'rinadi</li>
-          <li>Navbat tasdiqlanadi, 2 soat oldin eslatma</li>
-          <li>Salon egasi yangi xizmat qo'shadi, mutaxassisning vaqtini band qiladi</li>
-        </ul>
-      </div>
-    </div>
-    <p class="eslatma">Namunaviy demo: klinika va salon nomlari, narxlar va raqamlar xayoliy. Bot sizning biznesingiz uchun, sizning xizmatlar va narxlaringiz bilan tayyorlanadi.</p>
-  </div>
-</section>
-
-<section id="kafe" style="padding-top:0">
-  <div class="ichki">
-    <h2>Yangi: kafe va restoranlar uchun (buyurtma va stol bron)</h2>
-    <div class="navbat-videolar">
-      <div class="navbat-video">
-        <video src="media/kafe.mp4?v=2" poster="media/kafe.jpg?v=2" controls playsinline preload="none"></video>
-      </div>
-      <div class="navbat-video">
-        <h3><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12m0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3"/></svg> Kafe, restoran, oshxona uchun Telegram ilova</h3>
-        <ul>
-          <li>Mijoz menyuni rasm va narxlari bilan ko'radi</li>
-          <li>Taomni savatga soladi, yetkazib berish yoki olib ketishni tanlaydi</li>
-          <li>Summa o'zi hisoblanadi</li>
-          <li>Buyurtma darhol egaga yoki oshxonaga keladi</li>
-          <li>Stol bron qilish: sana, vaqt va necha kishi, bron ham darhol egaga keladi</li>
-          <li>Menyu, narx va "bugun bor-yo'q"ni egasi telefondan o'zgartiradi</li>
-          <li>Agregator komissiyasi yo'q</li>
-        </ul>
-        <p style="margin-top:14px"><a class="tugma" href="#ariza" style="display:inline-block;background:var(--toq-fon);color:#fff"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/></svg> Kafem uchun ariza qoldirish</a></p>
-      </div>
-    </div>
-    <p class="eslatma">Namunaviy demo: kafe nomi, menyu va narxlar xayoliy. Ilova sizning kafengiz uchun, sizning menyu va narxlaringiz bilan tayyorlanadi.</p>
-  </div>
-</section>
-
-<section id="hujjatlar">
-  <div class="ichki">
-    <h2>Loyiha hujjatlari</h2>
-    <p class="izoh">Do'kon egasi bilan ishlash uchun tayyorlangan hujjatlar.</p>
-    <div class="hujjatlar">
-      <a class="hujjat" href="hujjatlar/taqdimot.pdf" target="_blank"><div><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12v-4"/><path d="M15 12v-2"/><path d="M12 12v-1"/><path d="M3 4h18"/><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10"/><path d="M12 16v4"/><path d="M9 20h6"/></svg></div><strong>Taqdimot</strong><span>Ilova nima beradi va qanday daromad keltiradi (1 bet, PDF)</span></a>
-      <a class="hujjat" href="hujjatlar/hisob-kitob.pdf" target="_blank"><div><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2"/></svg></div><strong>Namunaviy hisob-kitob</strong><span>18 ta mahsulot, chegirma va yetkazib berish bilan (1 bet, PDF)</span></a>
-      <a class="hujjat" href="media/reklama.mp4?v=5" target="_blank"><div><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M8 4l0 16"/><path d="M16 4l0 16"/><path d="M4 8l4 0"/><path d="M4 16l4 0"/><path d="M4 12l16 0"/><path d="M16 8l4 0"/><path d="M16 16l4 0"/></svg></div><strong>Reklama video</strong><span>Reels/Stories uchun, 1080×1920, o'zbekcha ovoz bilan</span></a>
-      <a class="hujjat" href="media/logo.svg" target="_blank"><div><img src="media/logo.svg" alt="" width="34" height="34"></div><strong>Do'kon logosi</strong><span>Vektor (SVG) formatda, har qanday o'lchamda aniq</span></a>
-    </div>
-  </div>
-</section>
-
 <section style="padding-top:0">
   <div class="ichki">
     <h2>Qanday ishlaymiz?</h2>
-    <div class="jarayon">
-      <div><h3>Tanishuv</h3><p>Biznesingiz, mahsulot yoki xizmatlaringiz va qoidalaringizni bilib olaman.</p></div>
-      <div><h3>Ma'lumotlar</h3><p>Siz oddiy jadvalga narxlar, menyu yoki xizmatlarni yozasiz.</p></div>
-      <div><h3>Ilova</h3><p>Biznesingiz nomi bilan bot, sayt va Mini App tayyorlanadi.</p></div>
-      <div><h3>Ishga tushirish</h3><p>Buyurtmalar sizga keladi, narxlarni o'zgartirishni o'rgataman.</p></div>
+    <p class="izoh">Birinchi ikki qadam bepul. To'lov faqat siz demoni ko'rib, rozi bo'lganingizdan keyin.</p>
+    <div class="jarayon besh">
+      <div><h3>Bepul konsultatsiya</h3><p>Biznesingiz va qaysi ish ko'p vaqt olayotganini bilib olaman.</p></div><div><h3>Bepul demo va aniq narx</h3><p>Sizning biznesingiz uchun qisqa demo ko'rsataman va aniq narxni aytaman.</p></div><div><h3>50% oldindan, ishlab chiqish</h3><p>Rozi bo'lsangiz, 50% to'laysiz va to'liq ilovani tayyorlayman.</p></div><div><h3>Sinov va topshirish</h3><p>Birga sinab ko'ramiz, qolgan 50% ni topshirishda to'laysiz.</p></div><div><h3>Texnik yordam</h3><p>Narx va menyuni o'zgartirishni o'rgataman, bot doim ishlab turishini kuzataman.</p></div>
     </div>
-
-    <details>
-      <summary>Texnik tafsilotlar (dasturchilar uchun)</summary>
-      <ul class="texnik">
-        <li><b>Yagona kod bazasi:</b> bot, sayt va Mini App bitta server va bitta SQLite bazadan ishlaydi.</li>
-        <li><b>Server tomonda hisob:</b> narx va chegirma serverda hisoblanadi, mijoz yuborgan narxga ishonilmaydi.</li>
-        <li><b>Xavfsizlik:</b> Telegram initData HMAC-SHA256 bilan tekshiriladi, webhook maxfiy kalit bilan himoyalangan.</li>
-        <li><b>Telegram bot:</b> webhook rejimi, Mini App tugmasi, chatda ham buyurtma berish.</li>
-        <li><b>Narxlar manbasi:</b> har bir narxning manbasi va sanasi ko'rsatiladi.</li>
-        <li><b>Joylashtirish:</b> Render (Blueprint), sozlamalar muhit o'zgaruvchilarida, kodda maxfiy ma'lumot yo'q.</li>
-        <li><b>Hujjatlar:</b> taqdimot va hisob-kitob PDF'lari ilovaning o'z hisob kodidan avtomatik yasaladi.</li>
-        <li><b>Brending:</b> do'kon uchun vektor logo, ilova sarlavhasi, favicon va bot rasmi.</li>
-        <li><b>Reklama video:</b> ilovaning haqiqiy ekranlari va AI ovozdan skript orqali avtomatik yig'iladi.</li>
-      </ul>
-      <div class="teglar">
-        <span>Python</span><span>Starlette</span><span>python-telegram-bot</span><span>Telegram Mini App</span><span>SQLite</span><span>JavaScript</span><span>Render</span><span>ffmpeg</span>
-      </div>
-    </details>
   </div>
 </section>
 
@@ -625,7 +590,7 @@
         <div class="paket-nomi">Telegram bot</div>
         <div class="summa">0 <small>so'mdan</small></div>
         <div class="oylik">Keyin server va yordam: oyiga 200 000 so'mdan, istalgan oy to'xtatish mumkin.</div>
-        <div class="yol"><div><b>0</b>1-hafta bepul sinov</div><div><b>Natija bo'lsa</b>bir marta to'lov</div><div><b>Natija bo'lmasa</b>hech narsa to'lamaysiz</div></div>
+        <div class="yol"><div><b>Bepul</b>konsultatsiya va demo</div><div><b>50%</b>ish boshlanganda</div><div><b>50%</b>topshirishda</div></div>
         <div style="font-weight:700;font-size:14px">Siz olasiz:</div>
         <ul></ul>
         <div class="xabar-namuna"><div class="sarlavha"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M4 13h3l3 3h4l3 -3h3"/></svg> Telegramingizga shunday xabar keladi (namuna):</div><div class="pufak"></div></div>
@@ -681,26 +646,42 @@
       </div>
     </div>
     <h3 style="margin-top:34px;font-size:22px">To'lov tartibi</h3>
-    <div class="tolov">
-      <div><span class="q">1-qadam · bepul</span><h3>7 kun sinov</h3><p>Ilovani biznesingiz nomi va mahsulotlaringiz bilan tayyorlayman. 7 kun ishlatib ko'rasiz, hech narsa to'lamaysiz.</p></div>
-      <div><span class="q">2-qadam · bir martalik</span><h3>Natija bo'lsa, to'lov</h3><p>Buyurtmalar kela boshlasa, paket narxini bir marta to'laysiz: Click, Payme yoki karta orqali. Natija bo'lmasa, hech narsa to'lamaysiz.</p></div>
-      <div><span class="q">3-qadam · oylik</span><h3>Server va yordam</h3><p>Bot doim ishlab turishi va kichik o'zgarishlar uchun oyiga 200 000 so'mdan. Istalgan oy to'xtatishingiz mumkin.</p></div>
-    </div>
-    <p class="narx-qator">Narxlar 1 000 000 so'mdan · bir martalik to'lov · 7 kun bepul sinov</p>
+    <div class="tolov"><div><span class="q">1-qadam · bepul</span><h3>Konsultatsiya va demo</h3><p>Biznesingizni o'rganaman, qisqa demo ko'rsataman va aniq narxni aytaman. Hech narsa to'lamaysiz.</p></div><div><span class="q">2-qadam · 50%</span><h3>Ish boshlanganda</h3><p>Demo va narx ma'qul bo'lsa, 50% oldindan to'laysiz va ish boshlanadi: Click, Payme yoki karta orqali.</p></div><div><span class="q">3-qadam · 50%</span><h3>Topshirishda</h3><p>Ilova sinovdan o'tib, sizga topshirilganda qolgan 50% ni to'laysiz.</p></div></div>
+    <div class="yordam"><h3>Ishga tushgandan keyin: texnik yordam</h3><p>Oyiga 200 000 so'mdan. Istalgan oy to'xtatishingiz mumkin.</p><ul><li>Server va bot doim ishlab turishini kuzataman</li><li>Xato chiqsa, tuzataman</li><li>Kichik o'zgarishlar: matn, narx, tugmalar</li><li>Narx va menyuni o'zingiz o'zgartirishni o'rgataman</li></ul></div>
+    <p class="narx-qosh">Avtomatlashtirish va maxsus loyihalar: narx vazifaga qarab, birinchi suhbatda bepul baholab beraman.</p>
+    <p class="narx-qator">Narxlar 1 000 000 so'mdan · bepul konsultatsiya va demo · 50% oldindan, 50% topshirishda</p>
   </div>
 </section>
 
-<section id="xizmatlar" style="padding-top:0">
+<section id="qoshimcha" style="padding-top:0">
   <div class="ichki">
     <h2>Qo'shimcha xizmatlar</h2>
     <p class="izoh">Asosiy ilovadan tashqari quyidagilarni ham qilaman. Har birini o'zim uchun qilib, sinab ko'rganman. Narxini ariza orqali so'rang.</p>
     <div class="xizmatlar">
-      <div class="xizmat"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a3 3 0 0 1 0 6"/><path d="M10 8v11a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-5"/><path d="M12 8l4.524 -3.77a.9 .9 0 0 1 1.476 .692v12.156a.9 .9 0 0 1 -1.476 .692l-4.524 -3.77h-8a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h8"/></svg></div><h3>Kanalga avtomatik post</h3><p>Bot har kuni postni avval sizga ko'rsatadi, siz <svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg> bosasiz, u belgilangan vaqtda kanalga o'zi chiqaradi.</p><span class="isbot">O'z kanalim shu bot bilan ishlaydi</span><a href="#ariza">Narxini so'rash →</a></div>
-      <div class="xizmat"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M8 4l0 16"/><path d="M16 4l0 16"/><path d="M4 8l4 0"/><path d="M4 16l4 0"/><path d="M4 12l16 0"/><path d="M16 8l4 0"/><path d="M16 16l4 0"/></svg></div><h3>Reklama video (Reels, Stories)</h3><p>Biznesingiz uchun 30–50 soniyalik vertikal video: ekranlar, o'zbekcha ovoz va musiqa bilan.</p><span class="isbot">Namuna: yuqoridagi Ziyoda Market va Navbat videolari</span><a href="#ariza">Narxini so'rash →</a></div>
-      <div class="xizmat"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12h3v4h-3l0 -4"/><path d="M10 6h-6a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h16a1 1 0 0 0 1 -1v-12a1 1 0 0 0 -1 -1h-6"/><path d="M10 4a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -3"/><path d="M14 16h2"/><path d="M14 12h4"/></svg></div><h3>Vizitka va QR kod</h3><p>90×50 mm vizitka dizayni, bosmaga tayyor PDF. QR kod saytingiz yoki botingizga olib boradi.</p><span class="isbot">Namuna: "Ishlarim" bo'limidagi vizitka</span><a href="#ariza">Narxini so'rash →</a></div>
-      <div class="xizmat"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg></div><h3>Portfolio sayt</h3><p>Dizayner, fotograf, o'qituvchi va mutaxassislar uchun shaxsiy sayt: ishlaringiz, narxlar, ariza formasi, o'z domeningiz.</p><span class="isbot">Namuna: shu sayt</span><a href="#ariza">Narxini so'rash →</a></div>
+      <div class="xizmat"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M8 4l0 16"/><path d="M16 4l0 16"/><path d="M4 8l4 0"/><path d="M4 16l4 0"/><path d="M4 12l16 0"/><path d="M16 8l4 0"/><path d="M16 16l4 0"/></svg></div><h3>Reklama video (Reels, Stories)</h3><p>Biznesingiz uchun 30–50 soniyalik vertikal video: ekranlar, o'zbekcha ovoz va musiqa bilan.</p><span class="isbot">Namuna: Ziyoda Market va Navbat videolari</span><a href="#ariza">Narxini so'rash →</a></div>
+      <div class="xizmat"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12h3v4h-3l0 -4"/><path d="M10 6h-6a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h16a1 1 0 0 0 1 -1v-12a1 1 0 0 0 -1 -1h-6"/><path d="M10 4a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -3"/><path d="M14 16h2"/><path d="M14 12h4"/></svg></div><h3>Vizitka va QR kod</h3><p>90×50 mm vizitka dizayni, bosmaga tayyor PDF. QR kod saytingiz yoki botingizga olib boradi.</p><span class="isbot">Namuna: <a href="vizitka/vizitka-uz-ru.pdf" target="_blank">vizitka (PDF)</a></span><a href="#ariza">Narxini so'rash →</a></div>
       <div class="xizmat"><div class="b"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l11 -11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"/></svg></div><h3>Saytga ariza formasi</h3><p>Sayti bor, lekin arizalari yo'qolayotgan biznes uchun: ariza to'g'ridan-to'g'ri pochtangizga keladi, spamdan himoyalangan.</p><span class="isbot">Namuna: pastdagi forma</span><a href="#ariza">Narxini so'rash →</a></div>
     </div>
+  </div>
+</section>
+
+<section id="men" style="padding-top:0">
+  <div class="ichki">
+    <h2>Men haqimda</h2>
+    <div class="men">
+      <div class="avatar" aria-hidden="true">SR</div>
+      <div>
+        <p>Men Suhrob Rajabov. Kichik va o'rta biznes uchun Telegram bot, Mini App, sayt va avtomatlashtirish qilaman.</p><p>Maqsadim shunchaki dastur yozish emas, biznes egasining vaqtini tejash: buyurtmalar tartibli kelsin, hisob o'zi yuritilsin, qo'lda qilinadigan ish kamaysin.</p><p>Har bir loyihani boshidan oxirigacha o'zim qilaman. Siz bilan bitta odam gaplashadi, savolingizga o'sha odam javob beradi.</p>
+        <div class="men-havolalar"><a href="https://t.me/suhrobrajab?text=Salom%21%20Saytingizdan%20yozyapman.%20Biznesim%20uchun%20Telegram%20bot%20kerak%20edi." target="_blank" rel="noopener">Telegram: @suhrobrajab</a><a href="https://instagram.com/suhrobrajaboff" target="_blank" rel="noopener">Instagram: @suhrobrajaboff</a><a href="https://vibecoding.uz/klub" target="_blank" rel="noopener">Loyiha Claude Club Showcase'ga qo'yilgan ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="savollar" class="savollar" style="padding-top:0">
+  <div class="ichki">
+    <h2>Ko'p so'raladigan savollar</h2>
+    <details><summary>To'lashdan oldin ko'rib olsam bo'ladimi?</summary><p>Ha. Konsultatsiya va qisqa demo bepul. To'lov faqat demoni ko'rib, narxga rozi bo'lganingizdan keyin boshlanadi: 50% oldindan, 50% topshirishda.</p></details><details><summary>Qancha vaqtda tayyor bo'ladi?</summary><p>Vazifaga bog'liq: oddiy bot tezroq, Mini App va sayt ko'proq vaqt oladi. Aniq muddatni birinchi suhbatdan keyin aytaman.</p></details><details><summary>Narx va menyuni o'zim o'zgartira olamanmi?</summary><p>Ha. Narx, menyu va xizmatlarni telefondan o'zingiz o'zgartirishni o'rgataman. Dasturchiga qaram bo'lmaysiz.</p></details><details><summary>Mijozlarim biror narsa yuklab olishi kerakmi?</summary><p>Yo'q. Bot va Mini App Telegram ichida ochiladi. Telegram esa hammada bor.</p></details><details><summary>Buyurtmadan komissiya olasizmi?</summary><p>Yo'q. Agregatorlardan farqli o'laroq, buyurtmalardan foiz olinmaydi. Siz ilova uchun bir marta va oylik texnik yordam uchun to'laysiz.</p></details><details><summary>Ishga tushgandan keyin muammo chiqsa-chi?</summary><p>Oylik texnik yordam shuning uchun bor: server va botni kuzataman, xatoni tuzataman, kichik o'zgarishlarni kiritaman.</p></details>
   </div>
 </section>
 
@@ -708,9 +689,9 @@
   <div class="ichki ariza-ichi">
     <div>
       <h2>Ariza qoldiring</h2>
-      <p class="izoh">Biznesingiz haqida qisqacha yozing. Bir kun ichida javob beraman va qanday ilova kerakligini bepul aytib beraman.</p>
+      <p class="izoh">Biznesingiz haqida qisqacha yozing. Bir kun ichida javob beraman va qanday yechim kerakligini bepul aytib beraman.</p>
       <ul class="afzallik">
-        <li><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg> Bepul maslahat</li>
+        <li><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg> Bepul konsultatsiya va demo</li>
         <li><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg> Majburiyat yo'q</li>
         <li><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg> Telegram yoki telefon orqali javob</li>
       </ul>
@@ -725,8 +706,8 @@
       <label>Telefon yoki Telegram
         <input type="text" name="aloqa" required maxlength="80" placeholder="+998 90 123 45 67 yoki @username">
       </label>
-      <label>Biznes turi
-        <select name="biznes" required>
+      <label>Biznes turi <small style="font-weight:400;color:var(--kul)">(ixtiyoriy)</small>
+        <select name="biznes">
           <option value="" disabled selected>Tanlang</option>
           <option>Do'kon</option>
           <option>Kafe yoki oshxona</option>
@@ -742,8 +723,8 @@
           <option>Boshqa</option>
         </select>
       </label>
-      <label>Qachon boshlamoqchisiz?
-        <select name="qachon" required>
+      <label>Qachon boshlamoqchisiz? <small style="font-weight:400;color:var(--kul)">(ixtiyoriy)</small>
+        <select name="qachon">
           <option value="" disabled selected>Tanlang</option>
           <option>Shu oy</option>
           <option>1–3 oy ichida</option>
@@ -876,7 +857,7 @@
 <script>
   // Narx kalkulyatori: soha + ehtiyojlar -> paket, narx, xabar namunasi, forma
   (function () {
-    var D = {"sohalar": [["🛒", "Do'kon", "Do'kon", "dokon"], ["🍽", "Kafe", "Kafe yoki oshxona", "kafe"], ["🍲", "Restoran", "Restoran", "kafe"], ["🦷", "Klinika", "Klinika", "navbat"], ["💅", "Salon", "Go'zallik saloni", "navbat"], ["💈", "Sartaroshxona", "Sartaroshxona", "navbat"], ["🚚", "Yetkazib berish", "Yetkazib berish", "dokon"], ["🏋️", "Fitnes", "Fitnes yoki sport", "navbat"], ["📚", "O'quv markaz", "O'quv markaz", "navbat"], ["🚗", "Avtoservis", "Avtoservis", "navbat"], ["🏨", "Mehmonxona", "Mehmonxona", "navbat"], ["➕", "Boshqa", "Boshqa", "boshqa"]], "ehtiyojlar": [["royxat", 1, "Xizmatlar yoki mahsulotlar ro'yxati"], ["ariza", 1, "Ariza / buyurtma darhol Telegramimga"], ["navbat", 1, "Navbatga yozilish (kun va soat)"], ["katalog", 2, "Rasmli katalog va savat"], ["hisob", 2, "Narx, chegirma, yetkazishni avtomatik hisoblash"], ["bron", 2, "Stol bron qilish"], ["sayt", 3, "O'z domenimda sayt"], ["video", 3, "Reklama video va taqdimot"]], "xabarlar": {"dokon": "🛒 Yangi buyurtma #128\n👤 Dilnoza, +998 90 ••• •• 12\n• Kapuchino × 2\n• Non × 1\n💰 Jami: 45 000 so'm · 🚚 yetkazish", "kafe": "🍽 Yangi buyurtma · 3-stol\n• Lag'mon × 2\n• Choy × 1\n💰 Jami: 68 000 so'm", "bron": "📅 Stol bron qilindi\n👤 Jasur, 4 kishi\n🕖 Bugun, 19:00\n📞 +998 93 ••• •• 45", "navbat": "📅 Yangi navbat\n👤 Malika, +998 97 ••• •• 08\n💼 Xizmat: konsultatsiya\n🕑 Ertaga, 14:30", "boshqa": "📩 Yangi ariza\n👤 Aziz, +998 91 ••• •• 77\n💬 \"Narxlarni bilmoqchiman\""}, "namunalar": {"dokon": "#namuna", "kafe": "#kafe", "navbat": "#navbat", "boshqa": "#ishlar"}, "nomq": "", "dan": "so'mdan", "forma_matn": "Kalkulyatordan: {paket} paketi ({narx}). Kerak: {royxat}.", "paketlar": {"1": ["Telegram bot", 1000000], "2": ["Bot + Mini App", 2500000], "3": ["Bot + Mini App + sayt", 3500000]}};
+    var D = {"sohalar": [["🛒", "Do'kon", "Do'kon", "dokon"], ["🍽", "Kafe", "Kafe yoki oshxona", "kafe"], ["🍲", "Restoran", "Restoran", "kafe"], ["🦷", "Klinika", "Klinika", "navbat"], ["💅", "Salon", "Go'zallik saloni", "navbat"], ["💈", "Sartaroshxona", "Sartaroshxona", "navbat"], ["🚚", "Yetkazib berish", "Yetkazib berish", "dokon"], ["🏋️", "Fitnes", "Fitnes yoki sport", "navbat"], ["📚", "O'quv markaz", "O'quv markaz", "navbat"], ["🚗", "Avtoservis", "Avtoservis", "navbat"], ["🏨", "Mehmonxona", "Mehmonxona", "navbat"], ["➕", "Boshqa", "Boshqa", "boshqa"]], "ehtiyojlar": [["royxat", 1, "Xizmatlar yoki mahsulotlar ro'yxati"], ["ariza", 1, "Ariza / buyurtma darhol Telegramimga"], ["navbat", 1, "Navbatga yozilish (kun va soat)"], ["katalog", 2, "Rasmli katalog va savat"], ["hisob", 2, "Narx, chegirma, yetkazishni avtomatik hisoblash"], ["bron", 2, "Stol bron qilish"], ["sayt", 3, "O'z domenimda sayt"], ["video", 3, "Reklama video va taqdimot"]], "xabarlar": {"dokon": "🛒 Yangi buyurtma #128\n👤 Dilnoza, +998 90 ••• •• 12\n• Kapuchino × 2\n• Non × 1\n💰 Jami: 45 000 so'm · 🚚 yetkazish", "kafe": "🍽 Yangi buyurtma · 3-stol\n• Lag'mon × 2\n• Choy × 1\n💰 Jami: 68 000 so'm", "bron": "📅 Stol bron qilindi\n👤 Jasur, 4 kishi\n🕖 Bugun, 19:00\n📞 +998 93 ••• •• 45", "navbat": "📅 Yangi navbat\n👤 Malika, +998 97 ••• •• 08\n💼 Xizmat: konsultatsiya\n🕑 Ertaga, 14:30", "boshqa": "📩 Yangi ariza\n👤 Aziz, +998 91 ••• •• 77\n💬 \"Narxlarni bilmoqchiman\""}, "namunalar": {"dokon": "ishlar.html#namuna", "kafe": "ishlar.html#kafe", "navbat": "ishlar.html#navbat", "boshqa": "#ishlar"}, "nomq": "", "dan": "so'mdan", "forma_matn": "Kalkulyatordan: {paket} paketi ({narx}). Kerak: {royxat}.", "paketlar": {"1": ["Telegram bot", 1000000], "2": ["Bot + Mini App", 2500000], "3": ["Bot + Mini App + sayt", 3500000]}};
     var box = document.getElementById('kalkulyator'); if (!box) return;
     var soha = null, tanlangan = {};
     var $ = function (s) { return box.querySelector(s); };
