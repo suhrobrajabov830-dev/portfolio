@@ -38,3 +38,11 @@ Qoidalar:
 - Burchak radiusi: kartalar 20px, tugma va maydon 12–14px, teglar 99px.
 - Soya faqat hover holatida beriladi: `0 14px 30px var(--soya)`.
 - Animatsiya: hover'da 4px yuqoriga ko'tariladi. `prefers-reduced-motion` yoqilgan bo'lsa, animatsiya o'chadi.
+
+## 1-bosqich qo'shimchalari (2026-12-16)
+- **Shrift** endi saytning o'zidan yuklanadi: `fonts/onest-*.woff2` (o'zgaruvchan shrift, 400–800). Google Fonts ishlatilmaydi.
+- **Telefon menyusi:** 860px dan kichik ekranda "☰" tugmasi, ichida bo'limlar havolalari. 400px dan kichikda til havolasi menyu ichiga o'tadi.
+- **Suzuvchi Telegram tugmasi** (`.tg-suzuvchi`): faqat telefonda, bosh qism, forma va footer ko'rinmaganda chiqadi. Rangi `--yashil`.
+- **Telegram havolalari** tayyor matn bilan ochiladi: `t.me/suhrobrajab?text=...`.
+- **Belgi:** `media/belgi.svg` (yashil kvadratda "SR"), `favicon.ico`, `apple-touch-icon.png`. Ulashish rasmi: `media/og.jpg`, `media/og-ru.jpg` (1200×630).
+- Bosiladigan havolalar kamida 44px balandlikda.

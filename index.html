@@ -7,14 +7,28 @@
 <meta name="description" content="Do'kon, kafe, restoran, salon, klinika va har qanday xizmat ko'rsatish biznesi uchun Telegram ilova: mijoz Telegramda buyurtma beradi yoki navbatga yoziladi, xabar darhol sizga keladi. Ishlab turgan namuna: Ziyoda Market.">
 <meta property="og:title" content="Biznesingiz uchun Telegram ilova — Suhrob Rajabov">
 <meta property="og:description" content="Ishlab turgan namuna: Ziyoda Market. Ilova yuklash shart emas — Telegram hammada bor.">
-<meta property="og:image" content="media/kadr3.jpg">
-<link rel="icon" type="image/svg+xml" href="media/logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://suhrobrajabov.ru/">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:image" content="https://suhrobrajabov.ru/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b7f3b">
 <link rel="canonical" href="https://suhrobrajabov.ru/">
+<link rel="alternate" hreflang="uz" href="https://suhrobrajabov.ru/">
 <link rel="alternate" hreflang="ru" href="https://suhrobrajabov.ru/ru.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="x-default" href="https://suhrobrajabov.ru/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/media/belgi.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Suhrob Rajabov", "url": "https://suhrobrajabov.ru/", "image": "https://suhrobrajabov.ru/media/og.jpg", "description": "Do'kon, kafe, restoran, salon va klinikalar uchun Telegram bot, Mini App va sayt: buyurtma va navbat avtomatik, xabar darhol egasiga keladi.", "areaServed": "UZ", "inLanguage": "uz", "sameAs": ["https://t.me/suhrobrajab", "https://instagram.com/suhrobrajaboff"], "makesOffer": [{"@type": "Offer", "name": "Telegram bot", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 1000000, "priceCurrency": "UZS"}}, {"@type": "Offer", "name": "Bot + Mini App", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 2500000, "priceCurrency": "UZS"}}, {"@type": "Offer", "name": "Bot + Mini App + sayt", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 3500000, "priceCurrency": "UZS"}}]}</script>
 <style>
+  @font-face { font-family: "Onest"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/onest-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+  @font-face { font-family: "Onest"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/onest-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "Onest"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/onest-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Onest"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/onest-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   :root {
     --yashil: #1b7f3b; --toq: #0f5c2a; --och: #eaf6ee; --sariq: #ffd54a;
     --matn: #1f2d24; --kul: #5c6b61; --chiziq: #dde7e0;
@@ -339,6 +353,36 @@
     header { padding: 40px 0 64px; }
     section, section[style*="padding-top:0"] { padding: 64px 0 !important; }
   }
+
+  /* 1-bosqich: telefon menyusi, suzuvchi Telegram tugmasi, katta bosish maydonlari */
+  .menyu .menyu-tugma { display: none; background: transparent; border: 1px solid var(--chiziq); color: var(--matn); width: 40px; height: 40px; border-radius: 10px; margin-left: 4px; align-items: center; justify-content: center; cursor: pointer; }
+  .menyu .menyu-tugma .ik { width: 22px; height: 22px; }
+  .mobil-menyu { display: none; }
+  @media (max-width: 860px) {
+    .menyu .menyu-tugma { display: inline-flex; }
+    .menyu .mavzu-tugma { width: 40px; height: 40px; }
+    .menyu .havolalar a.cta, .menyu .havolalar a.til { min-height: 40px; align-items: center; display: inline-flex; }
+    .menyu.ochiq .mobil-menyu { display: block; border-top: 1px solid var(--chiziq); padding: 8px 22px 16px; }
+    .mobil-menyu a { display: flex; align-items: center; min-height: 48px; padding: 0 6px; color: var(--matn); text-decoration: none; font-size: 17px; font-weight: 600; border-bottom: 1px solid var(--chiziq); }
+    .mobil-menyu a[href="#ariza"] { color: var(--yashil); }
+    .mobil-menyu a:last-child { border-bottom: 0; }
+  }
+  .mobil-menyu a.mm-til { display: none; }
+  @media (max-width: 400px) {
+    .menyu .ichki { gap: 8px; }
+    .menyu .havolalar a.til { display: none; }
+    .mobil-menyu a.mm-til { display: flex; color: var(--kul); font-weight: 500; font-size: 15px; }
+    .menyu .ism { font-size: 15px; }
+    .jarayon { grid-template-columns: 1fr; }
+  }
+  .tg-suzuvchi { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: none; align-items: center; gap: 8px; background: var(--yashil); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 0 18px; min-height: 52px; border-radius: 99px; box-shadow: 0 10px 24px rgba(0,0,0,.25); opacity: 0; transform: translateY(16px); transition: opacity .25s, transform .25s; pointer-events: none; }
+  .tg-suzuvchi .ik { width: 22px; height: 22px; }
+  :root[data-mavzu="qora"] .tg-suzuvchi { color: #0c130f; }
+  .tg-suzuvchi.korin { opacity: 1; transform: none; pointer-events: auto; }
+  @media (max-width: 860px) { .tg-suzuvchi { display: inline-flex; } }
+  @media (prefers-reduced-motion: reduce) { .tg-suzuvchi { transition: none; } }
+  .ish .havola, .xizmat a, .kalk-natija .namuna-havola { display: inline-flex; align-items: center; min-height: 44px; }
+  .kalk-natija .namuna-havola { display: flex; justify-content: center; }
 </style>
 <script>
   // Mavzuni sahifa chizilishidan oldin qo'yamiz, aks holda oq rang bir lahza "yaltirab" ketadi
@@ -352,7 +396,7 @@
 <body>
 <div class="oqish" aria-hidden="true"></div>
 
-<nav class="menyu"><div class="ichki"><a class="ism" href="index.html">Suhrob Rajabov</a><div class="havolalar"><a href="#ishlar">Ishlarim</a><a href="#navbat">Namunalar</a><a href="#kalkulyator">Kalkulyator</a><a href="#narxlar">Narxlar</a><a class="til" href="ru.html" hreflang="ru">RU</a><a class="cta" href="#ariza"><span class="t-uzun">Ariza qoldirish</span><span class="t-qisqa">Ariza</span></a><button class="mavzu-tugma" type="button" aria-label="Qorong'i mavzu"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/></svg></button></div></div></nav>
+<nav class="menyu"><div class="ichki"><a class="ism" href="/">Suhrob Rajabov</a><div class="havolalar"><a href="#ishlar">Ishlarim</a><a href="#navbat">Namunalar</a><a href="#kalkulyator">Kalkulyator</a><a href="#narxlar">Narxlar</a><a class="til" href="ru.html" hreflang="ru">RU</a><a class="cta" href="#ariza"><span class="t-uzun">Ariza qoldirish</span><span class="t-qisqa">Ariza</span></a><button class="menyu-tugma" type="button" aria-label="Menyu" aria-expanded="false" aria-controls="mobil-menyu"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l16 0"/><path d="M4 12l16 0"/><path d="M4 18l16 0"/></svg></button><button class="mavzu-tugma" type="button" aria-label="Qorong'i mavzu"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/></svg></button></div></div><div class="mobil-menyu" id="mobil-menyu"><a href="#ishlar">Ishlarim</a><a href="#navbat">Namunalar</a><a href="#kalkulyator">Kalkulyator</a><a href="#narxlar">Narxlar</a><a href="#ariza">Ariza qoldirish</a><a class="mm-til" href="ru.html" hreflang="ru">Русская версия</a></div></nav>
 
 <header>
   <div class="ichki">
@@ -362,7 +406,7 @@
         <h1><span class="almash" data-sozlar="Biznesingiz|Do'koningiz|Kafengiz|Saloningiz|Klinikangiz|Biznesingiz">Biznesingiz</span> uchun Telegram ilova</h1>
         <p>Do'kon, kafe, restoran, salon yoki klinika: mijoz Telegramda biznesingizni ochadi, buyurtma beradi yoki navbatga yoziladi. Xabar darhol sizning Telegramingizga keladi. Ilova yuklash shart emas: Telegram hammada bor.</p>
         <div class="tugmalar">
-          <a class="tugma asosiy" href="https://t.me/suhrobrajab" target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Telegramda yozing</a>
+          <a class="tugma asosiy" href="https://t.me/suhrobrajab?text=Salom%21%20Saytingizdan%20yozyapman.%20Biznesim%20uchun%20Telegram%20bot%20kerak%20edi." target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Telegramda yozing</a>
           <a class="tugma ikkinchi" href="#ariza"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/></svg> Ariza qoldirish</a>
           <a class="tugma ikkinchi" href="#sinash">Namunani sinab ko'ring</a>
         </div>
@@ -425,7 +469,7 @@
         </div>
       </div>
       <div class="ish">
-        <div class="rasm"><img class="vizitka-rasm" src="vizitka/vizitka-old.png" alt="Vizitka dizayni" loading="lazy"></div>
+        <div class="rasm"><img class="vizitka-rasm" src="vizitka/vizitka-old.webp" alt="Vizitka dizayni" loading="lazy"></div>
         <div class="ichi">
           <span class="tur">Dizayn · bosma</span>
           <h3>Vizitka</h3>
@@ -733,7 +777,7 @@
     <div class="shior">Mijozlaringiz Telegramda. Biznesingiz ham o'sha yerda bo'lsin.</div>
     <p>Bir xabar yozing: biznesingizni so'rab bilaman va qanday ilova kerakligini bepul aytib beraman.</p>
     <div class="tugmalar">
-      <a class="tugma asosiy" href="https://t.me/suhrobrajab" target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Telegram: @suhrobrajab</a>
+      <a class="tugma asosiy" href="https://t.me/suhrobrajab?text=Salom%21%20Saytingizdan%20yozyapman.%20Biznesim%20uchun%20Telegram%20bot%20kerak%20edi." target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Telegram: @suhrobrajab</a>
       <a class="tugma ikkinchi" href="https://instagram.com/suhrobrajaboff" target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/><path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0"/><path d="M17 7v.01"/></svg> Instagram: @suhrobrajaboff</a>
     </div>
     <div class="past">© 2026 Suhrob Rajabov · Ziyoda Market — namunaviy loyiha</div>
@@ -898,6 +942,37 @@
       setTimeout(function () { f.querySelector('[name=ism]').focus({ preventScroll: true }); }, 700);
     });
     yangila();
+  })();
+</script>
+<a class="tg-suzuvchi" href="https://t.me/suhrobrajab?text=Salom%21%20Saytingizdan%20yozyapman.%20Biznesim%20uchun%20Telegram%20bot%20kerak%20edi." target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Telegramda yozish</a>
+
+<script>
+  // 1-bosqich: telefon menyusi va suzuvchi Telegram tugmasi
+  (function () {
+    var nav = document.querySelector('.menyu'), b = nav && nav.querySelector('.menyu-tugma');
+    if (b) {
+      b.addEventListener('click', function () {
+        var ochiq = nav.classList.toggle('ochiq');
+        b.setAttribute('aria-expanded', ochiq ? 'true' : 'false');
+      });
+      nav.querySelectorAll('.mobil-menyu a').forEach(function (a) {
+        a.addEventListener('click', function () { nav.classList.remove('ochiq'); b.setAttribute('aria-expanded', 'false'); });
+      });
+    }
+    var tg = document.querySelector('.tg-suzuvchi'), bosh = document.querySelector('header'), ariza = document.getElementById('ariza'), past = document.querySelector('footer');
+    if (tg && 'IntersectionObserver' in window) {
+      var korinadi = {};
+      var k = new IntersectionObserver(function (yozuvlar) {
+        yozuvlar.forEach(function (y) { korinadi[y.target.tagName + (y.target.id || '')] = y.isIntersecting; });
+        var yashir = Object.keys(korinadi).some(function (x) { return korinadi[x]; });
+        tg.classList.toggle('korin', !yashir);
+      });
+      [bosh, ariza, past].forEach(function (e) { if (e) k.observe(e); });
+    }
+    // Menyu orqali bo'limga sakraganda yashirin bloklar darhol ko'rinsin (bo'sh ekran chiqmasin)
+    function hammasiniKorsat() { document.querySelectorAll('.chiq').forEach(function (e) { e.classList.add('korindi'); }); }
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) { a.addEventListener('click', hammasiniKorsat); });
+    if (location.hash) hammasiniKorsat();
   })();
 </script>
 </body>
