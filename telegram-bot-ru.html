@@ -471,6 +471,19 @@
     document.documentElement.dataset.mavzu = m;
   })();
 </script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115148554', 'ym');
+
+    ym(115148554, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115148554" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 <div class="oqish" aria-hidden="true"></div>
@@ -817,6 +830,21 @@
     function hammasiniKorsat() { document.querySelectorAll('.chiq').forEach(function (e) { e.classList.add('korindi'); }); }
     document.querySelectorAll('a[href^="#"]').forEach(function (a) { a.addEventListener('click', hammasiniKorsat); });
     if (location.hash) hammasiniKorsat();
+  })();
+</script>
+<script>
+  // Yandex Metrika maqsadlari: Telegram tugmasi va ariza formasi
+  (function () {
+    function maqsad(nom) { if (typeof ym === 'function') ym(115148554, 'reachGoal', nom); }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="t.me/suhrobrajab"]');
+      if (a) maqsad('telegram');
+    });
+    var f = document.getElementById('ariza-forma');
+    if (f) {
+      var h = f.querySelector('.holat');
+      if (h && 'MutationObserver' in window) new MutationObserver(function () { if (h.classList.contains('ok')) maqsad('ariza'); }).observe(h, { attributes: true, attributeFilter: ['class'] });
+    }
   })();
 </script>
 </body>
