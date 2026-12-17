@@ -433,6 +433,14 @@
   @media (prefers-reduced-motion: reduce) { .tg-suzuvchi { transition: none; } }
   .ish .havola, .xizmat a, .kalk-natija .namuna-havola { display: inline-flex; align-items: center; min-height: 44px; }
   .kalk-natija .namuna-havola { display: flex; justify-content: center; }
+
+  /* Birinchi mijoz: keng karta (2026-12-17) */
+  .ish.keng { grid-column: 1 / -1; flex-direction: row; }
+  .ish.keng .rasm { height: auto; width: 44%; flex-shrink: 0; padding: 22px; align-items: stretch; flex-direction: column; justify-content: center; gap: 10px; }
+  .ish.keng .xabar-namuna { margin: 0; background: transparent; padding: 0; }
+  .ish.keng .pufak { font-size: 13.5px; line-height: 1.45; animation: none; }
+  .ish.keng .ichi { padding: 26px 28px; }
+  @media (max-width: 820px) { .ish.keng { flex-direction: column; } .ish.keng .rasm { width: 100%; } }
 </style>
 <script>
   // Mavzuni sahifa chizilishidan oldin qo'yamiz, aks holda oq rang bir lahza "yaltirab" ketadi
@@ -510,6 +518,26 @@
     <h2>Ishlarim</h2>
     <p class="izoh">Faqat haqiqiy loyihalar: har birini ochib ko'rish yoki sinab ko'rish mumkin.</p>
     <div class="ishlar tort">
+      <div class="ish keng" id="birinchi-mijoz">
+        <div class="rasm">
+          <div class="xabar-namuna"><div class="sarlavha">Egaga keladigan xabarlar (namuna, ism va raqam o'zgartirilgan)</div><div class="pufak">🔥 Issiq mijoz!
+👤 Madina, +998 90 ••• •• 34
+💬 "44-o'lchami bormi? Bugun olsam bo'ladimi?"</div></div>
+          <div class="xabar-namuna"><div class="pufak">📊 Kunlik hisobot
+👥 Yangi mijozlar: 23
+🔥 4 · 🌤 9 · ❄️ 10
+🛒 Buyurtmalar: 3</div></div>
+        </div>
+        <div class="ichi">
+          <span class="tur">Birinchi mijozim · ishlab turibdi</span>
+          <h3>Kiyim va bijuteriya do'koni uchun AI sotuvchi bot</h3>
+          <p>Muammo: Telegram guruhdagi do'konga kuniga o'nlab savol keladi, ega hammasiga o'zi javob beradi, kechasi yozgan mijoz javobsiz qoladi. Yechim: 24/7 javob beradigan AI yordamchi va egaga tayyor hisobot.</p>
+          <p class="func"><b>Funksiyalar:</b> Mijozga o'zbek va rus tilida faqat haqiqiy narx va do'kon qoidalari asosida javob beradi. Har bir mijozni issiq, iliq yoki sovuq deb baholaydi, issiq mijozni egaga darhol yuboradi. Buyurtmani rang, o'lcham va manzilgacha qabul qiladi. Yangi mahsulot postini AI yozadi, ega tasdiqlaydi. Har kuni kechqurun hisobot. Mini App: katalog va savat.</p>
+          <div class="teglar"><span>Python</span><span>aiogram</span><span>Gemini AI</span><span>SQLite CRM</span><span>Telegram Mini App</span></div>
+          <span class="isbot">Haqiqiy do'konda, haqiqiy mijozlar bilan ishlab turibdi</span>
+          <a class="havola" href="#ariza">Shunday bot so'rash →</a>
+        </div>
+      </div>
       <div class="ish">
         <div class="rasm"><img src="media/kadr3.jpg" alt="Ziyoda Market Mini App ekrani" loading="lazy"></div>
         <div class="ichi">
