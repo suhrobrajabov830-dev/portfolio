@@ -436,6 +436,16 @@
     .men .avatar { width: 84px; height: 84px; font-size: 32px; border-radius: 22px; }
   }
   @media (max-width: 400px) { .jarayon.besh { grid-template-columns: 1fr; } }
+  /* Bosh qism foni: buyurtmalar oqimi animatsiyasi */
+  header { position: relative; overflow: hidden; }
+  header > .ichki { position: relative; z-index: 1; }
+  .fon-tarmoq { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 0; }
+  @media (max-width: 820px) { .fon-tarmoq { opacity: .7; } }
+  .fon-3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .fon-3d.tayyor { opacity: 1; }
+  header.uch-o .fon-tarmoq { opacity: 0; transition: opacity .8s; }
+  header::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, var(--fon) 80%, transparent) 0%, color-mix(in srgb, var(--fon) 45%, transparent) 40%, transparent 60%); }
+  @media (max-width: 820px) { header::after { background: color-mix(in srgb, var(--fon) 55%, transparent); } .fon-3d.tayyor { opacity: .75; } }
   .tg-suzuvchi { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: none; align-items: center; gap: 8px; background: var(--yashil); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 0 18px; min-height: 52px; border-radius: 99px; box-shadow: 0 10px 24px rgba(0,0,0,.25); opacity: 0; transform: translateY(16px); transition: opacity .25s, transform .25s; pointer-events: none; }
   .tg-suzuvchi .ik { width: 22px; height: 22px; }
   :root[data-mavzu="qora"] .tg-suzuvchi { color: #0c130f; }
@@ -473,6 +483,7 @@
 <nav class="menyu"><div class="ichki"><a class="ism" href="/ru.html">Suhrob Rajabov</a><div class="havolalar"><a href="#xizmatlar">Услуги</a><a href="#ishlar">Работы</a><a href="#narxlar">Цены</a><a href="#savollar">Вопросы</a><a class="til" href="index.html" hreflang="uz">UZ</a><a class="cta" href="#ariza"><span class="t-uzun">Оставить заявку</span><span class="t-qisqa">Заявка</span></a><button class="menyu-tugma" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobil-menyu"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l16 0"/><path d="M4 12l16 0"/><path d="M4 18l16 0"/></svg></button><button class="mavzu-tugma" type="button" aria-label="Тёмная тема"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/></svg></button></div></div><div class="mobil-menyu" id="mobil-menyu"><a href="#xizmatlar">Услуги</a><a href="#ishlar">Работы</a><a href="#kalkulyator">Калькулятор</a><a href="#narxlar">Цены</a><a href="#savollar">Вопросы</a><a href="#ariza">Оставить заявку</a><a class="mm-til" href="index.html" hreflang="uz">O'zbekcha versiya</a></div></nav>
 
 <header>
+<canvas class="fon-tarmoq" aria-hidden="true"></canvas>
   <div class="ichki">
     <div class="bosh">
       <div>
@@ -1019,6 +1030,104 @@
       var h = f.querySelector('.holat');
       if (h && 'MutationObserver' in window) new MutationObserver(function () { if (h.classList.contains('ok')) maqsad('ariza'); }).observe(h, { attributes: true, attributeFilter: ['class'] });
     }
+  })();
+</script>
+<script>
+  // Bosh qism foni: mijozlardan (nuqtalar) egasiga (markaz) buyurtmalar oqib keladi. Kutubxonasiz, ~4 KB.
+  (function () {
+    var c = document.querySelector('.fon-tarmoq'); if (!c || !c.getContext) return;
+    var x = c.getContext('2d'), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var tugunlar = [], oqim = [], halqa = [], markaz = { x: 0, y: 0 }, rang = '27,127,59', yur = true, oxirgi = 0;
+    var kam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function rangOl() {
+      var v = getComputedStyle(document.documentElement).getPropertyValue('--yashil').trim();
+      var m = v.match(/^#([0-9a-f]{6})$/i);
+      if (m) { var n = parseInt(m[1], 16); rang = (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255); }
+    }
+    function olcham() {
+      var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var tor = W < 820;
+      var vq = document.querySelector('header .video-quti'), hr = c.getBoundingClientRect();
+      if (!tor && vq) { var vr = vq.getBoundingClientRect(); markaz = { x: vr.left - hr.left - 46, y: vr.top - hr.top + vr.height * 0.32 }; }
+      else markaz = { x: W * 0.86, y: H * 0.035 };
+      var soni = tor ? 16 : 40; tugunlar = [];
+      for (var i = 0; i < soni; i++) {
+        tugunlar.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .12, vy: (Math.random() - .5) * .12, r: 1.6 + Math.random() * 2.2 });
+      }
+    }
+    function yangiOqim() {
+      var t = tugunlar[(Math.random() * tugunlar.length) | 0]; if (!t) return;
+      var mx = (t.x + markaz.x) / 2 + (Math.random() - .5) * 160, my = (t.y + markaz.y) / 2 - 60 - Math.random() * 80;
+      oqim.push({ t: t, cx: mx, cy: my, p: 0, v: .0045 + Math.random() * .004 });
+    }
+    function nuqta(o) {
+      var p = o.p, q = 1 - p;
+      return { x: q * q * o.t.x + 2 * q * p * o.cx + p * p * markaz.x, y: q * q * o.t.y + 2 * q * p * o.cy + p * p * markaz.y };
+    }
+    function chiz(vaqt) {
+      x.clearRect(0, 0, W, H);
+      var i, j, a, b, d;
+      for (i = 0; i < tugunlar.length; i++) {
+        a = tugunlar[i];
+        if (!kam) { a.x += a.vx; a.y += a.vy; if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1; }
+        for (j = i + 1; j < tugunlar.length; j++) {
+          b = tugunlar[j]; d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 140) { x.strokeStyle = 'rgba(' + rang + ',' + (0.18 * (1 - d / 140)).toFixed(3) + ')'; x.lineWidth = 1; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+        }
+        x.fillStyle = 'rgba(' + rang + ',.4)'; x.beginPath(); x.arc(a.x, a.y, a.r, 0, 6.283); x.fill();
+      }
+      // markaz: egasining Telegrami
+      x.fillStyle = 'rgba(' + rang + ',.18)'; x.beginPath(); x.arc(markaz.x, markaz.y, 22, 0, 6.283); x.fill();
+      x.fillStyle = 'rgba(' + rang + ',.55)'; x.beginPath(); x.arc(markaz.x, markaz.y, 7, 0, 6.283); x.fill();
+      for (i = halqa.length - 1; i >= 0; i--) {
+        var h = halqa[i]; h.r += 0.9; h.a -= 0.012;
+        if (h.a <= 0) { halqa.splice(i, 1); continue; }
+        x.strokeStyle = 'rgba(' + rang + ',' + h.a.toFixed(3) + ')'; x.lineWidth = 1.5; x.beginPath(); x.arc(markaz.x, markaz.y, h.r, 0, 6.283); x.stroke();
+      }
+      for (i = oqim.length - 1; i >= 0; i--) {
+        var o = oqim[i]; o.p += o.v;
+        if (o.p >= 1) { oqim.splice(i, 1); halqa.push({ r: 10, a: .45 }); continue; }
+        var q = o.p - .08 < 0 ? 0 : o.p - .08, s = nuqta({ t: o.t, cx: o.cx, cy: o.cy, p: q }), e = nuqta(o);
+        var g = x.createLinearGradient(s.x, s.y, e.x, e.y); g.addColorStop(0, 'rgba(' + rang + ',0)'); g.addColorStop(1, 'rgba(' + rang + ',.75)');
+        x.strokeStyle = g; x.lineWidth = 2.5; x.beginPath(); x.moveTo(s.x, s.y); x.lineTo(e.x, e.y); x.stroke();
+        x.fillStyle = 'rgba(' + rang + ',.85)'; x.beginPath(); x.arc(e.x, e.y, 3, 0, 6.283); x.fill();
+      }
+      if (vaqt - oxirgi > 700 && oqim.length < 6) { yangiOqim(); oxirgi = vaqt; }
+    }
+    function sikl(vaqt) { if (!yur || window.fon3d) return; chiz(vaqt); requestAnimationFrame(sikl); }
+    rangOl(); olcham();
+    if (kam) { for (var k = 0; k < 4; k++) { yangiOqim(); oqim[k].p = .3 + k * .15; } chiz(0); }
+    else {
+      requestAnimationFrame(sikl);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (y) {
+        var k = y[0].isIntersecting; if (k && !yur) { yur = true; requestAnimationFrame(sikl); } else if (!k) yur = false;
+      }).observe(c);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) yur = false; else if (!yur) { yur = true; requestAnimationFrame(sikl); } });
+    }
+    var kut; addEventListener('resize', function () { clearTimeout(kut); kut = setTimeout(function () { olcham(); if (kam) chiz(0); }, 200); });
+    new MutationObserver(function () { rangOl(); if (kam) chiz(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mavzu'] });
+  })();
+</script>
+<script type="module">
+  // 3D fon: faqat WebGL bor, harakat kamaytirilmagan va sahifa yuklangandan keyin (birinchi ekranni sekinlashtirmaydi).
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
+    var t = document.createElement('canvas');
+    if (!(t.getContext('webgl2') || t.getContext('webgl'))) return;
+    var header = document.querySelector('header'); if (!header) return;
+    function yukla() {
+      import('/js/fon3d.js').then(function (m) {
+        var cv = document.createElement('canvas'); cv.className = 'fon-3d'; cv.setAttribute('aria-hidden', 'true');
+        header.insertBefore(cv, header.firstChild);
+        if (m.boshla(header, cv)) {
+          window.fon3d = true; header.classList.add('uch-o');
+          requestAnimationFrame(function () { cv.classList.add('tayyor'); });
+        }
+      }).catch(function () {});
+    }
+    var ishga = function () { ('requestIdleCallback' in window) ? requestIdleCallback(yukla, { timeout: 2500 }) : setTimeout(yukla, 600); };
+    if (document.readyState === 'complete') ishga(); else addEventListener('load', ishga);
   })();
 </script>
 </body>
