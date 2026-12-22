@@ -427,6 +427,16 @@
   .kichik-bosh { padding: 40px 0 8px; }
   .kichik-bosh h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; letter-spacing: -1px; margin: 10px 0 12px; }
   .orqaga { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  .ish.mijoz { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.05fr; border: 2px solid var(--yashil); }
+  .ish.mijoz .ekranlar3 { background: var(--och); display: flex; gap: 14px; justify-content: center; align-items: center; padding: 26px 20px; }
+  .ish.mijoz .ekranlar3 img { width: 31%; max-width: 180px; border-radius: 16px; box-shadow: 0 8px 22px rgba(0,0,0,.12); display: block; }
+  .ish.mijoz .ichi { padding: 26px 28px; justify-content: center; }
+  .ish.mijoz h3 { font-size: 22px; }
+  .ish.mijoz ul { list-style: none; margin: 4px 0 6px; display: grid; gap: 6px; }
+  .ish.mijoz li { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; }
+  .ish.mijoz li .ik { color: var(--yashil); width: 1.15em; height: 1.15em; flex: none; margin-top: 3px; }
+  .ish.mijoz .belgi-mijoz { align-self: flex-start; background: var(--yashil); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 99px; }
+  @media (max-width: 820px) { .ish.mijoz { grid-template-columns: 1fr; } .ish.mijoz .ekranlar3 { padding: 20px 14px; gap: 10px; } }
   .tg-suzuvchi { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: none; align-items: center; gap: 8px; background: var(--yashil); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 0 18px; min-height: 52px; border-radius: 99px; box-shadow: 0 10px 24px rgba(0,0,0,.25); opacity: 0; transform: translateY(16px); transition: opacity .25s, transform .25s; pointer-events: none; }
   .tg-suzuvchi .ik { width: 22px; height: 22px; }
   :root[data-mavzu="qora"] .tg-suzuvchi { color: #0c130f; }
@@ -474,6 +484,18 @@
 <section id="ishlar" style="padding-top:24px">
   <div class="ichki">
     <div class="ishlar tort">
+      <div class="ish mijoz">
+        <div class="ekranlar3"><img src="media/nurshop-katalog.jpg" alt="NUR SHOP: Экран каталога" loading="lazy"><img src="media/nurshop-mahsulot.jpg" alt="NUR SHOP: Карточка товара" loading="lazy"><img src="media/nurshop-savat.jpg" alt="NUR SHOP: Корзина и заказ" loading="lazy"></div>
+        <div class="ichi">
+          <span class="belgi-mijoz">Первый клиент</span>
+          <span class="tur">Telegram-бот + Mini App + AI</span>
+          <h3>NUR SHOP — онлайн-магазин</h3>
+          <p>Проблема: продажи идут в Telegram-группе, вопросы и заказы решаются в личке с админом. Решение: бот с AI-помощником и каталог в Mini App.</p>
+          <p class="func"><b>Функции:</b> Добавление товара по фото или посту из группы, AI-пост, корзина и заказ в Mini App, ответы покупателям 24/7, заказы и ежедневный отчёт.</p>
+          <div class="teglar"><span>Python</span><span>aiogram</span><span>Telegram Mini App</span><span>Gemini AI</span><span>SQLite</span></div>
+          <a class="havola" href="https://t.me/nursho00p_bot" target="_blank" rel="noopener">Открыть бота →</a>
+        </div>
+      </div>
       <div class="ish">
         <div class="rasm"><img src="media/kadr3.jpg" alt="Экран Mini App Ziyoda Market" loading="lazy"></div>
         <div class="ichi">
