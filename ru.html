@@ -423,6 +423,7 @@
   .men { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: start; background: var(--oq); border: 1px solid var(--chiziq); border-radius: 20px; padding: 28px; margin-top: 24px; }
   .men .avatar { width: 120px; height: 120px; border-radius: 28px; background: var(--yashil); color: #fff; font-size: 44px; font-weight: 800; display: flex; align-items: center; justify-content: center; letter-spacing: -1px; }
   :root[data-mavzu="qora"] .men .avatar { color: #0c130f; }
+  .men img.avatar { display: block; object-fit: cover; background: var(--chiziq); }
   .men p { margin-bottom: 10px; font-size: 17px; }
   .men .men-havolalar { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; }
   .men .men-havolalar a { font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
@@ -727,7 +728,7 @@
   <div class="ichki">
     <h2>Обо мне</h2>
     <div class="men">
-      <div class="avatar" aria-hidden="true">SR</div>
+      <picture><source srcset="media/suhrob.webp" type="image/webp"><img class="avatar" src="media/suhrob.jpg" alt="Сухроб Раджабов" width="120" height="120" loading="lazy" decoding="async"></picture>
       <div>
         <p>Меня зовут Suhrob Rajabov. Делаю Telegram-ботов, Mini App, сайты и автоматизацию для малого и среднего бизнеса.</p><p>Моя цель не просто написать программу, а сэкономить время владельца: чтобы заказы приходили упорядоченно, учёт вёлся сам, а ручной работы стало меньше.</p><p>Каждый проект делаю сам от начала до конца. С вами общается один человек, и он же отвечает на ваши вопросы.</p>
         <div class="men-havolalar"><a href="https://t.me/suhrobrajab?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B3%D0%BE%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0.%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20Telegram-%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener">Telegram: @suhrobrajab</a><a href="https://instagram.com/suhrobrajaboff" target="_blank" rel="noopener">Instagram: @suhrobrajaboff</a><a href="https://vibecoding.uz/klub" target="_blank" rel="noopener">Проект в Claude Club Showcase ↗</a></div>

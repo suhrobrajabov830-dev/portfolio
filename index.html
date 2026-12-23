@@ -423,6 +423,7 @@
   .men { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: start; background: var(--oq); border: 1px solid var(--chiziq); border-radius: 20px; padding: 28px; margin-top: 24px; }
   .men .avatar { width: 120px; height: 120px; border-radius: 28px; background: var(--yashil); color: #fff; font-size: 44px; font-weight: 800; display: flex; align-items: center; justify-content: center; letter-spacing: -1px; }
   :root[data-mavzu="qora"] .men .avatar { color: #0c130f; }
+  .men img.avatar { display: block; object-fit: cover; background: var(--chiziq); }
   .men p { margin-bottom: 10px; font-size: 17px; }
   .men .men-havolalar { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; }
   .men .men-havolalar a { font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
@@ -727,7 +728,7 @@
   <div class="ichki">
     <h2>Men haqimda</h2>
     <div class="men">
-      <div class="avatar" aria-hidden="true">SR</div>
+      <picture><source srcset="media/suhrob.webp" type="image/webp"><img class="avatar" src="media/suhrob.jpg" alt="Suhrob Rajabov" width="120" height="120" loading="lazy" decoding="async"></picture>
       <div>
         <p>Men Suhrob Rajabov. Kichik va o'rta biznes uchun Telegram bot, Mini App, sayt va avtomatlashtirish qilaman.</p><p>Maqsadim shunchaki dastur yozish emas, biznes egasining vaqtini tejash: buyurtmalar tartibli kelsin, hisob o'zi yuritilsin, qo'lda qilinadigan ish kamaysin.</p><p>Har bir loyihani boshidan oxirigacha o'zim qilaman. Siz bilan bitta odam gaplashadi, savolingizga o'sha odam javob beradi.</p>
         <div class="men-havolalar"><a href="https://t.me/suhrobrajab?text=Salom%21%20Saytingizdan%20yozyapman.%20Biznesim%20uchun%20Telegram%20bot%20kerak%20edi." target="_blank" rel="noopener">Telegram: @suhrobrajab</a><a href="https://instagram.com/suhrobrajaboff" target="_blank" rel="noopener">Instagram: @suhrobrajaboff</a><a href="https://vibecoding.uz/klub" target="_blank" rel="noopener">Loyiha Claude Club Showcase'ga qo'yilgan ↗</a></div>
