@@ -957,5 +957,12 @@
     }
   })();
 </script>
+<script>
+  // Ziyoda Market demosi bepul serverda turadi va bo'sh qolsa "uxlaydi" (birinchi ochilishi 30-50 soniya).
+  // Mehmon sahifani ochishi bilan serverni oldindan uyg'otamiz: demoga bosganda u allaqachon tayyor bo'ladi.
+  addEventListener('load', function () {
+    setTimeout(function () { fetch('https://ziyoda-market.onrender.com/', { mode: 'no-cors', cache: 'no-store' }).catch(function () {}); }, 1500);
+  });
+</script>
 </body>
 </html>

@@ -629,7 +629,7 @@
     <h2>Qanday ishlaymiz?</h2>
     <p class="izoh">Birinchi ikki qadam bepul. To'lov faqat siz demoni ko'rib, rozi bo'lganingizdan keyin.</p>
     <div class="jarayon besh">
-      <div><h3>Bepul konsultatsiya</h3><p>Biznesingiz va qaysi ish ko'p vaqt olayotganini bilib olaman.</p></div><div><h3>Bepul demo va aniq narx</h3><p>Sizning biznesingiz uchun qisqa demo ko'rsataman va aniq narxni aytaman.</p></div><div><h3>50% oldindan, ishlab chiqish</h3><p>Rozi bo'lsangiz, 50% to'laysiz va to'liq ilovani tayyorlayman.</p></div><div><h3>Sinov va topshirish</h3><p>Birga sinab ko'ramiz, qolgan 50% ni topshirishda to'laysiz.</p></div><div><h3>Texnik yordam</h3><p>Narx va menyuni o'zgartirishni o'rgataman, bot doim ishlab turishini kuzataman.</p></div>
+      <div><h3>Bepul konsultatsiya</h3><p>Biznesingiz va qaysi ish ko'p vaqt olayotganini bilib olaman.</p></div><div><h3>Bepul demo va aniq narx</h3><p>Sizning biznesingiz uchun qisqa demo ko'rsataman va aniq narxni aytaman.</p></div><div><h3>50% oldindan, ishlab chiqish</h3><p>Rozi bo'lsangiz, 50% to'laysiz (Click, Payme yoki karta) va to'liq ilovani tayyorlayman.</p></div><div><h3>Sinov va topshirish</h3><p>Birga sinab ko'ramiz, qolgan 50% ni topshirishda to'laysiz.</p></div><div><h3>Texnik yordam</h3><p>Narx va menyuni o'zgartirishni o'rgataman, bot doim ishlab turishini kuzataman.</p></div>
     </div>
   </div>
 </section>
@@ -649,7 +649,6 @@
         <div class="paket-nomi">Telegram bot</div>
         <div class="summa">0 <small>so'mdan</small></div>
         <div class="oylik">Keyin server va yordam: oyiga 200 000 so'mdan, istalgan oy to'xtatish mumkin.</div>
-        <div class="yol"><div><b>Bepul</b>konsultatsiya va demo</div><div><b>50%</b>ish boshlanganda</div><div><b>50%</b>topshirishda</div></div>
         <div style="font-weight:700;font-size:14px">Siz olasiz:</div>
         <ul></ul>
         <div class="xabar-namuna"><div class="sarlavha"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M4 13h3l3 3h4l3 -3h3"/></svg> Telegramingizga shunday xabar keladi (namuna):</div><div class="pufak"></div></div>
@@ -704,11 +703,8 @@
         <a class="tugma ochiq" href="#ariza">Ariza qoldirish</a>
       </div>
     </div>
-    <h3 style="margin-top:34px;font-size:22px">To'lov tartibi</h3>
-    <div class="tolov"><div><span class="q">1-qadam · bepul</span><h3>Konsultatsiya va demo</h3><p>Biznesingizni o'rganaman, qisqa demo ko'rsataman va aniq narxni aytaman. Hech narsa to'lamaysiz.</p></div><div><span class="q">2-qadam · 50%</span><h3>Ish boshlanganda</h3><p>Demo va narx ma'qul bo'lsa, 50% oldindan to'laysiz va ish boshlanadi: Click, Payme yoki karta orqali.</p></div><div><span class="q">3-qadam · 50%</span><h3>Topshirishda</h3><p>Ilova sinovdan o'tib, sizga topshirilganda qolgan 50% ni to'laysiz.</p></div></div>
     <div class="yordam"><h3>Ishga tushgandan keyin: texnik yordam</h3><p>Oyiga 200 000 so'mdan. Istalgan oy to'xtatishingiz mumkin.</p><ul><li>Server va bot doim ishlab turishini kuzataman</li><li>Xato chiqsa, tuzataman</li><li>Kichik o'zgarishlar: matn, narx, tugmalar</li><li>Narx va menyuni o'zingiz o'zgartirishni o'rgataman</li></ul></div>
     <p class="narx-qosh">Avtomatlashtirish va maxsus loyihalar: narx vazifaga qarab, birinchi suhbatda bepul baholab beraman.</p>
-    <p class="narx-qator">Narxlar 1 000 000 so'mdan · bepul konsultatsiya va demo · 50% oldindan, 50% topshirishda</p>
   </div>
 </section>
 
@@ -1127,6 +1123,13 @@
     var ishga = function () { ('requestIdleCallback' in window) ? requestIdleCallback(yukla, { timeout: 2500 }) : setTimeout(yukla, 600); };
     if (document.readyState === 'complete') ishga(); else addEventListener('load', ishga);
   })();
+</script>
+<script>
+  // Ziyoda Market demosi bepul serverda turadi va bo'sh qolsa "uxlaydi" (birinchi ochilishi 30-50 soniya).
+  // Mehmon sahifani ochishi bilan serverni oldindan uyg'otamiz: demoga bosganda u allaqachon tayyor bo'ladi.
+  addEventListener('load', function () {
+    setTimeout(function () { fetch('https://ziyoda-market.onrender.com/', { mode: 'no-cors', cache: 'no-store' }).catch(function () {}); }, 1500);
+  });
 </script>
 </body>
 </html>

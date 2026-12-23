@@ -629,7 +629,7 @@
     <h2>Как мы работаем?</h2>
     <p class="izoh">Первые два шага бесплатны. Оплата только после того, как вы увидите демо и согласитесь.</p>
     <div class="jarayon besh">
-      <div><h3>Бесплатная консультация</h3><p>Узнаю ваш бизнес и какая работа отнимает больше всего времени.</p></div><div><h3>Бесплатное демо и точная цена</h3><p>Показываю короткое демо для вашего бизнеса и называю точную цену.</p></div><div><h3>50% предоплата, разработка</h3><p>Если всё устраивает, вносите 50%, и я делаю полное приложение.</p></div><div><h3>Тест и сдача</h3><p>Вместе проверяем, остальные 50% оплачиваете при сдаче.</p></div><div><h3>Техподдержка</h3><p>Учу менять цены и меню, слежу, чтобы бот работал без перерывов.</p></div>
+      <div><h3>Бесплатная консультация</h3><p>Узнаю ваш бизнес и какая работа отнимает больше всего времени.</p></div><div><h3>Бесплатное демо и точная цена</h3><p>Показываю короткое демо для вашего бизнеса и называю точную цену.</p></div><div><h3>50% предоплата, разработка</h3><p>Если всё устраивает, вносите 50% (на карту или по СБП), и я делаю полное приложение.</p></div><div><h3>Тест и сдача</h3><p>Вместе проверяем, остальные 50% оплачиваете при сдаче.</p></div><div><h3>Техподдержка</h3><p>Учу менять цены и меню, слежу, чтобы бот работал без перерывов.</p></div>
     </div>
   </div>
 </section>
@@ -649,7 +649,6 @@
         <div class="paket-nomi">Telegram-бот — цена от:</div>
         <div class="summa">0 <small>₽</small></div>
         <div class="oylik">Дальше сервер и поддержка: от 3 000 ₽ в месяц, можно отключить в любой месяц.</div>
-        <div class="yol"><div><b>Бесплатно</b>консультация и демо</div><div><b>50%</b>при старте</div><div><b>50%</b>при сдаче</div></div>
         <div style="font-weight:700;font-size:14px">Вы получите:</div>
         <ul></ul>
         <div class="xabar-namuna"><div class="sarlavha"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M4 13h3l3 3h4l3 -3h3"/></svg> Так будет выглядеть сообщение вам в Telegram (пример):</div><div class="pufak"></div></div>
@@ -704,11 +703,8 @@
         <a class="tugma ochiq" href="#ariza">Оставить заявку</a>
       </div>
     </div>
-    <h3 style="margin-top:34px;font-size:22px">Порядок оплаты</h3>
-    <div class="tolov"><div><span class="q">Шаг 1 · бесплатно</span><h3>Консультация и демо</h3><p>Изучаю ваш бизнес, показываю короткое демо и называю точную цену. Вы ничего не платите.</p></div><div><span class="q">Шаг 2 · 50%</span><h3>При старте работы</h3><p>Если демо и цена устраивают, вносите 50% предоплаты: переводом на карту или по СБП.</p></div><div><span class="q">Шаг 3 · 50%</span><h3>При сдаче</h3><p>Когда приложение проверено и передано вам, оплачиваете оставшиеся 50%.</p></div></div>
     <div class="yordam"><h3>После запуска: техподдержка</h3><p>От 3 000 ₽ в месяц. Можно отключить в любой месяц.</p><ul><li>Слежу, чтобы сервер и бот работали без перерывов</li><li>Исправляю ошибки</li><li>Мелкие правки: тексты, цены, кнопки</li><li>Учу вас самим менять цены и меню</li></ul></div>
     <p class="narx-qosh">Автоматизация и индивидуальные проекты: цена зависит от задачи, бесплатно оценю на первой встрече.</p>
-    <p class="narx-qator">Цены от 15 000 ₽ · бесплатная консультация и демо · 50% предоплата, 50% при сдаче</p>
   </div>
 </section>
 
@@ -1130,6 +1126,13 @@
     var ishga = function () { ('requestIdleCallback' in window) ? requestIdleCallback(yukla, { timeout: 2500 }) : setTimeout(yukla, 600); };
     if (document.readyState === 'complete') ishga(); else addEventListener('load', ishga);
   })();
+</script>
+<script>
+  // Ziyoda Market demosi bepul serverda turadi va bo'sh qolsa "uxlaydi" (birinchi ochilishi 30-50 soniya).
+  // Mehmon sahifani ochishi bilan serverni oldindan uyg'otamiz: demoga bosganda u allaqachon tayyor bo'ladi.
+  addEventListener('load', function () {
+    setTimeout(function () { fetch('https://ziyoda-market.onrender.com/', { mode: 'no-cors', cache: 'no-store' }).catch(function () {}); }, 1500);
+  });
 </script>
 </body>
 </html>
