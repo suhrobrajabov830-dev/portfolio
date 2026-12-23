@@ -433,6 +433,22 @@
   .royxat-ok { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; margin-top: 20px; }
   .royxat-ok li { padding-left: 28px; position: relative; font-size: 16px; }
   .royxat-ok li::before { content: "✓"; position: absolute; left: 0; color: var(--yashil); font-weight: 800; }
+  .ai-demo { display: grid; grid-template-columns: 1fr 1.1fr; gap: 26px; align-items: start; margin-top: 22px; }
+  .ai-belgi { display: inline-block; font-size: 12px; font-weight: 800; color: var(--toq); background: var(--och); border-radius: 99px; padding: 4px 12px; margin-bottom: 12px; }
+  .ai-savollar { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .ai-savollar button { font: inherit; font-size: 15px; text-align: left; cursor: pointer; background: var(--oq); color: var(--matn); border: 1px solid var(--chiziq); border-radius: 12px; padding: 11px 14px; min-height: 44px; }
+  .ai-savollar button[aria-pressed="true"] { border-color: var(--yashil); box-shadow: 0 0 0 2px var(--och); }
+  .ai-chat { background: var(--och); border: 1px solid var(--chiziq); border-radius: 20px; padding: 16px; min-height: 300px; display: flex; flex-direction: column; gap: 10px; }
+  .ai-chat .sarlavha { font-weight: 800; font-size: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--chiziq); }
+  .ai-chat .m { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 15px; line-height: 1.45; white-space: pre-line; animation: pufak .45s ease; }
+  .ai-chat .m.mijoz { align-self: flex-end; background: var(--yashil); color: #fff; border-bottom-right-radius: 4px; }
+  :root[data-mavzu="qora"] .ai-chat .m.mijoz { color: #0c130f; }
+  .ai-chat .m.bot { align-self: flex-start; background: var(--oq); border: 1px solid var(--chiziq); border-bottom-left-radius: 4px; }
+  .ai-chat .m.egaga { align-self: stretch; max-width: none; background: transparent; border: 1px dashed var(--yashil); font-size: 13px; color: var(--kul); }
+  .ai-izoh { font-size: 13px; color: var(--kul); margin-top: 12px; }
+  @keyframes pufak { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .ai-chat .m { animation: none; } }
+  @media (max-width: 820px) { .ai-demo { grid-template-columns: 1fr; } }
   .natija-qator { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
   .natija-qator div { background: var(--och); color: var(--toq); border-radius: 16px; padding: 18px; font-weight: 700; }
   .s-ish { display: grid; grid-template-columns: 260px 1fr; gap: 0; background: var(--oq); border: 1px solid var(--chiziq); border-radius: 20px; overflow: hidden; margin-top: 20px; }
@@ -522,6 +538,21 @@
     <ul class="royxat-ok"><li>Сначала вместе находим, какая работа отнимает больше всего времени</li><li>Автоматические сообщения и напоминания через Telegram-бота</li><li>Сбор данных в одном месте и автоматический расчёт</li><li>Публикация постов в канал с подтверждением и вовремя</li><li>Нужная информация приходит вам в Telegram в готовом виде</li><li>AI-помощник: отвечает клиентам на типовые вопросы по вашим данным, сложные вопросы передаёт вам</li><li>Сортировка сообщений, заявок и документов с помощью AI, короткие сводки</li></ul>
     <h2 style="margin-top:40px">Что вы получаете</h2>
     <div class="natija-qator"><div>Экономия часов каждый день</div><div>Меньше ошибок</div><div>Рабочий процесс упорядочен и под контролем</div></div>
+  </div>
+</section>
+
+<section id="ai-namuna" style="padding-top:0">
+  <div class="ichki">
+    <h2>Как работает AI-помощник</h2>
+    <div class="ai-demo">
+      <div>
+        <span class="ai-belgi">Пример · не реальный проект клиента</span>
+        <p>Это пример диалога с AI-помощником в боте магазина. Выберите вопрос и посмотрите, как отвечает бот. В реальном проекте бот отвечает на основе ваших цен, графика работы и правил.</p>
+        <div class="ai-savollar"><button type="button" aria-pressed="false" data-i="0">Сколько стоит доставка?</button><button type="button" aria-pressed="false" data-i="1">Во сколько вы завтра открываетесь?</button><button type="button" aria-pressed="false" data-i="2">Есть красная рубашка размера L?</button><button type="button" aria-pressed="false" data-i="3">Мой прошлый заказ пришёл не тот</button></div>
+        <p class="ai-izoh">Ответы заранее написаны для примера. В реальном боте AI сам пишет ответ на каждый вопрос по данным вашего бизнеса.</p>
+      </div>
+      <div class="ai-chat" aria-live="polite"><div class="sarlavha">Бот магазина (пример)</div><div class="m bot">Выберите вопрос, ответ появится здесь.</div></div>
+    </div>
   </div>
 </section>
 
@@ -845,6 +876,24 @@
       var h = f.querySelector('.holat');
       if (h && 'MutationObserver' in window) new MutationObserver(function () { if (h.classList.contains('ok')) maqsad('ariza'); }).observe(h, { attributes: true, attributeFilter: ['class'] });
     }
+  })();
+</script>
+<script>
+  // AI yordamchi namunasi: oldindan yozilgan javoblar (haqiqiy AI chaqirilmaydi).
+  (function () {
+    var J = [["Доставка по городу 300 ₽. При заказе от 3 000 ₽ бесплатно. Обычно привозим за 2–3 часа.", null], ["Завтра работаем с 9:00 до 21:00. Заказ можно оставить в боте уже сейчас, утром отправим его первым.", null], ["Да, красная рубашка размера L есть, цена 2 500 ₽. Добавить в корзину?", null], ["Извините, сейчас решим. Я передал ваш вопрос владельцу магазина, он напишет вам в течение 15 минут.", "Сообщение владельцу: клиент пишет, что заказ пришёл не тот. Сложный вопрос, ответ даёте вы."]], chat = document.querySelector('.ai-chat'), btns = document.querySelectorAll('.ai-savollar button');
+    if (!chat) return;
+    function qosh(cls, matn) { var d = document.createElement('div'); d.className = 'm ' + cls; d.textContent = matn; chat.appendChild(d); }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        while (chat.children.length > 1) chat.removeChild(chat.lastChild);
+        var j = J[+b.dataset.i];
+        qosh('mijoz', b.textContent);
+        if (innerWidth < 820) chat.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        setTimeout(function () { qosh('bot', j[0]); if (j[1]) setTimeout(function () { qosh('egaga', j[1]); }, 500); }, 450);
+      });
+    });
   })();
 </script>
 </body>
