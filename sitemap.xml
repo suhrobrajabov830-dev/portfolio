@@ -48,4 +48,16 @@
     <xhtml:link rel="alternate" hreflang="uz" href="https://suhrobrajabov.ru/sayt.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://suhrobrajabov.ru/sayt-ru.html"/>
   </url>
+  <url>
+    <loc>https://suhrobrajabov.ru/dokon-erp.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://suhrobrajabov.ru/dokon-erp.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://suhrobrajabov.ru/dokon-erp-ru.html"/>
+  </url>
+  <url>
+    <loc>https://suhrobrajabov.ru/dokon-erp-ru.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://suhrobrajabov.ru/dokon-erp.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://suhrobrajabov.ru/dokon-erp-ru.html"/>
+  </url>
 </urlset>
