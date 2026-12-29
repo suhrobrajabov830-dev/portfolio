@@ -333,7 +333,7 @@
   /* Kartalar: yengil, bir xil */
   .karta, .ish, .paket, .xizmat, .hujjat, .navbat-video { border-radius: 20px; border-color: var(--chiziq); box-shadow: 0 1px 2px rgba(0,0,0,.03); }
   .karta:hover, .ish:hover, .paket:hover, .xizmat:hover, .navbat-video:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -12px var(--soya); }
-  .vada { border: 1px solid var(--chiziq); border-left: 4px solid var(--yashil); }
+  .vada { border: 1px solid var(--chiziq); }
   .oqish { background: var(--yashil); }
 
   /* Pastki qism */
@@ -402,7 +402,7 @@
   .ish .teglar { margin-top: 2px; }
   .ish .isbot { font-size: 13px; color: var(--toq); background: var(--och); border-radius: 10px; padding: 6px 10px; align-self: flex-start; }
   .jarayon.besh { grid-template-columns: repeat(5, 1fr); }
-  .yordam { background: var(--oq); border: 1px solid var(--chiziq); border-left: 4px solid var(--yashil); border-radius: 18px; padding: 22px 24px; margin-top: 18px; }
+  .yordam { background: var(--oq); border: 1px solid var(--chiziq); border-radius: 18px; padding: 22px 24px; margin-top: 18px; }
   .yordam h3 { font-size: 19px; margin-bottom: 4px; }
   .yordam > p { color: var(--kul); margin-bottom: 10px; }
   .yordam ul { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
@@ -478,6 +478,15 @@
   @media (prefers-reduced-motion: reduce) { .tg-suzuvchi { transition: none; } }
   .ish .havola, .xizmat a, .kalk-natija .namuna-havola { display: inline-flex; align-items: center; min-height: 44px; }
   .kalk-natija .namuna-havola { display: flex; justify-content: center; }
+  /* Audit tuzatishlari (2026-12-29): kontrast, tugma holatlari, tekislash */
+  footer .tugma.asosiy:hover { background: #eaf6ee; color: var(--toq-fon); }
+  footer .past { opacity: .8; }
+  :root[data-mavzu="qora"] footer .shior { color: #fff; }
+  :root[data-mavzu="qora"] .belgi-mijoz, :root[data-mavzu="qora"] .ish.mijoz .belgi-mijoz, :root[data-mavzu="qora"] .paket .belgi, :root[data-mavzu="qora"] .tolov .q, :root[data-mavzu="qora"] .jarayon div::before { color: #0c130f; }
+  .paket .tugma { justify-content: center; }
+  .savollar summary { list-style-position: inside; }
+  .ish .rasm img[src*="kafe"] { object-position: center 62%; }
+  .menyu .havolalar a.til { border-color: var(--chiziq); }
 </style>
 <script>
   // Mavzuni sahifa chizilishidan oldin qo'yamiz, aks holda oq rang bir lahza "yaltirab" ketadi

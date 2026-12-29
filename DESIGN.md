@@ -46,3 +46,9 @@ Qoidalar:
 - **Telegram havolalari** tayyor matn bilan ochiladi: `t.me/suhrobrajab?text=...`.
 - **Belgi:** `media/belgi.svg` (yashil kvadratda "SR"), `favicon.ico`, `apple-touch-icon.png`. Ulashish rasmi: `media/og.jpg`, `media/og-ru.jpg` (1200×630).
 - Bosiladigan havolalar kamida 44px balandlikda.
+
+## Birinchi ekran qoidalari (2026-12-29)
+- Matn ustuni ostida bezak bo'lmaydi: 3D uychalar faqat videoning o'ng tomonida, telefonda umuman yuklanmaydi.
+- Xizmatlar qatori ramkasiz, asosiy tugma soyasiz. Video ostidagi yozuv to'liq rangli fonda (`--oq` / `--matn`).
+- Matn kontrasti ikkala mavzuda kamida 4,5:1. Qorong'i mavzuda `--yashil` ustidagi yozuv `#0c130f` bo'ladi, oq emas.
+- Blokning faqat bir chetiga qo'yilgan rangli chiziq ishlatilmaydi.
