@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<title>Atir do'koni namunasi</title>
+<meta name="description" content="Parfyumeriya uchun Telegram do'kon namunasi: katalog, qidiruv, savat, buyurtma va admin bo'limi. Ochib sinab ko'ring.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Atir do'koni namunasi">
+<meta property="og:description" content="Katalog, savat, buyurtma va admin bo'limi. Ochib sinab ko'ring.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://suhrobrajabov.ru/atir">
+<meta property="og:image" content="https://suhrobrajabov.ru/media/atir.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/media/belgi.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0a12);--ink:light-dark(#2b0a16,#ffeef0);--mut:light-dark(#76525d,#cfa8b2);--soft:light-dark(#fbe6e6,#34131f);--line:light-dark(#ecd0d3,#54273a);--wine:#6b1430;--hot:light-dark(#c8361a,#ff8a66);--hotink:light-dark(#fff,#2b0a16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:32px}p{margin:0}svg,img{display:block;max-width:100%}
+.in{max-width:1080px;margin:auto;padding-inline:16px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;border-radius:12px;padding:8px 16px;background:var(--soft);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.go{background:var(--hot);color:var(--hotink)}.wide{width:100%}
+input,select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 14px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.mut{color:var(--mut);font-size:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#hero{background:var(--wine);color:#fff;overflow:hidden}
+#hero .in{display:grid;grid-template-columns:1fr 1.1fr;align-items:end;gap:8px}
+#hero .t{padding-block:28px;align-self:center}#hero h1{font-size:clamp(34px,8vw,60px)}#hero p{margin-top:10px;color:#fbd9dc}
+#note{background:var(--soft);font-size:14px}#note .in{padding-block:8px}
+</style>
+<header id="hero"><div class="in"><div class="t"><h1>Ifor atirlar</h1><p>Tanlang, savatga soling, kuryer yetkazadi. To'lov naqd.</p></div><div id="pic" aria-hidden="true"></div></div></header>
+<div id="note"><div class="in">Namuna do'kon: nomlar, narxlar va qoldiqlar o'ylab topilgan. Yasagan: <a href="/" style="color:inherit;font-weight:600">Suhrob Rajabov</a></div></div>
+<style>
+main{padding-block:20px 32px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 16px}.chips button{flex:none;border-radius:99px}.chips .on{background:var(--wine);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 12px}
+.card{display:flex;flex-direction:column}
+.ph{border-radius:18px;overflow:hidden;aspect-ratio:1;padding:0;width:100%;display:grid;place-items:center}
+.ph svg{width:88%;height:88%}.ph img{width:100%;height:100%;object-fit:cover}
+.card b{margin-top:10px;line-height:1.25}.card .p{font-weight:700;font-size:18px;margin:2px 0 8px}.card>.go,.card>.q{margin-top:auto}
+.q{display:flex;align-items:center;justify-content:space-between;gap:4px;background:var(--soft);border-radius:12px;font-weight:700}.q button{width:44px;padding:0;font-size:20px}
+.row{display:grid;grid-template-columns:76px 1fr;gap:12px;padding-block:14px;border-bottom:1px solid var(--line)}.row .ph{width:76px}
+.row .q{max-width:150px;margin-top:8px}
+form{display:grid;gap:12px;margin-top:20px}label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;font-size:20px;font-weight:700;padding-block:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{background:var(--soft);border-radius:4px 18px 18px 18px;padding:14px 16px;margin-block:12px;white-space:pre-line;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.file{display:inline-grid;place-items:center;min-height:44px;padding:8px 16px;border-radius:12px;background:var(--soft);font-size:16px;cursor:pointer;position:relative}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.err{color:var(--hot);font-weight:600}.nar{max-width:640px;margin:auto}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}nav .in{display:flex;gap:8px;padding-block:8px;max-width:640px}
+nav button{flex:1;padding:8px;background:none}nav .on{background:var(--wine);color:#fff}
+dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);padding:16px;width:min(440px,calc(100vw - 32px))}dialog::backdrop{background:#2b0a16b0}dialog p{margin-block:8px}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;z-index:9;white-space:nowrap}
+</style>
+<main class="in">
+<section id="shop"><input id="find" type="search" placeholder="Atir nomi yoki hidi: masalan, vanil" aria-label="Qidirish"><div class="chips" id="cats"></div><div class="grid" id="grid"></div></section>
+<section id="cart" class="nar" hidden></section>
+<section id="admin" class="nar" hidden></section>
+</main>
+<nav><div class="in" id="tabs"></div></nav>
+<dialog id="dlg" aria-label="Mahsulot"></dialog><div id="toast" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),KEY='ifor-demo-1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const som=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ')+" so'm";
+const digits=s=>+String(s).replace(/\D/g,'').slice(0,10)||0;
+const CATS=['Hammasi','Ayollar','Erkaklar','Uniseks'];
+// id, nom, tur, hajm, narx, qoldiq, hidi, shakl, suyuqlik rangi, fon
+const BASE=[
+['Oq Yasmin','Ayollar',50,420000,14,"yasmin, nok, oq mushk",4,'#f2b84b','#fbe0b4'],
+['Tungi Atirgul','Ayollar',75,560000,6,"atirgul, malina, pachuli",1,'#c2255c','#f7c3d2'],
+['Qora Sandal','Erkaklar',100,640000,9,"sandal, qora murch, charm",0,'#7a4a2b','#e6cdb8'],
+['Dengiz Shamoli','Erkaklar',100,480000,21,"bergamot, dengiz tuzi, kedr",2,'#2f8fb5','#bfe3ee'],
+['Vanil Osmon','Ayollar',50,390000,3,"vanil, karamel, bodom",3,'#e58a3c','#fdd9bd'],
+['Anor Guli','Uniseks',60,450000,12,"anor, zira, amber",1,'#d9402a','#ffcabd'],
+['Samarqand Udi','Uniseks',80,890000,5,"ud, zafaron, atirgul",0,'#8c2f39','#efc4c0'],
+["Yalpiz va Limon",'Uniseks',50,310000,18,"limon, yalpiz, oq choy",2,'#8fae3a','#e2ebbd'],
+['Lavanda 21','Erkaklar',75,430000,0,"lavanda, shalfey, tonka",3,'#7c62b8','#dbd0f0'],
+['Shaftoli Pardasi','Ayollar',30,270000,25,"shaftoli, frezya, mushk",4,'#f08a7a','#ffd8d0']
+].map((a,i)=>({id:i+1,n:a[0],c:a[1],ml:a[2],p:a[3],s:a[4],h:a[5],f:a[6],l:a[7],b:a[8]}));
+const fresh=()=>({v:'shop',cat:'Hammasi',find:'',items:BASE.map(x=>({...x})),cart:{},f:{},orders:[],done:0});
+let S=fresh(),bad='';
+const SH=["M50 90h100a8 8 0 0 1 8 8v92a10 10 0 0 1-10 10H52a10 10 0 0 1-10-10V98a8 8 0 0 1 8-8z","M40 142a60 60 0 1 1 120 0a60 60 0 1 1-120 0z","M66 82h68a6 6 0 0 1 6 6v106a8 8 0 0 1-8 8H68a8 8 0 0 1-8-8V88a6 6 0 0 1 6-6z","M70 88h60l28 104a8 8 0 0 1-8 10H50a8 8 0 0 1-8-10z","M100 78c34 22 58 52 58 82 0 28-22 42-58 42s-58-14-58-42c0-30 24-60 58-82z"];
+let uid=0;
+const bottle=(x,at='')=>{const k='b'+(++uid),d=SH[x.f];return `<svg viewBox="0 0 200 220" ${at}><path d="M60 200h110l26 12H84z" fill="#2b0a16" opacity=".16"/><clipPath id="${k}"><path d="${d}"/></clipPath><rect x="86" y="68" width="28" height="26" fill="#c9a25a"/><rect x="104" y="68" width="10" height="26" fill="#8f6c30"/><rect x="76" y="26" width="48" height="46" rx="5" fill="#2b0a16"/><rect x="81" y="30" width="6" height="38" rx="3" fill="#fff" opacity=".35"/><g clip-path="url(#${k})"><path d="${d}" fill="${x.l}" opacity=".45"/><rect y="112" width="200" height="100" fill="${x.l}"/><rect y="112" width="200" height="4" fill="#fff" opacity=".45"/><rect x="118" width="90" height="220" fill="#2b0a16" opacity=".16"/><rect x="${x.f==2?66:58}" y="60" width="8" height="150" rx="4" fill="#fff" opacity=".5"/></g><path d="${d}" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/><rect x="72" y="138" width="56" height="34" rx="2" fill="#fff8f2"/><text x="100" y="159" text-anchor="middle" font-family="Bodoni Moda,Georgia,serif" font-size="12" fill="#2b0a16">Ifor</text></svg>`};
+const pic=x=>x.img?`<img src="${esc(x.img)}" alt="${esc(x.n)}">`:bottle(x);
+const get=id=>S.items.find(x=>x.id==id);
+const lines=()=>S.items.filter(x=>S.cart[x.id]).map(x=>({x,k:S.cart[x.id]}));
+const total=()=>lines().reduce((a,{x,k})=>a+x.p*k,0);
+const count=()=>lines().reduce((a,l)=>a+l.k,0);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,1800)};
+const qty=x=>S.cart[x.id]?`<div class="q"><button data-a="sub" data-i="${x.id}" aria-label="Kamaytirish">−</button><span>${S.cart[x.id]}</span><button data-a="add" data-i="${x.id}" aria-label="Ko'paytirish" ${S.cart[x.id]>=x.s?'disabled':''}>+</button></div>`:`<button class="go wide" data-a="add" data-i="${x.id}" ${x.s?'':'disabled'}>${x.s?'Savatga':'Tugagan'}</button>`;
+const left=x=>x.s?x.s<6?`Oxirgi ${x.s} dona`:`Omborda ${x.s} dona`:'Hozir yo\'q';
+const norm=s=>s.toLowerCase().replace(/[ʻʼ’‘`]/g,"'");
+function grid(){const q=norm(S.find.trim()),L=S.items.filter(x=>(S.cat=='Hammasi'||x.c==S.cat)&&norm(x.n+' '+x.h).includes(q));
+$('grid').innerHTML=L.map(x=>`<article class="card"><button class="ph" style="background:${x.b}" data-a="open" data-i="${x.id}" aria-label="${esc(x.n)}">${pic(x)}</button><b>${esc(x.n)}</b><span class="mut">${x.ml} ml · ${left(x)}</span><span class="p">${som(x.p)}</span>${qty(x)}</article>`).join('')||'<p>Hech narsa topilmadi. Boshqa so\'z yozib ko\'ring.</p>'}
+function cart(){const L=lines(),f=S.f,o=S.done&&S.orders[0];
+$('cart').innerHTML=o?`<h2>Buyurtma qabul qilindi</h2><p style="margin-top:12px">Do'kon egasining Telegramiga shunday xabar boradi:</p><div class="msg">${esc(o.t)}</div><p class="mut">Bu namuna, shuning uchun xabar hech kimga yuborilmadi.</p><div class="acts"><button class="go" data-a="shop">Do'konga qaytish</button><button data-a="toadmin">Admin bo'limida ko'rish</button></div>`
+:!L.length?`<h2>Savat bo'sh</h2><p style="margin:12px 0 20px">Katalogdan atir tanlang, u shu yerda paydo bo'ladi.</p><button class="go" data-a="shop">Katalogni ochish</button>`
+:`<h2>Savat</h2>${L.map(({x,k})=>`<div class="row"><div class="ph" style="background:${x.b}">${pic(x)}</div><div><b>${esc(x.n)}</b><div>${som(x.p*k)}</div>${qty(x)}</div></div>`).join('')}<div class="sum"><span>Jami</span><span>${som(total())}</span></div>
+<form id="form" novalidate><label>Ismingiz<input id="f-name" data-f="name" autocomplete="name" value="${esc(f.name||'')}"></label><label>Telefon<input id="f-tel" data-f="tel" type="tel" autocomplete="tel" placeholder="+998" value="${esc(f.tel||'')}"></label><label>Manzil<input id="f-addr" data-f="addr" placeholder="Shahar, ko'cha, uy" value="${esc(f.addr||'')}"></label><p class="mut">To'lov: kuryerga naqd pulda.</p><p class="err" role="alert">${bad}</p><button class="go wide">Buyurtma berish</button></form>`}
+function admin(){$('admin').innerHTML=`<h2>Admin bo'limi</h2><p style="margin-top:10px">Bu bo'limni faqat do'kon egasi ko'radi. Narx yoki sonni o'zgartiring, do'konda darhol yangilanadi.</p>
+${S.orders.length?`<h2 style="font-size:24px;margin-top:28px">Buyurtmalar: ${S.orders.length}</h2>`+S.orders.map(o=>`<div class="msg">${esc(o.t)}</div>`).join(''):''}
+<h2 style="font-size:24px;margin-top:28px">Mahsulotlar: ${S.items.length}</h2>
+${S.items.map(x=>`<div class="row"><div class="ph" style="background:${x.b}">${pic(x)}</div><div><b>${esc(x.n)}</b><div class="two" style="margin-top:6px"><label>Narxi, so'm<input id="p${x.id}" data-e="p" data-i="${x.id}" inputmode="numeric" value="${x.p}"></label><label>Qoldiq<input id="s${x.id}" data-e="s" data-i="${x.id}" inputmode="numeric" value="${x.s}"></label></div><div class="acts"><label class="file">Rasm qo'yish<input id="i${x.id}" type="file" accept="image/*" data-img="${x.id}"></label><button data-a="del" data-i="${x.id}">O'chirish</button></div></div></div>`).join('')}
+<form id="new" novalidate><h2 style="font-size:24px">Yangi mahsulot</h2><label>Nomi<input id="n-name" data-f="nn" value="${esc(S.f.nn||'')}"></label><div class="two"><label>Narxi, so'm<input id="n-p" data-f="np" inputmode="numeric" value="${esc(S.f.np||'')}"></label><label>Qoldiq<input id="n-s" data-f="ns" inputmode="numeric" value="${esc(S.f.ns||'')}"></label></div><label>Turi<select id="n-c" data-f="nc">${CATS.slice(1).map(c=>`<option ${S.f.nc==c?'selected':''}>${c}</option>`).join('')}</select></label><button class="go">Qo'shish</button></form>
+<div class="acts" style="margin-top:28px"><button data-a="reset">Namunani boshidan boshlash</button></div>`}
+function draw(){for(const v of['shop','cart','admin'])$(v).hidden=S.v!=v;$('hero').hidden=S.v!='shop';
+$('tabs').innerHTML=[['shop',"Do'kon"],['cart','Savat'+(count()?` (${count()})`:'')],['admin','Admin']].map(([v,t])=>`<button data-a="tab" data-v="${v}" class="${S.v==v?'on':''}" ${S.v==v?'aria-current="page"':''}>${t}</button>`).join('');
+if(S.v=='shop'){$('find').value=S.find;$('cats').innerHTML=CATS.map(c=>`<button data-a="cat" data-v="${c}" class="${S.cat==c?'on':''}" aria-pressed="${S.cat==c}">${c}</button>`).join('');grid()}else S.v=='cart'?cart():admin();save()}
+function card(x){$('dlg').innerHTML=`<div class="ph" style="background:${x.b}">${pic(x)}</div><h2 style="font-size:28px;margin-top:14px">${esc(x.n)}</h2><p>${x.h?'Hidi: '+esc(x.h)+'. ':''}${x.c}, ${x.ml} ml.</p><p class="mut">${left(x)}</p><p style="font-weight:700;font-size:22px">${som(x.p)}</p>${qty(x)}<button class="wide" style="margin-top:8px" data-a="close">Yopish</button>`}
+const go=v=>{S.v=v;S.done=0;bad='';draw();scrollTo(0,0)};
+document.addEventListener('click',e=>{if(e.target==$('dlg'))return $('dlg').close();const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,x=get(b.dataset.i);
+if(a=='tab')go(b.dataset.v);else if(a=='shop')go('shop');else if(a=='toadmin')go('admin');
+else if(a=='cat'){S.cat=b.dataset.v;draw()}
+else if(a=='open'){card(x);$('dlg').showModal()}else if(a=='close')$('dlg').close();
+else if(a=='add'||a=='sub'){const k=(S.cart[x.id]||0)+(a=='add'?1:-1);if(k>x.s)return;if(k<1)delete S.cart[x.id];else S.cart[x.id]=k;draw();if($('dlg').open)card(x);if(a=='add'&&k==1)toast("Savatga qo'shildi")}
+else if(a=='del'){if(b.dataset.ok){S.items=S.items.filter(y=>y!=x);delete S.cart[x.id];draw();toast("O'chirildi")}else{b.dataset.ok=1;b.textContent="Rostdan o'chirilsinmi?"}}
+else if(a=='reset'){if(b.dataset.ok){S=fresh();go('shop')}else{b.dataset.ok=1;b.textContent="Hammasi o'chadi. Davom etilsinmi?"}}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='find'){S.find=t.value;grid();save()}else if(t.dataset.f){S.f[t.dataset.f]=t.value;save()}});
+document.addEventListener('change',e=>{const t=e.target,x=get(t.dataset.i);
+if(t.dataset.e){const n=digits(t.value);if(t.dataset.e=='p'&&!n){t.value=x.p;return toast('Narxni raqam bilan yozing')}x[t.dataset.e]=n;t.value=n;if(S.cart[x.id]>x.s){if(x.s)S.cart[x.id]=x.s;else delete S.cart[x.id]}save();toast('Saqlandi')}
+if(t.dataset.img&&t.files[0]){const y=get(t.dataset.img),u=URL.createObjectURL(t.files[0]),m=new Image();m.onload=()=>{const c=document.createElement('canvas'),k=Math.min(m.width,m.height);c.width=c.height=480;c.getContext('2d').drawImage(m,(m.width-k)/2,(m.height-k)/2,k,k,0,0,480,480);y.img=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(u);draw();toast("Rasm qo'yildi")};m.onerror=()=>toast("Bu rasm ochilmadi, JPG yuboring");m.src=u}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=S.f;
+if(e.target.id=='form'){bad=!(f.name||'').trim()?'Ismingizni yozing.':(f.tel||'').replace(/\D/g,'').length<9?"Telefon raqamini to'liq yozing.":!(f.addr||'').trim()?'Manzilni yozing.':'';if(bad)return cart();
+const L=lines(),d=new Date(),z=n=>String(n).padStart(2,'0');S.orders.unshift({t:`Yangi buyurtma №${S.orders.length+1}, ${z(d.getHours())}:${z(d.getMinutes())}\n${L.map(({x,k})=>`${x.n}, ${k} dona: ${som(x.p*k)}`).join('\n')}\nJami: ${som(total())}, naqd\n${f.name}, ${f.tel}\nManzil: ${f.addr}`});
+L.forEach(({x,k})=>x.s-=k);S.cart={};S.f={};S.done=1;draw();scrollTo(0,0)}
+if(e.target.id=='new'){const n=(f.nn||'').trim(),p=digits(f.np||'');if(!n||!p)return toast('Nomi va narxini yozing');const r=BASE[S.items.length%10];S.items.unshift({id:Math.max(0,...S.items.map(x=>x.id))+1,n,c:$('n-c').value,ml:50,p,s:digits(f.ns||''),h:'',f:r.f,l:r.l,b:r.b});S.f={};draw();scrollTo(0,0);toast("Qo'shildi")}});
+$('pic').innerHTML=`<svg viewBox="0 0 420 330"><circle cx="230" cy="150" r="140" fill="#8f2446"/><circle cx="230" cy="150" r="104" fill="#b53a55"/><path d="M0 270h420v60H0z" fill="#4a0b20"/><path d="M0 270h420v6H0z" fill="#d9808d"/>${bottle(BASE[3],'x="0" y="82" width="190" height="209"')}${bottle(BASE[0],'x="240" y="92" width="182" height="200"')}${bottle(BASE[5],'x="92" y="26" width="246" height="271"')}</svg>`;
+const start=d=>{try{const o=d&&d.items?d:JSON.parse(localStorage.getItem(KEY));if(o&&o.items)S={...S,...o}}catch(e){}draw()};
+start();
+}</script></body></html>
