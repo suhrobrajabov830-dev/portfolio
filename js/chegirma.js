@@ -25,7 +25,7 @@
   if (!yoqiq && !kutish) return;
 
   // Faqat paket narxlari (oylik texnik yordam va namunadagi narxlar o'zgarmaydi).
-  var NARX = ru ? /(15 000|30 000|45 000)(?= ₽)/g : /(1 200 000|3 500 000|5 000 000)/g;
+  var NARX = ru ? /(15 000|18 000|30 000|45 000)(?= ₽)/g : /(1 200 000|1 500 000|3 500 000|5 000 000)/g;
 
   var css = '.chegirma-lenta{display:block;background:#0f5c2a;color:#fff;text-align:center;font-weight:600;font-size:15px;line-height:1.4;padding:12px 16px;text-decoration:none}' +
     '.chegirma-lenta b{font-weight:800}.chegirma-lenta u{text-underline-offset:3px;white-space:nowrap}' +

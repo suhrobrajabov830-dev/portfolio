@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Biznes uchun sayt yaratish: tez, ishonchli, arizalar bilan — Suhrob Rajabov</title>
-<meta name="description" content="Kichik biznes uchun sayt: xizmatlar, narxlar, ariza formasi, Telegram bot bilan bitta tizim. Google va Yandex'da topiladi. Bepul konsultatsiya, 50% oldindan.">
-<meta property="og:title" content="Biznes uchun sayt yaratish: tez, ishonchli, arizalar bilan — Suhrob Rajabov">
-<meta property="og:description" content="Kichik biznes uchun sayt: xizmatlar, narxlar, ariza formasi, Telegram bot bilan bitta tizim. Google va Yandex'da topiladi. Bepul konsultatsiya, 50% oldindan.">
+<title>Landing va sayt yasash xizmati: tez, ishonchli, arizalar bilan — Suhrob Rajabov</title>
+<meta name="description" content="Kichik biznes uchun landing va sayt: alohida dizayn, xizmatlar, narxlar, xarita, ariza formasi. Google va Yandex'da topiladi. Bepul konsultatsiya, 50% oldindan.">
+<meta property="og:title" content="Landing va sayt yasash xizmati: tez, ishonchli, arizalar bilan — Suhrob Rajabov">
+<meta property="og:description" content="Kichik biznes uchun landing va sayt: alohida dizayn, xizmatlar, narxlar, xarita, ariza formasi. Google va Yandex'da topiladi. Bepul konsultatsiya, 50% oldindan.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://suhrobrajabov.ru/sayt.html">
 <meta property="og:locale" content="uz_UZ">
@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b7f3b">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Biznes uchun veb-sayt va maxsus yechimlar", "description": "Kichik biznes uchun sayt: xizmatlar, narxlar, ariza formasi, Telegram bot bilan bitta tizim. Google va Yandex'da topiladi. Bepul konsultatsiya, 50% oldindan.", "url": "https://suhrobrajabov.ru/sayt.html", "areaServed": "UZ", "provider": {"@type": "ProfessionalService", "name": "Suhrob Rajabov", "url": "https://suhrobrajabov.ru/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Landing va veb-sayt yasash", "description": "Kichik biznes uchun landing va sayt: alohida dizayn, xizmatlar, narxlar, xarita, ariza formasi. Google va Yandex'da topiladi. Bepul konsultatsiya, 50% oldindan.", "url": "https://suhrobrajabov.ru/sayt.html", "areaServed": "UZ", "provider": {"@type": "ProfessionalService", "name": "Suhrob Rajabov", "url": "https://suhrobrajabov.ru/"}}</script>
 <link rel="canonical" href="https://suhrobrajabov.ru/sayt.html">
 <link rel="alternate" hreflang="uz" href="https://suhrobrajabov.ru/sayt.html">
 <link rel="alternate" hreflang="ru" href="https://suhrobrajabov.ru/sayt-ru.html">
@@ -24,7 +24,7 @@
 <link rel="icon" type="image/svg+xml" href="/media/belgi.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/js/chegirma.js?v=3"></script>
+<script src="/js/chegirma.js?v=4"></script>
 <style>
   @font-face { font-family: "Onest"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/onest-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
   @font-face { font-family: "Onest"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/onest-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
@@ -472,6 +472,16 @@
   .savollar summary { list-style-position: inside; }
   .ish .rasm img[src*="kafe"] { object-position: center 62%; }
   .menyu .havolalar a.til { border-color: var(--chiziq); }
+  /* Sayt yasash xizmati (2026-12-31) */
+  .ish.keng { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; }
+  .ish.keng .rasm { height: auto; min-height: 280px; }
+  .ish.keng .rasm img { object-position: left top; }
+  .ish.keng .ichi { padding: 26px 28px; justify-content: center; }
+  .ish.keng p { flex: none; }
+  .narxlar.tort { grid-template-columns: repeat(2, 1fr); }
+  .jarayon.uch { grid-template-columns: repeat(3, 1fr); }
+  .s-ish + .s-ish { margin-top: 18px; }
+  @media (max-width: 820px) { .ish.keng, .narxlar.tort, .jarayon.uch { grid-template-columns: 1fr; } .ish.keng .rasm { min-height: 0; aspect-ratio: 16 / 10; } .ish.keng .ichi { padding: 20px 22px 22px; } }
 </style>
 <script>
   // Mavzuni sahifa chizilishidan oldin qo'yamiz, aks holda oq rang bir lahza "yaltirab" ketadi
@@ -503,10 +513,10 @@
 <header class="kichik-bosh">
   <div class="ichki">
     <a class="orqaga" href="/">← Bosh sahifa</a>
-    <h1>Biznes uchun veb-sayt va maxsus yechimlar</h1>
+    <h1>Biznesingiz uchun landing va veb-sayt yasab beraman</h1>
     <p class="izoh">Mijoz sizni internetda qidiradi. Sayt unga xizmatlaringiz, narxlaringiz va ishonchli ma'lumotni ko'rsatishi va ariza qoldirishni oson qilishi kerak. Shunday sayt qilib beraman: tez ochiladi va arizani to'g'ridan-to'g'ri sizga yuboradi.</p>
     <div class="tugmalar" style="margin-top:22px">
-      <a class="tugma asosiy" href="https://t.me/suhrobrajab?text=Salom%21%20Saytingizdan%20yozyapman.%20Biznesim%20uchun%20Telegram%20bot%20kerak%20edi." target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Telegramda yozish</a>
+      <a class="tugma asosiy" href="https://t.me/suhrobrajab?text=Salom%21%20Saytingizdan%20yozyapman.%20Biznesim%20uchun%20sayt%20kerak%20edi." target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Telegramda yozish</a>
       <a class="tugma ikkinchi" href="#ariza">Ariza qoldirish</a>
     </div>
   </div>
@@ -516,6 +526,13 @@
   <div class="ichki">
     <h2>Kimga mos</h2>
     <div class="chiplar-k"><span>Sayti yo'q yoki eskirgan biznes</span><span>Sayti bor, lekin ariza kelmayotgan biznes</span><span>Dizayner, fotograf, o'qituvchi va mutaxassislar</span><span>Telegram bot bilan bitta tizim kerak bo'lganlar</span></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="ichki">
+    <h2>Sizga qaysi biri kerak?</h2>
+    <div class="kartalar" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))"><div class="karta"><h3>Landing: bitta sahifa, bitta maqsad</h3><p>Mijozni bitta ishga olib keladi: qo'ng'iroq qilish, yozish yoki kelish. Bitta xizmat, aksiya, kafe, salon yoki mutaxassis uchun mos.</p></div><div class="karta"><h3>Ko'p sahifali sayt</h3><p>Har bir xizmatga alohida sahifa, ishlar, narxlar va savollar. Xizmatlari ko'p biznes uchun mos, bot va Mini App bilan ulash mumkin.</p></div></div>
   </div>
 </section>
 
@@ -537,7 +554,15 @@
 
 <section style="padding-top:0">
   <div class="ichki">
-    <h2>Haqiqiy namuna</h2>
+    <h2>Sayt qanday tayyorlanadi</h2>
+    <div class="jarayon uch"><div><h3>Maqsadni aniqlaymiz</h3><p>Mijozlaringiz kim va saytda nima qilishi kerak: qo'ng'iroq, ariza yoki kelish. Dizayn shundan keyin boshlanadi.</p></div><div><h3>Uslubni tanlaymiz</h3><p>Sizga yoqqan saytlardan namunalar olamiz va biznesingizga mos ko'rinishni kelishamiz.</p></div><div><h3>Yasab, birga tekshiramiz</h3><p>Matn, dizayn va ariza formasini tayyorlayman. Telefon va kompyuterda birga sinab ko'rib, ishga tushiramiz.</p></div></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="ichki">
+    <h2>Namunalar</h2>
+    <div class="s-ish"><div class="rasm"><img src="media/uch-qozon.jpg" alt="Uch Qozon: oshxonalar uchun landing sahifa" loading="lazy" style="object-position:left top"></div><div class="ichi"><h3>Uch Qozon: oshxonalar uchun landing</h3><p>Muammo: mijoz oshxonani xaritadan qidiradi, lekin menyu, narx va ish vaqtini topa olmaydi. Yechim: hammasi bir sahifada, xaritaga bitta tugma bilan o'tiladi.</p><p>Namuna loyiha: oshxona nomi, narx va manzillar o'ylab topilgan.</p><a href="uch-qozon.html">Saytni ochish →</a></div></div>
     <div class="s-ish"><div class="rasm"><img src="media/og.jpg" alt="Shu sayt (suhrobrajabov.ru)" loading="lazy"></div><div class="ichi"><h3>Shu sayt (suhrobrajabov.ru)</h3><p>Siz hozir ko'rib turgan sayt: ikki tilli, telefonga moslashgan, ariza formasi, narx kalkulyatori, Google va Yandex uchun sozlangan. Ziyoda Market sayti ham bot bilan bitta tizimda ishlaydi.</p><a href="https://ziyoda-market.onrender.com/" target="_blank" rel="noopener">Ziyoda Market saytini ochish ↗</a></div></div>
   </div>
 </section>
@@ -545,14 +570,14 @@
 <section style="padding-top:0">
   <div class="ichki">
     <h2>Narx va to'lov</h2>
-    <div class="s-narx"><div class="narx">Narx loyihaga qarab</div><p>Bot + Mini App + sayt paketi: 5 000 000 so'mdan. Alohida sayt narxini birinchi suhbatda bepul aytaman.</p><p>Bepul konsultatsiya va demo · ish boshlanganda 50% · topshirishda 50%. Keyin texnik yordam: oyiga 250 000 so'mdan, istalgan oy to'xtatish mumkin.</p></div>
+    <div class="s-narx"><div class="narx">1 500 000 so'mdan</div><p>Landing sayt narxi. Ko'p sahifali sayt narxi sahifalar soniga qarab, birinchi suhbatda bepul aytaman. Bot + Mini App + sayt paketi: 5 000 000 so'mdan.</p><p>Bepul konsultatsiya va demo · ish boshlanganda 50% · topshirishda 50%. Keyin texnik yordam: oyiga 250 000 so'mdan, istalgan oy to'xtatish mumkin.</p></div>
   </div>
 </section>
 
 <section class="savollar" style="padding-top:0">
   <div class="ichki">
     <h2>Savollar</h2>
-    <details><summary>Domen va hosting kerakmi?</summary><p>Ha, o'z domeningiz bo'lgani yaxshi. Qanday domen va hosting tanlashni tushuntirib beraman.</p></details><details><summary>Saytdagi matnlarni kim yozadi?</summary><p>Siz biznesingiz haqida aytib berasiz, men sotuvchi matnga aylantiraman. Yakuniy matnni siz tasdiqlaysiz.</p></details><details><summary>Keyin saytni o'zgartirsa bo'ladimi?</summary><p>Ha. Kichik o'zgarishlar oylik texnik yordamga kiradi.</p></details>
+    <details><summary>Domen va hosting kerakmi?</summary><p>Ha, o'z domeningiz bo'lgani yaxshi. Qanday domen va hosting tanlashni tushuntirib beraman.</p></details><details><summary>Landing nima?</summary><p>Bitta maqsadli bir sahifalik sayt. Ortiqcha bo'limlar yo'q, shuning uchun mijoz tezroq qo'ng'iroq qiladi yoki ariza qoldiradi.</p></details><details><summary>Saytdagi matnlarni kim yozadi?</summary><p>Siz biznesingiz haqida aytib berasiz, men sotuvchi matnga aylantiraman. Yakuniy matnni siz tasdiqlaysiz.</p></details><details><summary>Keyin saytni o'zgartirsa bo'ladimi?</summary><p>Ha. Kichik o'zgarishlar oylik texnik yordamga kiradi.</p></details>
   </div>
 </section>
 
@@ -561,7 +586,7 @@
     <div class="s-cta">
       <h2>Biznesingizga qanday yechim kerakligini bepul aytaman</h2>
       <p>Telegramda yozing yoki ariza qoldiring. Bir kun ichida javob beraman.</p>
-      <div class="tugmalar"><a class="tugma asosiy" href="https://t.me/suhrobrajab?text=Salom%21%20Saytingizdan%20yozyapman.%20Biznesim%20uchun%20Telegram%20bot%20kerak%20edi." target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Telegramda yozish</a><a class="tugma ikkinchi" href="#ariza">Ariza qoldirish</a></div>
+      <div class="tugmalar"><a class="tugma asosiy" href="https://t.me/suhrobrajab?text=Salom%21%20Saytingizdan%20yozyapman.%20Biznesim%20uchun%20sayt%20kerak%20edi." target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Telegramda yozish</a><a class="tugma ikkinchi" href="#ariza">Ariza qoldirish</a></div>
     </div>
     <h3 style="margin-top:36px">Boshqa xizmatlar</h3>
     <div class="boshqa-x"><a href="telegram-bot.html">Telegram botlar</a><a href="mini-app.html">Telegram Mini App</a><a href="avtomatlashtirish.html">Avtomatlashtirish</a></div>
@@ -641,7 +666,7 @@
     <div class="shior">Mijozlaringiz Telegramda. Biznesingiz ham o'sha yerda bo'lsin.</div>
     <p>Bir xabar yozing: biznesingizni so'rab bilaman va qanday ilova kerakligini bepul aytib beraman.</p>
     <div class="tugmalar">
-      <a class="tugma asosiy" href="https://t.me/suhrobrajab?text=Salom%21%20Saytingizdan%20yozyapman.%20Biznesim%20uchun%20Telegram%20bot%20kerak%20edi." target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Telegram: @suhrobrajab</a>
+      <a class="tugma asosiy" href="https://t.me/suhrobrajab?text=Salom%21%20Saytingizdan%20yozyapman.%20Biznesim%20uchun%20sayt%20kerak%20edi." target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Telegram: @suhrobrajab</a>
       <a class="tugma ikkinchi" href="https://instagram.com/suhrobrajaboff" target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/><path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0"/><path d="M17 7v.01"/></svg> Instagram: @suhrobrajaboff</a>
     </div>
     <div class="past">© 2026 Suhrob Rajabov · Ziyoda Market — namunaviy loyiha</div>
@@ -809,7 +834,7 @@
     yangila();
   })();
 </script>
-<a class="tg-suzuvchi" href="https://t.me/suhrobrajab?text=Salom%21%20Saytingizdan%20yozyapman.%20Biznesim%20uchun%20Telegram%20bot%20kerak%20edi." target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Telegramda yozish</a>
+<a class="tg-suzuvchi" href="https://t.me/suhrobrajab?text=Salom%21%20Saytingizdan%20yozyapman.%20Biznesim%20uchun%20sayt%20kerak%20edi." target="_blank" rel="noopener"><svg class="ik" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg> Telegramda yozish</a>
 
 <script>
   // 1-bosqich: telefon menyusi va suzuvchi Telegram tugmasi
