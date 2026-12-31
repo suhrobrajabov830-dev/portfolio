@@ -1,0 +1,79 @@
+// Bayram chegirmasi. Belgilangan vaqtda o'zi yoqiladi va o'zi o'chadi: HTML'dagi asl narxlarga tegilmaydi.
+// O'zgartirish kerak bo'lsa, faqat shu uch qatorni o'zgartiring. Darhol o'chirish: FOIZ = 0.
+(function () {
+  var FOIZ = 50;
+  var BOSH = Date.parse('2027-01-01T00:00:00+03:00');  // Moskva vaqti
+  var OXIR = Date.parse('2027-01-11T00:00:00+03:00');  // shu paytdan eski narx qaytadi (10-yanvar oxirgi kun)
+
+  var hozir = Date.now();
+  // Sinov uchun: faqat kompyuterdagi nusxada ?chegirma=1 yoki ?chegirma=0
+  var sinov = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]chegirma=([01])/.exec(location.search);
+  var yoqiq = FOIZ > 0 && (sinov ? sinov[1] === '1' : hozir >= BOSH && hozir < OXIR);
+
+  var ru = document.documentElement.lang === 'ru';
+  function yangi(n) { return Math.round(n * (100 - FOIZ) / 100); }
+  function yoz(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ' '); }
+
+  // Kalkulyator shu funksiyani chaqiradi: paket narxlari chegirma bilan hisoblanadi.
+  window.chegirmaPaket = function (D) {
+    if (!yoqiq) return;
+    Object.keys(D.paketlar).forEach(function (k) { D.paketlar[k][1] = yangi(D.paketlar[k][1]); });
+    D.forma_matn += ru ? ' Праздничная скидка ' + FOIZ + '%.' : ' Bayram chegirmasi: ' + FOIZ + '%.';
+  };
+  if (!yoqiq) return;
+
+  // Faqat paket narxlari (oylik texnik yordam va namunadagi narxlar o'zgarmaydi).
+  var NARX = ru ? /(15 000|30 000|45 000)(?= ₽)/g : /(1 200 000|3 500 000|5 000 000)/g;
+
+  var css = '.chegirma-lenta{display:block;background:#0f5c2a;color:#fff;text-align:center;font-weight:600;font-size:15px;line-height:1.4;padding:12px 16px;text-decoration:none}' +
+    '.chegirma-lenta b{font-weight:800}.chegirma-lenta u{text-underline-offset:3px;white-space:nowrap}' +
+    's.eski-narx{color:var(--kul);font-weight:600;font-size:.68em;letter-spacing:0;text-decoration-thickness:1.5px;white-space:nowrap}' +
+    '.narx s.eski-narx{display:block;margin-bottom:2px}p s.eski-narx{font-size:1em}' +
+    '.kalk-chegirma{font-size:14px;font-weight:700;color:var(--yashil);margin-top:2px}';
+
+  function almashtir(tugun) {
+    var m, matn = tugun.nodeValue, oxirgi = 0, f = document.createDocumentFragment();
+    NARX.lastIndex = 0;
+    while ((m = NARX.exec(matn))) {
+      f.appendChild(document.createTextNode(matn.slice(oxirgi, m.index)));
+      var s = document.createElement('s'); s.className = 'eski-narx'; s.textContent = m[1] + (ru ? ' ₽' : '');
+      f.appendChild(s);
+      f.appendChild(document.createTextNode(' ' + yoz(yangi(+m[1].replace(/ /g, '')))));
+      oxirgi = m.index + m[1].length;
+    }
+    if (!oxirgi) return;
+    f.appendChild(document.createTextNode(matn.slice(oxirgi)));
+    tugun.parentNode.replaceChild(f, tugun);
+  }
+
+  function boshla() {
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+    document.querySelectorAll('.xk-narx, .paket .narx, .s-narx').forEach(function (el) {
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t = [];
+      while (w.nextNode()) t.push(w.currentNode);
+      t.forEach(almashtir);
+      // Katta narxda eski narx tepada alohida turadi ("от" yangi narx yonida qoladi)
+      var katta = el.matches('.narx') ? el : el.querySelector('.narx');
+      var eski = katta && katta.querySelector('s.eski-narx');
+      if (eski) katta.insertBefore(eski, katta.firstChild);
+    });
+
+    var oxirgiKun = new Date(OXIR - 1), kun = +oxirgiKun.toLocaleDateString('en-GB', { timeZone: 'Europe/Moscow', day: 'numeric' });
+    var lenta = document.createElement('a');
+    lenta.className = 'chegirma-lenta';
+    lenta.href = document.getElementById('narxlar') ? '#narxlar' : (ru ? 'ru.html#narxlar' : '/#narxlar');
+    lenta.innerHTML = ru
+      ? 'С Новым годом! <b>Скидка ' + FOIZ + '%</b> на все пакеты до ' + kun + ' января включительно. <u>Смотреть цены</u>'
+      : "Yangi yil bilan! Hamma paketlarga <b>" + FOIZ + "% chegirma</b>, " + kun + "-yanvargacha. <u>Narxlarni ko'rish</u>";
+    document.body.insertBefore(lenta, document.body.firstChild);
+
+    var summa = document.querySelector('.kalk-natija .summa');
+    if (summa) {
+      var k = document.createElement('div'); k.className = 'kalk-chegirma';
+      k.textContent = ru ? 'Скидка ' + FOIZ + '% уже учтена' : FOIZ + '% chegirma hisobga olingan';
+      summa.insertAdjacentElement('afterend', k);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boshla); else boshla();
+})();

@@ -24,6 +24,7 @@
 <link rel="icon" type="image/svg+xml" href="/media/belgi.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/chegirma.js?v=1"></script>
 <style>
   @font-face { font-family: "Onest"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/onest-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
   @font-face { font-family: "Onest"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/onest-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
@@ -771,6 +772,7 @@
   // Narx kalkulyatori: soha + ehtiyojlar -> paket, narx, xabar namunasi, forma
   (function () {
     var D = {"sohalar": [["🛒", "Do'kon", "Do'kon", "dokon"], ["🍽", "Kafe", "Kafe yoki oshxona", "kafe"], ["🍲", "Restoran", "Restoran", "kafe"], ["🦷", "Klinika", "Klinika", "navbat"], ["💅", "Salon", "Go'zallik saloni", "navbat"], ["💈", "Sartaroshxona", "Sartaroshxona", "navbat"], ["🚚", "Yetkazib berish", "Yetkazib berish", "dokon"], ["🏋️", "Fitnes", "Fitnes yoki sport", "navbat"], ["📚", "O'quv markaz", "O'quv markaz", "navbat"], ["🚗", "Avtoservis", "Avtoservis", "navbat"], ["🏨", "Mehmonxona", "Mehmonxona", "navbat"], ["➕", "Boshqa", "Boshqa", "boshqa"]], "ehtiyojlar": [["royxat", 1, "Xizmatlar yoki mahsulotlar ro'yxati"], ["ariza", 1, "Ariza / buyurtma darhol Telegramimga"], ["navbat", 1, "Navbatga yozilish (kun va soat)"], ["katalog", 2, "Rasmli katalog va savat"], ["hisob", 2, "Narx, chegirma, yetkazishni avtomatik hisoblash"], ["bron", 2, "Stol bron qilish"], ["sayt", 3, "O'z domenimda sayt"], ["video", 3, "Reklama video va taqdimot"]], "xabarlar": {"dokon": "🛒 Yangi buyurtma #128\n👤 Dilnoza, +998 90 ••• •• 12\n• Kapuchino × 2\n• Non × 1\n💰 Jami: 45 000 so'm · 🚚 yetkazish", "kafe": "🍽 Yangi buyurtma · 3-stol\n• Lag'mon × 2\n• Choy × 1\n💰 Jami: 68 000 so'm", "bron": "📅 Stol bron qilindi\n👤 Jasur, 4 kishi\n🕖 Bugun, 19:00\n📞 +998 93 ••• •• 45", "navbat": "📅 Yangi navbat\n👤 Malika, +998 97 ••• •• 08\n💼 Xizmat: konsultatsiya\n🕑 Ertaga, 14:30", "boshqa": "📩 Yangi ariza\n👤 Aziz, +998 91 ••• •• 77\n💬 \"Narxlarni bilmoqchiman\""}, "namunalar": {"dokon": "#namuna", "kafe": "#kafe", "navbat": "#navbat", "boshqa": "#ishlar"}, "nomq": "", "dan": "so'mdan", "forma_matn": "Kalkulyatordan: {paket} paketi ({narx}). Kerak: {royxat}.", "paketlar": {"1": ["Telegram bot", 1200000], "2": ["Bot + Mini App", 3500000], "3": ["Bot + Mini App + sayt", 5000000]}};
+    if (window.chegirmaPaket) chegirmaPaket(D);
     var box = document.getElementById('kalkulyator'); if (!box) return;
     var soha = null, tanlangan = {};
     var $ = function (s) { return box.querySelector(s); };
