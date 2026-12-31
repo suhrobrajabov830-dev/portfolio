@@ -3,7 +3,7 @@
 (function () {
   var FOIZ = 50;
   var BOSH = Date.parse('2027-01-01T00:00:00+03:00');  // Moskva vaqti
-  var OXIR = Date.parse('2027-01-11T00:00:00+03:00');  // shu paytdan eski narx qaytadi (10-yanvar oxirgi kun)
+  var OXIR = Date.parse('2027-01-04T00:00:00+03:00');  // 72 soat: shu paytdan eski narx qaytadi
 
   var hozir = Date.now();
   // Sinov uchun: faqat kompyuterdagi nusxada ?chegirma=1 yoki ?chegirma=0
@@ -64,8 +64,8 @@
     lenta.className = 'chegirma-lenta';
     lenta.href = document.getElementById('narxlar') ? '#narxlar' : (ru ? 'ru.html#narxlar' : '/#narxlar');
     lenta.innerHTML = ru
-      ? 'С Новым годом! <b>Скидка ' + FOIZ + '%</b> на все пакеты до ' + kun + ' января включительно. <u>Смотреть цены</u>'
-      : "Yangi yil bilan! Hamma paketlarga <b>" + FOIZ + "% chegirma</b>, " + kun + "-yanvargacha. <u>Narxlarni ko'rish</u>";
+      ? 'С Новым годом! <b>Скидка ' + FOIZ + '%</b> на все пакеты, 72 часа: до ' + kun + ' января включительно. <u>Смотреть цены</u>'
+      : "Yangi yil bilan! Hamma paketlarga <b>" + FOIZ + "% chegirma</b>, 72 soat: " + kun + "-yanvar oxirigacha. <u>Narxlarni ko'rish</u>";
     document.body.insertBefore(lenta, document.body.firstChild);
 
     var summa = document.querySelector('.kalk-natija .summa');
