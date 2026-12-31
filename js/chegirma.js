@@ -2,8 +2,8 @@
 // O'zgartirish kerak bo'lsa, faqat shu uch qatorni o'zgartiring. Darhol o'chirish: FOIZ = 0.
 (function () {
   var FOIZ = 50;
-  var BOSH = Date.parse('2027-01-01T00:00:00+03:00');  // Moskva vaqti
-  var OXIR = Date.parse('2027-01-04T00:00:00+03:00');  // 72 soat: shu paytdan eski narx qaytadi
+  var BOSH = Date.parse('2026-12-31T22:00:00+03:00');  // Moskva vaqti
+  var OXIR = Date.parse('2027-01-04T00:00:00+03:00');  // shu paytdan eski narx qaytadi
 
   var hozir = Date.now();
   // Sinov uchun: faqat kompyuterdagi nusxada ?chegirma=1 yoki ?chegirma=0
